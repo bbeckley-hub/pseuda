@@ -4,7 +4,7 @@
 
 # 💧 PSEUDA
 
-**Pseudomonas aeruginosa Unified Resource for Universal Surveillance**
+**Pseudomonas aeruginosa Unified Database for Analysis** 
 
 *One database. Every typing module. Every genome geolocated. Every interface, web and terminal.*
 
