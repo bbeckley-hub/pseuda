@@ -8,7 +8,7 @@
 
 *One database. Every typing module. Every genome geolocated. Every interface, web and terminal.*
 
-[![Live Site](https://img.shields.io/badge/🌐_Live_Site-Coming_Soon-d4af37?style=for-the-badge)](#)
+[![Live Site](https://img.shields.io/badge/🌐_Live_Site-d4af37?style=for-the-badge)](https://bbeckley-hub.github.io/pseuda/)
 [![Release](https://img.shields.io/badge/Release-v0.1.0-2ea043?style=for-the-badge)](#)
 [![Genomes](https://img.shields.io/badge/Genomes-59,404-blue?style=for-the-badge)](#)
 [![Typed Genomes](https://img.shields.io/badge/Typed_Genomes-999-orange?style=for-the-badge)](#)
@@ -18,16 +18,16 @@
 [![Part of ARGUS](https://img.shields.io/badge/Part%20of-ARGUS-0a1628?style=for-the-badge)](https://argus-db.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-[**🏠 Home**](docs/index.html) ·
-[**🧫 MLST**](docs/pages/mlst.html) ·
-[**🧫 PAST**](docs/pages/past.html) ·
-[**🧬 Master**](docs/pages/master.html) ·
-[**💊 AMR**](docs/pages/amr.html) ·
-[**🦠 Virulence**](docs/pages/vir.html) ·
-[**🌍 Geography**](docs/geography.html) ·
-[**📊 Statistics**](docs/statistics.html) ·
-[**📥 Downloads**](docs/downloads.html) ·
-[**ℹ️ About**](docs/about.html)
+[**🏠 Home**](https://bbeckley-hub.github.io/pseuda/) ·
+[**🧫 MLST**](https://bbeckley-hub.github.io/pseuda/) ·
+[**🧫 PAST**](https://bbeckley-hub.github.io/pseuda/) ·
+[**🧬 Master**](https://bbeckley-hub.github.io/pseuda/) ·
+[**💊 AMR**](https://bbeckley-hub.github.io/pseuda/) ·
+[**🦠 Virulence**](https://bbeckley-hub.github.io/pseuda/) ·
+[**🌍 Geography**](https://bbeckley-hub.github.io/pseuda/) ·
+[**📊 Statistics**](https://bbeckley-hub.github.io/pseuda/) ·
+[**📥 Downloads**](https://bbeckley-hub.github.io/pseuda/) ·
+[**ℹ️ About**](https://bbeckley-hub.github.io/pseuda/)
 
 </div>
 
@@ -54,7 +54,7 @@ The data are public, but the workflow is fragmented. PSEUDA exists to remove tha
 
 ---
 
-## 💡 The Solution: PSEUDA
+## 💡 The Solution: PSEUDA (https://bbeckley-hub.github.io/pseuda/)
 
 **PSEUDA** compiles metadata, quality control, MLST, O-serotyping, AMR genes, and virulence genes for public *Pseudomonas aeruginosa* genomes into a **single, queryable interface**.
 
@@ -600,7 +600,7 @@ See [LICENSE](LICENSE) for details.
 
 *Turning fragmented *Pseudomonas aeruginosa* genomic data into coherent surveillance.*
 
-[**🏠 PSEUDA**](docs/index.html) ·
+[**🏠 PSEUDA**](https://bbeckley-hub.github.io/pseuda/) ·
 [**👁️ ARGUS**](https://argus-db.org/) ·
 [**🦖 SAURUS**](https://saurus-db.org/)
 
