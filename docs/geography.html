@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geography &amp; QC — PSEUDA</title>
+<meta name="description" content="World map, geography, epidemiology, and assembly QC for the PSEUDA Pseudomonas aeruginosa catalogue.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+
+:root {
+    --gold: #d4af37; --navy: #0a1628;
+    --cyan: #06b6d4; --cyan-dark: #0891b2; --cyan-deep: #155e75;
+    --cyan-light: #cffafe; --cyan-bg: #ecfeff;
+    --emerald: #10b981; --amber: #f59e0b; --red: #dc2626;
+    --blue: #3b82f6; --violet: #8b5cf6; --pink: #ec4899;
+    --bg: #f8fafc; --card: #ffffff; --text: #1e293b;
+    --muted: #64748b; --border: #e2e8f0;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
+    -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid rgba(6,182,212,0.5); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.argus-nav { background: var(--navy); color: white; padding: 20px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    position: sticky; top: 0; z-index: 1000;
+    border-bottom: 2px solid rgba(6,182,212,0.3); }
+.argus-nav .brand { display: flex; align-items: center; gap: 20px;
+    text-decoration: none; flex-shrink: 0; }
+.argus-nav .brand-emoji { font-size: 5.6em; line-height: 1;
+    filter: drop-shadow(0 0 14px #06b6d4aa); flex-shrink: 0; }
+.argus-nav .brand-text { display: flex; flex-direction: column; gap: 3px; }
+.argus-nav .brand-name { font-weight: 900; font-size: 3.45em; letter-spacing: 2px;
+    color: var(--gold); line-height: 1; }
+.argus-nav .brand-tagline { font-size: 1.0em; font-weight: 400;
+    color: #94a3b8; line-height: 1.15; max-width: 520px; }
+.argus-nav .links { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+.argus-nav .links a { color: #cbd5e1; text-decoration: none;
+    padding: 7px 12px; border-radius: 6px; font-size: 0.84em; font-weight: 500;
+    transition: all 0.15s; white-space: nowrap; }
+.argus-nav .links a:hover { background: rgba(255,255,255,0.08); color: white; }
+.argus-nav .links a.active { background:#dc2626; color:#0a1628; font-weight:700;
+    box-shadow: 0 3px 10px rgba(220,38,38,0.5); }
+/* fix_navs.py canonical nav (matches generate_about.py) */
+.argus-nav { background: #0a1628; color: white; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid rgba(6,182,212,0.3); }
+.argus-nav .brand { display: flex; align-items: center; gap: 20px; text-decoration: none; flex-shrink: 0; }
+.argus-nav .brand-emoji { font-size: 5.6em; line-height: 1; filter: drop-shadow(0 0 14px #06b6d4aa); flex-shrink: 0; }
+.argus-nav .brand-text { display: flex; flex-direction: column; gap: 3px; }
+.argus-nav .brand-name { font-weight: 900; font-size: 3.45em; letter-spacing: 2px; color: #d4af37; line-height: 1; }
+.argus-nav .brand-tagline { font-size: 1.0em; font-weight: 400; color: #94a3b8; line-height: 1.15; max-width: 520px; }
+.argus-nav .links { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+.argus-nav .links a { color: #cbd5e1; text-decoration: none; padding: 7px 12px; border-radius: 6px; font-size: 0.84em; font-weight: 500; transition: all 0.15s; white-space: nowrap; }
+.argus-nav .links a:hover { background: rgba(255,255,255,0.08); color: white; }
+.argus-nav .links a.active { background: #dc2626; color: #0a1628; font-weight: 700; box-shadow: 0 3px 10px rgba(220,38,38,0.5); }
+@media (max-width: 900px) { .argus-nav { flex-direction: column; align-items: flex-start; gap: 12px; } .argus-nav .brand-tagline { max-width: 100%; } .argus-nav .brand-emoji { font-size: 3.6em; } .argus-nav .brand-name { font-size: 2.2em; } }
+@media (max-width: 700px) { .argus-nav { padding: 14px 16px; } }
+
+
+.page-header { background:
+    radial-gradient(circle at 20% 25%, rgba(6,182,212,0.15) 0%, transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(8,145,178,0.10) 0%, transparent 50%),
+    linear-gradient(135deg, var(--navy) 0%, #0c4a6e 55%, #155e75 100%);
+    color: white; padding: 40px 32px 32px; position: relative; overflow: hidden; }
+.page-header::before { content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 36px 36px; opacity: 0.4; pointer-events: none; }
+.page-header .inner { position: relative; z-index: 1; max-width: 1600px; }
+.page-header h1 { font-size: 2.2em; margin-bottom: 6px; font-weight: 900;
+    letter-spacing: -0.3px; }
+.page-header .subtitle { color: #a5f3fc; font-size: 1.05em; margin-bottom: 24px; }
+
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px; max-width: 1600px; }
+.stat-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 16px 18px; backdrop-filter: blur(8px);
+    transition: all 0.2s; }
+.stat-card:hover { background: rgba(255,255,255,0.10);
+    border-color: rgba(6,182,212,0.5); transform: translateY(-2px); }
+.stat-card.highlight { background: rgba(6,182,212,0.20);
+    border-color: rgba(6,182,212,0.55); }
+.stat-card .value { font-size: 1.9em; font-weight: 900;
+    color: #67e8f9; line-height: 1.1; }
+.stat-card.highlight .value { color: #f0fdff; }
+.stat-card.qc-pass-card { background: rgba(16,185,129,0.16);
+    border-color: rgba(16,185,129,0.45); }
+.stat-card.qc-pass-card:hover { background: rgba(16,185,129,0.24);
+    border-color: rgba(16,185,129,0.65); }
+.stat-card.qc-pass-card .value { color: #6ee7b7; }
+.stat-card .label { font-size: 0.82em; color: #cbd5e1;
+    text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; font-weight: 600; }
+
+main { max-width: 1600px; margin: 0 auto; padding: 28px 32px 60px; }
+
+.section-title { font-size: 1.3em; color: var(--navy); margin: 28px 0 12px;
+    font-weight: 800; padding-bottom: 8px;
+    border-bottom: 3px solid var(--cyan); display: inline-block; }
+.section-desc { color: var(--muted); font-size: 0.94em;
+    margin-bottom: 18px; max-width: 900px; }
+
+.chart-grid { display: grid; gap: 20px; margin-bottom: 24px; }
+.chart-grid.two { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
+.chart-grid.three { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.chart-card { background: var(--card); border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    padding: 20px 22px; transition: all 0.2s; }
+.chart-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+.chart-card h3 { font-size: 1.05em; color: var(--navy); font-weight: 800;
+    margin-bottom: 4px; }
+.chart-card .chart-sub { font-size: 0.82em; color: var(--muted);
+    margin-bottom: 16px; }
+.chart-canvas-wrap { position: relative; height: 320px; }
+.chart-canvas-wrap.tall { height: 440px; }
+.chart-canvas-wrap.short { height: 260px; }
+
+/* Map */
+.map-card { padding: 12px; }
+#worldmap { width: 100%; height: 560px; border-radius: 10px; z-index: 0; }
+.map-legend { display: flex; gap: 16px; flex-wrap: wrap;
+    padding: 12px 8px 4px; font-size: 0.82em;
+    color: var(--muted); font-weight: 600; }
+.map-legend .item { display: inline-flex; align-items: center; gap: 6px; }
+.map-legend .dot { width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+
+/* Heatmap */
+.heatmap-wrap { overflow-x: auto; margin-top: 10px; }
+.heatmap-table { border-collapse: separate; border-spacing: 3px; font-size: 0.82em; }
+.heatmap-table th { font-weight: 700; color: #475569; padding: 6px 8px;
+    font-family: 'SF Mono', Monaco, monospace; font-size: 0.78em;
+    text-align: center; white-space: nowrap; }
+.heatmap-table th.row-header { text-align: right; padding-right: 10px;
+    font-family: inherit; font-size: 0.88em; color: #1e293b; }
+.heatmap-table td { width: 48px; height: 32px; text-align: center;
+    vertical-align: middle; font-weight: 700; border-radius: 5px;
+    color: #fff; font-size: 0.78em;
+    font-family: 'SF Mono', Monaco, monospace; transition: transform 0.12s; }
+.heatmap-table td:hover { transform: scale(1.12); z-index: 2;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+
+/* Filters */
+.filter-shell { background: var(--card); border-radius: 14px;
+    border: 2px solid rgba(6,182,212,0.2);
+    box-shadow: 0 4px 12px rgba(6,182,212,0.08);
+    padding: 18px 20px; margin-bottom: 14px; }
+.filter-top { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.filter-top .title { font-size: 0.82em; font-weight: 800;
+    color: var(--cyan-deep); letter-spacing: 1px;
+    text-transform: uppercase; margin-right: 6px; padding-bottom: 10px; }
+.filter-label { display: flex; flex-direction: column; gap: 4px;
+    font-size: 0.72em; color: var(--muted); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.4px; }
+.filter-label select { padding: 9px 12px; border: 2px solid var(--border);
+    border-radius: 8px; background: white; font-size: 0.95em; font-family: inherit;
+    color: var(--text); min-width: 140px; max-width: 220px;
+    cursor: pointer; outline: none; font-weight: 600;
+    transition: all 0.15s; text-transform: none; letter-spacing: 0; }
+.filter-label select:hover { border-color: #99f6e4; }
+.filter-label select:focus { border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(6,182,212,0.15); }
+
+.col-toggle-wrap { position: relative; }
+.col-toggle-btn { padding: 9px 14px; border: 2px solid var(--border);
+    border-radius: 8px; background: white; font-family: inherit;
+    font-size: 0.88em; font-weight: 700; color: var(--muted);
+    cursor: pointer; transition: all 0.15s; display: flex;
+    align-items: center; gap: 6px;
+    text-transform: uppercase; letter-spacing: 0.4px; }
+.col-toggle-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.col-panel { position: absolute; right: 0; top: calc(100% + 6px);
+    background: white; border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15); padding: 10px 14px;
+    min-width: 240px; max-height: 400px; overflow-y: auto;
+    z-index: 50; display: none; }
+.col-panel.open { display: block; }
+.col-panel label { display: flex; align-items: center; gap: 8px;
+    padding: 6px 4px; font-size: 0.88em; color: var(--text);
+    cursor: pointer; border-radius: 4px; }
+.col-panel label:hover { background: var(--cyan-bg); }
+.col-panel input[type=checkbox] { cursor: pointer; accent-color: var(--cyan); }
+.col-panel .col-group-header { font-size: 0.72em; font-weight: 800;
+    color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px;
+    padding: 10px 4px 4px; margin-top: 6px;
+    border-top: 1px solid var(--border); }
+.col-panel .col-group-header:first-child { border-top: none; margin-top: 0; }
+
+.filter-chips { display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 20px; min-height: 0; }
+.filter-chips:empty { display: none; }
+.chip { display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 20px;
+    background: var(--cyan-light); color: var(--cyan-deep);
+    font-size: 0.82em; font-weight: 700;
+    border: 1px solid rgba(6,182,212,0.3); }
+.chip button { background: none; border: none; cursor: pointer;
+    color: var(--cyan-deep); font-size: 1.15em;
+    line-height: 1; padding: 0; font-weight: 900; }
+.chip button:hover { color: #dc2626; }
+
+.snapshot { background: linear-gradient(135deg, var(--cyan-bg) 0%, #f0fdff 100%);
+    border-left: 5px solid var(--cyan); border-radius: 12px;
+    padding: 16px 22px; margin-bottom: 24px; font-size: 0.94em;
+    color: var(--cyan-deep); }
+.snapshot .snap-title { font-size: 0.78em; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--cyan-dark); margin-bottom: 6px; }
+.snapshot .snap-body { line-height: 1.7; }
+.snapshot .snap-body strong { color: #0f172a; }
+
+.controls { background: var(--card); border-radius: 12px; padding: 16px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border);
+    margin-bottom: 18px; display: flex; flex-wrap: wrap;
+    gap: 12px; align-items: center; }
+.search-wrapper { position: relative; flex: 1; min-width: 260px; }
+.search-wrapper input { width: 100%; padding: 10px 14px 10px 40px;
+    border: 2px solid var(--border); border-radius: 8px;
+    font-size: 0.95em; font-family: inherit; outline: none;
+    transition: border 0.15s; }
+.search-wrapper input:focus { border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(6,182,212,0.15); }
+.search-wrapper::before { content: '🔍'; position: absolute; left: 14px;
+    top: 50%; transform: translateY(-50%); font-size: 14px; opacity: 0.6; }
+.export-bar { display: flex; gap: 8px; align-items: center;
+    flex-wrap: wrap; margin-left: auto; }
+.scope-select { padding: 8px 12px; border: 2px solid var(--border);
+    border-radius: 8px; background: white; font-size: 0.88em;
+    font-family: inherit; cursor: pointer; font-weight: 600; color: var(--muted); }
+.export-btn { padding: 9px 16px; border: none; border-radius: 8px;
+    font-size: 0.88em; font-weight: 700; cursor: pointer;
+    transition: all 0.15s; color: white; background: var(--cyan);
+    font-family: inherit; }
+.export-btn:hover { transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(6,182,212,0.4); background: var(--cyan-dark); }
+.export-btn.secondary { background: #64748b; }
+.sel-counter { padding: 6px 12px; background: var(--cyan-light);
+    color: var(--cyan-deep); border-radius: 20px;
+    font-size: 0.82em; font-weight: 700; white-space: nowrap; }
+
+.table-wrap { background: var(--card); border-radius: 12px;
+    border: 1px solid var(--border); overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.table-scroll { max-height: 72vh; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+thead th { background: #f1f5f9; padding: 12px 14px; text-align: left;
+    font-weight: 800; color: #334155; font-size: 0.82em;
+    text-transform: uppercase; letter-spacing: 0.4px;
+    position: sticky; top: 0; z-index: 5; cursor: pointer; user-select: none;
+    border-bottom: 2px solid var(--border); white-space: nowrap; }
+thead th:hover { background: #e2e8f0; }
+thead th.sortable::after { content: ' ⇅'; opacity: 0.35; font-size: 0.85em; }
+thead th.sorted-asc::after { content: ' ▲'; opacity: 1; color: var(--cyan); }
+thead th.sorted-desc::after { content: ' ▼'; opacity: 1; color: var(--cyan); }
+thead th.checkbox-col, tbody td.checkbox-col { width: 40px; text-align: center; padding: 8px; }
+tbody td { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+tbody tr:hover td { background: #fafbfc; }
+tbody tr.selected td { background: var(--cyan-bg) !important; }
+.accession-cell { font-family: 'SF Mono', Monaco, monospace; font-weight: 700;
+    font-size: 0.85em; color: var(--navy); }
+.mono-cell { font-family: 'SF Mono', Monaco, monospace;
+    font-size: 0.82em; color: #475569; }
+.dim { color: #94a3b8; font-style: italic; }
+.country-pill { display: inline-block; padding: 3px 10px; border-radius: 12px;
+    background: #dbeafe; color: #1e40af; font-weight: 700; font-size: 0.85em; }
+.source-pill { display: inline-block; padding: 3px 10px; border-radius: 12px;
+    background: var(--cyan-light); color: var(--cyan-deep);
+    font-weight: 700; font-size: 0.85em; }
+.year-pill { display: inline-block; padding: 3px 10px; border-radius: 12px;
+    background: #d1fae5; color: #065f46; font-weight: 700;
+    font-size: 0.85em; font-family: 'SF Mono', Monaco, monospace; }
+.gcf-yes { display: inline-block; padding: 3px 10px; border-radius: 12px;
+    background: #d1fae5; color: #065f46; font-weight: 800; font-size: 0.82em; }
+.gcf-no { color: #94a3b8; font-style: italic; font-size: 0.9em; }
+.qc-pass { color: #059669; font-weight: 700; }
+.qc-fail { color: #dc2626; font-weight: 700; }
+.qc-mid  { color: #d97706; font-weight: 700; }
+
+.pagination { display: flex; gap: 12px; align-items: center; justify-content: center;
+    padding: 14px 18px; background: #f8fafc;
+    border-top: 1px solid var(--border); font-size: 0.88em; flex-wrap: wrap; }
+.pagination button { padding: 7px 14px; border: 1px solid var(--border);
+    background: white; border-radius: 6px; cursor: pointer; font-weight: 600;
+    color: var(--text); font-family: inherit; }
+.pagination button:hover:not(:disabled) { background: var(--cyan);
+    color: white; border-color: var(--cyan); }
+.pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+.pagination .page-info { color: var(--muted); font-weight: 600; }
+.page-size-label { display: flex; align-items: center; gap: 6px;
+    font-size: 0.85em; color: var(--muted); font-weight: 600;
+    margin-left: auto; white-space: nowrap; }
+.page-size-label select { padding: 5px 8px; border: 1px solid var(--border);
+    border-radius: 6px; background: white; font-family: inherit;
+    font-size: 1em; cursor: pointer; font-weight: 700; color: var(--text); }
+
+.empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+.empty-state .icon { font-size: 3em; opacity: 0.4; margin-bottom: 12px; }
+.loading-banner { text-align: center; padding: 60px 20px;
+    color: var(--muted); font-size: 1.05em; }
+
+.note-block { background: linear-gradient(135deg, var(--cyan-bg) 0%, #f0fdff 100%);
+    border-left: 6px solid var(--cyan); border-radius: 12px;
+    padding: 20px 24px; margin: 24px 0; color: var(--cyan-deep);
+    font-size: 0.92em; line-height: 1.65; }
+.note-block h3 { color: var(--cyan-dark); margin-bottom: 10px; font-size: 1.05em; }
+.note-block code { background: rgba(255,255,255,0.7); padding: 2px 7px;
+    border-radius: 4px; font-family: 'SF Mono', Monaco, monospace; font-size: 0.88em; }
+
+.argus-footer { background: var(--navy); color: #94a3b8; padding: 32px;
+    text-align: center; font-size: 0.88em; margin-top: 60px;
+    border-top: 2px solid rgba(6,182,212,0.2); }
+.argus-footer a { color: var(--gold); text-decoration: none; }
+.argus-footer a:hover { text-decoration: underline; }
+.argus-footer .footer-line { margin: 6px 0; }
+.argus-footer .full-name { color: #cbd5e1; font-size: 0.95em; letter-spacing: 0.2px; }
+.argus-footer .full-name strong { color: var(--gold); }
+
+@media (max-width: 900px) {
+    .argus-nav { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .argus-nav .brand-tagline { max-width: 100%; }
+    .argus-nav .brand-emoji { font-size: 3.6em; }
+    .argus-nav .brand-name { font-size: 2.2em; }
+    .chart-grid.two, .chart-grid.three { grid-template-columns: 1fr; }
+    #worldmap { height: 400px; }
+}
+@media (max-width: 700px) {
+    .page-header { padding: 28px 20px 24px; }
+    main { padding: 20px 16px 40px; }
+    .argus-nav { padding: 14px 16px; }
+    .filter-shell { padding: 14px; }
+    .export-bar { margin-left: 0; }
+    .page-size-label { margin-left: 0; }
+    #worldmap { height: 340px; }
+}
+
+</style>
+</head>
+<body>
+
+<nav class="argus-nav">
+    <a class="brand" href="index.html">
+        <span class="brand-emoji">💧</span>
+        <span class="brand-text">
+            <span class="brand-name">PSEUDA</span>
+            <span class="brand-tagline">Pseudomonas Unified Database for Analysis</span>
+        </span>
+    </a>
+    <div class="links">
+        <a href="index.html">Home</a>
+        <a href="pages/mlst.html">MLST</a>
+        <a href="pages/past.html">PAST</a>
+        <a href="pages/master.html">MASTER</a>
+        <a href="pages/amr.html">AMR</a>
+        <a href="pages/vir.html">Virulence</a>
+        <a href="geography.html" class="active">Geography</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="manual.html">CLI Manual</a>
+        <a href="about.html">About</a>
+    </div>
+</nav>
+
+<header class="page-header">
+    <div class="inner">
+        <h1>🌍 Geography &amp; Assembly QC</h1>
+        <div class="subtitle">Country, source, host, and assembly quality for every PSEUDA genome</div>
+        <div class="stat-row">
+            <div class="stat-card"><div class="value">59,404</div><div class="label">Total Genomes</div></div>
+            <div class="stat-card"><div class="value">118</div><div class="label">Countries</div></div>
+            <div class="stat-card"><div class="value">22</div><div class="label">Source Categories</div></div>
+            <div class="stat-card qc-pass-card"><div class="value">22,631</div><div class="label">CheckM-validated (38.1%)</div></div>
+            <div class="stat-card"><div class="value">17,754</div><div class="label">With RefSeq sibling (29.9%)</div></div>
+            <div class="stat-card"><div class="value">1900–2026</div><div class="label">Collection Years</div></div>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <h2 class="section-title">🗺️ World distribution</h2>
+    <p class="section-desc">Genome count by country of origin. Bubble size is proportional to genome count, colored by continent. <strong>Click any bubble to filter the whole page by that country.</strong></p>
+    <div class="chart-card map-card">
+        <div id="worldmap"></div>
+        <div class="map-legend" id="map-legend"></div>
+    </div>
+
+    <h2 class="section-title">🌍 Countries &amp; continents</h2>
+    <div class="chart-grid two">
+        <div class="chart-card">
+            <h3>🌍 Top 20 countries</h3>
+            <div class="chart-sub">Samples with documented country · click a bar to filter</div>
+            <div class="chart-canvas-wrap tall"><canvas id="countryChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>🌐 Continent distribution</h3>
+            <div class="chart-sub">Country → continent rollup</div>
+            <div class="chart-canvas-wrap tall"><canvas id="continentChart"></canvas></div>
+        </div>
+    </div>
+
+    <h2 class="section-title">🧫 Sources, hosts &amp; strains</h2>
+    <div class="chart-grid two">
+        <div class="chart-card">
+            <h3>🏥 Isolation source distribution</h3>
+            <div class="chart-sub">Normalized source categories (top 20) · click to filter</div>
+            <div class="chart-canvas-wrap tall"><canvas id="sourceChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>🦠 Top host species</h3>
+            <div class="chart-sub">Host of isolation (human, livestock, etc.)</div>
+            <div class="chart-canvas-wrap tall"><canvas id="hostChart"></canvas></div>
+        </div>
+    </div>
+    <div class="chart-grid two">
+        <div class="chart-card">
+            <h3>🧬 Top 20 strains</h3>
+            <div class="chart-sub">Most frequently submitted strain identifiers</div>
+            <div class="chart-canvas-wrap tall"><canvas id="strainChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>🧱 Assembly level</h3>
+            <div class="chart-sub">Complete, chromosome, scaffold, or contig</div>
+            <div class="chart-canvas-wrap tall"><canvas id="assemblyChart"></canvas></div>
+        </div>
+    </div>
+
+    <h2 class="section-title">📅 Collection timeline</h2>
+    <div class="chart-card">
+        <h3>📅 Collection year timeline</h3>
+        <div class="chart-sub">Genomes by year of isolation</div>
+        <div class="chart-canvas-wrap short"><canvas id="yearChart"></canvas></div>
+    </div>
+
+    <h2 class="section-title">🌡️ Crosstabs</h2>
+    <p class="section-desc">Darker = more genomes. Reveals country-source, country-host, and source-host associations.</p>
+    <div class="chart-card" style="margin-bottom:22px;">
+        <h3>Country × Source</h3>
+        <div class="chart-sub">Which source categories dominate each country</div>
+        <div class="heatmap-wrap"><div id="hm-cs"></div></div>
+    </div>
+    <div class="chart-card" style="margin-bottom:22px;">
+        <h3>Country × Host</h3>
+        <div class="chart-sub">Host species distribution across countries</div>
+        <div class="heatmap-wrap"><div id="hm-ch"></div></div>
+    </div>
+    <div class="chart-card" style="margin-bottom:24px;">
+        <h3>Source × Host</h3>
+        <div class="heatmap-wrap"><div id="hm-sh"></div></div>
+    </div>
+
+    <h2 class="section-title">🎛️ Filter the table</h2>
+    <div class="filter-shell">
+        <div class="filter-top">
+            <span class="title">🎛️ Filter</span>
+            <label class="filter-label">
+                <span>Country</span>
+                <select class="filter-select" data-filter-key="country">
+                    <option value="">All</option><option value="United States">United States</option><option value="China">China</option><option value="Canada">Canada</option><option value="Australia">Australia</option><option value="Spain">Spain</option><option value="France">France</option><option value="Germany">Germany</option><option value="Saudi Arabia">Saudi Arabia</option><option value="Netherlands">Netherlands</option><option value="Japan">Japan</option><option value="United Kingdom">United Kingdom</option><option value="Singapore">Singapore</option><option value="India">India</option><option value="Switzerland">Switzerland</option><option value="Russian Federation">Russian Federation</option><option value="Brazil">Brazil</option><option value="Italy">Italy</option><option value="Mexico">Mexico</option><option value="Norway">Norway</option><option value="Denmark">Denmark</option><option value="Belgium">Belgium</option><option value="Thailand">Thailand</option><option value="Chile">Chile</option><option value="Czechia">Czechia</option><option value="Slovenia">Slovenia</option><option value="Pakistan">Pakistan</option><option value="Indonesia">Indonesia</option><option value="Colombia">Colombia</option><option value="Estonia">Estonia</option><option value="Nigeria">Nigeria</option><option value="Egypt">Egypt</option><option value="Poland">Poland</option><option value="Greece">Greece</option><option value="South Africa">South Africa</option><option value="Ukraine">Ukraine</option><option value="Argentina">Argentina</option><option value="Fiji">Fiji</option><option value="Taiwan">Taiwan</option><option value="Portugal">Portugal</option><option value="Ghana">Ghana</option><option value="Israel">Israel</option><option value="Bulgaria">Bulgaria</option><option value="Lebanon">Lebanon</option><option value="Vietnam">Vietnam</option><option value="Turkey">Turkey</option><option value="Sweden">Sweden</option><option value="Bolivia">Bolivia</option><option value="Kenya">Kenya</option><option value="Bangladesh">Bangladesh</option><option value="Peru">Peru</option><option value="Ethiopia">Ethiopia</option><option value="Hungary">Hungary</option><option value="South Korea">South Korea</option><option value="restricted access">restricted access</option><option value="Ecuador">Ecuador</option><option value="Austria">Austria</option><option value="Malaysia">Malaysia</option><option value="Morocco">Morocco</option><option value="Tanzania">Tanzania</option><option value="New Zealand">New Zealand</option><option value="Nepal">Nepal</option><option value="Tunisia">Tunisia</option><option value="Myanmar">Myanmar</option><option value="Philippines">Philippines</option><option value="Latvia">Latvia</option><option value="Croatia">Croatia</option><option value="Romania">Romania</option><option value="Iraq">Iraq</option><option value="Uganda">Uganda</option><option value="Paraguay">Paraguay</option><option value="Qatar">Qatar</option><option value="Algeria">Algeria</option><option value="Côte d'Ivoire">Côte d'Ivoire</option><option value="Venezuela">Venezuela</option><option value="Kuwait">Kuwait</option><option value="Uruguay">Uruguay</option><option value="Cyprus">Cyprus</option><option value="Ireland">Ireland</option><option value="Kazakhstan">Kazakhstan</option><option value="Armenia">Armenia</option><option value="Guatemala">Guatemala</option><option value="Pacific Ocean">Pacific Ocean</option><option value="Haiti">Haiti</option><option value="Lithuania">Lithuania</option><option value="Nicaragua">Nicaragua</option><option value="Slovakia">Slovakia</option><option value="Niger">Niger</option><option value="Serbia">Serbia</option><option value="Iran">Iran</option><option value="Jordan">Jordan</option><option value="Puerto Rico">Puerto Rico</option><option value="Afghanistan">Afghanistan</option><option value="Albania">Albania</option><option value="Cambodia">Cambodia</option><option value="Panama">Panama</option><option value="United Arab Emirates">United Arab Emirates</option><option value="Georgia">Georgia</option><option value="Indian Ocean">Indian Ocean</option><option value="Sierra Leone">Sierra Leone</option><option value="Sudan">Sudan</option><option value="Zambia">Zambia</option><option value="Burkina Faso">Burkina Faso</option><option value="Cameroon">Cameroon</option><option value="Costa Rica">Costa Rica</option><option value="Democratic Republic of the Congo">Democratic Republic of the Congo</option><option value="Gaza Strip">Gaza Strip</option><option value="Greenland">Greenland</option><option value="Rwanda">Rwanda</option><option value="Bahrain">Bahrain</option><option value="Benin">Benin</option><option value="Dominican Republic">Dominican Republic</option><option value="Gambia">Gambia</option><option value="Guernsey">Guernsey</option><option value="Libya">Libya</option><option value="Republic of the Congo">Republic of the Congo</option><option value="Reunion">Reunion</option><option value="Senegal">Senegal</option><option value="Tokyo">Tokyo</option>
+                </select>
+            </label>
+            <label class="filter-label">
+                <span>Source</span>
+                <select class="filter-select" data-filter-key="source">
+                    <option value="">All</option><option value="respiratory">respiratory</option><option value="healthcare setting">healthcare setting</option><option value="urinary">urinary</option><option value="skin/wound">skin/wound</option><option value="blood">blood</option><option value="clinical (unspecified)">clinical (unspecified)</option><option value="environmental">environmental</option><option value="gastrointestinal">gastrointestinal</option><option value="culture/lab">culture/lab</option><option value="tissue (unspecified)">tissue (unspecified)</option><option value="unspecified">unspecified</option><option value="bodily fluid">bodily fluid</option><option value="ear">ear</option><option value="oral">oral</option><option value="ocular">ocular</option><option value="animal/livestock">animal/livestock</option><option value="catheter/device">catheter/device</option><option value="bone/joint">bone/joint</option><option value="nasal/screening">nasal/screening</option><option value="food">food</option><option value="genital">genital</option><option value="csf">csf</option>
+                </select>
+            </label>
+            <label class="filter-label">
+                <span>Host</span>
+                <select class="filter-select" data-filter-key="host">
+                    <option value="">All</option><option value="Homo sapiens">Homo sapiens</option><option value="not applicable">not applicable</option><option value="patient">patient</option><option value="missing">missing</option><option value="P-trap">P-trap</option><option value="not collected">not collected</option><option value="Canis lupus familiaris">Canis lupus familiaris</option><option value="Environmental">Environmental</option><option value="Canis lupus">Canis lupus</option><option value="Environment">Environment</option><option value="Not applicable">Not applicable</option><option value="dog">dog</option><option value="Gallus gallus domesticus">Gallus gallus domesticus</option><option value="U-Bend">U-Bend</option><option value="equidae">equidae</option><option value="Felis catus">Felis catus</option><option value="Feline">Feline</option><option value="Water">Water</option><option value="bovine">bovine</option><option value="Gallus gallus">Gallus gallus</option><option value="Canine">Canine</option><option value="not available: not collected">not available: not collected</option><option value="WWTP inflow">WWTP inflow</option><option value="cattle">cattle</option><option value="canine">canine</option><option value="Bos taurus">Bos taurus</option><option value="Homo sapiens sapiens">Homo sapiens sapiens</option><option value="chicken">chicken</option><option value="Felidae">Felidae</option><option value="cow">cow</option><option value="environment">environment</option><option value="Equus">Equus</option><option value="Pseudomonas">Pseudomonas</option><option value="WW outflow Samariterstift">WW outflow Samariterstift</option><option value="water">water</option><option value="Bos indicus">Bos indicus</option><option value="Dendrocygna viduata">Dendrocygna viduata</option><option value="Laboratory strain">Laboratory strain</option><option value="Reptilia">Reptilia</option><option value="Sus scrofa domesticus">Sus scrofa domesticus</option><option value="Zophobas morio">Zophobas morio</option><option value="sugarcane">sugarcane</option><option value="Bos taurus indicus">Bos taurus indicus</option><option value="Control Strain">Control Strain</option><option value="Delphinidae">Delphinidae</option><option value="Dog">Dog</option><option value="Equus caballus">Equus caballus</option><option value="Phalangeriformes">Phalangeriformes</option><option value="Solanum lycopersicum">Solanum lycopersicum</option><option value="Triticum turgidum subsp. durum cv. Svevo">Triticum turgidum subsp. durum cv. Svevo</option><option value="cat">cat</option><option value="coyote">coyote</option><option value="dolphin">dolphin</option><option value="feline">feline</option><option value="Agaricus bisporus">Agaricus bisporus</option><option value="Allium cepa">Allium cepa</option><option value="Amaranthus spinosus">Amaranthus spinosus</option><option value="Capra hircus">Capra hircus</option><option value="Cat">Cat</option><option value="Equus ferus caballus">Equus ferus caballus</option><option value="Holotrichia oblita">Holotrichia oblita</option><option value="Humpbacked fly">Humpbacked fly</option><option value="Macrobrachium rosenbergii">Macrobrachium rosenbergii</option><option value="Musca domestica">Musca domestica</option><option value="Oyster">Oyster</option><option value="Testudines">Testudines</option><option value="Triticum aestivum">Triticum aestivum</option><option value="Wastewater">Wastewater</option><option value="Aglaonema">Aglaonema</option><option value="Astronotus ocellatus">Astronotus ocellatus</option><option value="Atriplex portulacoides">Atriplex portulacoides</option><option value="Bacteria">Bacteria</option><option value="Black rice">Black rice</option><option value="Bothrops asper">Bothrops asper</option><option value="Camellia sinensis">Camellia sinensis</option><option value="Canis">Canis</option><option value="Cervus elaphus">Cervus elaphus</option><option value="Chinese chive">Chinese chive</option><option value="Cicer arietinum">Cicer arietinum</option><option value="Citrus x aurantiifolia">Citrus x aurantiifolia</option><option value="Degraded seaweed">Degraded seaweed</option><option value="Diploderma yangi">Diploderma yangi</option><option value="Diplothrix legata">Diplothrix legata</option><option value="Echis carinatus">Echis carinatus</option><option value="Equus asinus">Equus asinus</option><option value="Feline sp.">Feline sp.</option><option value="Hermetia illucens">Hermetia illucens</option><option value="Holstein cow">Holstein cow</option><option value="Homo">Homo</option><option value="Human urine">Human urine</option><option value="Leporidae">Leporidae</option><option value="Macropodidae">Macropodidae</option><option value="Macropus">Macropus</option><option value="Magellanic penguin">Magellanic penguin</option><option value="Maize">Maize</option><option value="Mink">Mink</option><option value="Morus alba">Morus alba</option><option value="Mus musculus CF-1">Mus musculus CF-1</option><option value="NIST Mixed Microbial RM strain">NIST Mixed Microbial RM strain</option><option value="Nicotiana tabacum">Nicotiana tabacum</option><option value="Nothobranchius guentheri">Nothobranchius guentheri</option><option value="Oreochromis niloticus (Nile tilapia)">Oreochromis niloticus (Nile tilapia)</option><option value="Oryctolagus cuniculus">Oryctolagus cuniculus</option><option value="Oryza sativa">Oryza sativa</option><option value="Oryza sativa indica RPBio 226">Oryza sativa indica RPBio 226</option><option value="Pelodiscus sinensis">Pelodiscus sinensis</option><option value="Petroleum hydrocarbon contamination of soil">Petroleum hydrocarbon contamination of soil</option><option value="Phascolarctos cinereus">Phascolarctos cinereus</option><option value="Photinia glabra">Photinia glabra</option><option value="Physignathus cocincinus">Physignathus cocincinus</option><option value="Pinnipedia">Pinnipedia</option><option value="Plant">Plant</option><option value="Plant:tobacco plant">Plant:tobacco plant</option><option value="Plantae">Plantae</option><option value="Psittaciformes">Psittaciformes</option><option value="Sesamum indicum">Sesamum indicum</option><option value="Severely burned patient">Severely burned patient</option><option value="Subsurface shale">Subsurface shale</option><option value="Sus scrofa">Sus scrofa</option><option value="Sus scrofa cristatus">Sus scrofa cristatus</option><option value="Tetradesmus dimorphus">Tetradesmus dimorphus</option><option value="Tobacco">Tobacco</option><option value="Tursiops truncatus (Bottlenose dolphin)">Tursiops truncatus (Bottlenose dolphin)</option><option value="Turtle">Turtle</option><option value="Vegetable">Vegetable</option><option value="Zea mays">Zea mays</option><option value="ZymoBIOMICS Microbial Community Standard Strain">ZymoBIOMICS Microbial Community Standard Strain</option><option value="activated sludge">activated sludge</option><option value="canis">canis</option><option value="cotton">cotton</option><option value="cystic fibrosis (CF) patients">cystic fibrosis (CF) patients</option><option value="elephant">elephant</option><option value="environmental">environmental</option><option value="falcons">falcons</option><option value="fly">fly</option><option value="forest musk deer">forest musk deer</option><option value="homo-sapiens">homo-sapiens</option><option value="horse">horse</option><option value="humen being">humen being</option><option value="male">male</option><option value="mice">mice</option><option value="mouse">mouse</option><option value="nematode">nematode</option><option value="orange">orange</option><option value="pig">pig</option><option value="potato">potato</option><option value="rhizosphere of Helianthus annuus">rhizosphere of Helianthus annuus</option><option value="rice">rice</option><option value="soil">soil</option><option value="strawberry">strawberry</option><option value="swallow">swallow</option>
+                </select>
+            </label>
+            <label class="filter-label">
+                <span>Year</span>
+                <select class="filter-select" data-filter-key="year">
+                    <option value="">All</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option><option value="1999">1999</option><option value="1998">1998</option><option value="1997">1997</option><option value="1996">1996</option><option value="1995">1995</option><option value="1994">1994</option><option value="1993">1993</option><option value="1992">1992</option><option value="1991">1991</option><option value="1990">1990</option><option value="1989">1989</option><option value="1988">1988</option><option value="1987">1987</option><option value="1986">1986</option><option value="1985">1985</option><option value="1984">1984</option><option value="1983">1983</option><option value="1982">1982</option><option value="1981">1981</option><option value="1980">1980</option><option value="1979">1979</option><option value="1978">1978</option><option value="1975">1975</option><option value="1971">1971</option><option value="1970">1970</option><option value="1969">1969</option><option value="1967">1967</option><option value="1963">1963</option><option value="1962">1962</option><option value="1961">1961</option><option value="1960">1960</option><option value="1959">1959</option><option value="1958">1958</option><option value="1957">1957</option><option value="1955">1955</option><option value="1954">1954</option><option value="1953">1953</option><option value="1950">1950</option><option value="1949">1949</option><option value="1946">1946</option><option value="1944">1944</option><option value="1938">1938</option><option value="1937">1937</option><option value="1936">1936</option><option value="1925">1925</option><option value="1924">1924</option><option value="1923">1923</option><option value="1921">1921</option><option value="1918">1918</option><option value="1905">1905</option><option value="1900">1900</option>
+                </select>
+            </label>
+            <label class="filter-label">
+                <span>Assembly</span>
+                <select class="filter-select" data-filter-key="assembly_level">
+                    <option value="">All</option><option value="Contig">Contig</option><option value="Scaffold">Scaffold</option><option value="Complete Genome">Complete Genome</option><option value="Chromosome">Chromosome</option>
+                </select>
+            </label>
+            <label class="filter-label">
+                <span>Assembly QC</span>
+                <select id="qc-filter">
+                    <option value="">All genomes</option>
+                    <option value="pass">✓ CheckM pass (≥95/≤5)</option>
+                    <option value="unassessed">No CheckM</option>
+                    <option value="fail">Failed threshold</option>
+                </select>
+            </label>
+            <label class="filter-label">
+                <span>RefSeq</span>
+                <select id="gcf-filter">
+                    <option value="">All</option>
+                    <option value="yes">Has GCF</option>
+                    <option value="no">GCA only</option>
+                </select>
+            </label>
+            <div class="col-toggle-wrap">
+                <button class="col-toggle-btn" id="col-toggle-btn">⚙ Columns</button>
+                <div class="col-panel" id="col-panel"></div>
+            </div>
+            <button class="export-btn secondary" id="flt-clear"
+                    style="padding:9px 16px;border:2px solid var(--border);background:white;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.4px;">
+                ✕ Clear
+            </button>
+        </div>
+    </div>
+    <div class="filter-chips" id="filter-chips"></div>
+
+    <div class="snapshot" id="snapshot"></div>
+
+    <div class="controls">
+        <div class="search-wrapper">
+            <input type="text" id="search" placeholder="Search accession, country, source, strain, BioProject...">
+        </div>
+        <div class="export-bar">
+            <span class="sel-counter" id="sel-counter">0 selected</span>
+            <select class="scope-select" id="export-scope">
+                <option value="visible">Filtered rows</option>
+                <option value="selected">Selected rows</option>
+            </select>
+            <button class="export-btn" data-fmt="tsv">⬇ TSV</button>
+            <button class="export-btn" data-fmt="csv">⬇ CSV</button>
+            <button class="export-btn" data-fmt="json">⬇ JSON</button>
+            <button class="export-btn secondary" data-fmt="accessions">🧬 Accessions</button>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <div class="table-scroll">
+            <table id="data-table">
+                <thead id="table-head"></thead>
+                <tbody id="table-body">
+                    <tr><td colspan="12"><div class="loading-banner">⏳ Loading genomes…</div></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+    <div class="note-block">
+        <h3>📖 Reading this page</h3>
+        <p>
+            All metadata comes from NCBI BioSample records attached to PSEUDA genomes.
+            The <strong>Assembly QC</strong> filter uses CheckM: genomes with ≥95% completeness
+            and ≤5% contamination are labeled "pass"; genomes without any CheckM assessment
+            are labeled "no CheckM." The <strong>RefSeq</strong> column shows whether a
+            genome has a corresponding GCF assembly in RefSeq.
+        </p>
+        <p style="margin-top:10px;">
+            The <strong>⚙ Columns</strong> panel toggles additional QC and provenance columns
+            — CheckM scores, BUSCO completeness, GC%, N50, sequencing platform, submitter,
+            release date, WGS project accession, and dual GCA/GCF accessions. Selections
+            persist in your browser across sessions.
+        </p>
+    </div>
+
+</main>
+
+<footer class="argus-footer">
+    <div class="footer-line full-name">
+        <strong>PSEUDA</strong> — Pseudomonas aeruginosa Unified Surveillance &amp; Data Atlas
+    </div>
+    <div class="footer-line">
+        Part of the <strong style="color:#d4af37;">ARGUS</strong> family ·
+        University of Ghana Medical School · MIT License
+    </div>
+    <div class="footer-line">
+        Data updated 2026-11-20 17:10:17 ·
+        <a href="https://github.com/bbeckley-hub/pseuda">GitHub</a> ·
+        <a href="about.html">About</a> ·
+        <a href="mailto:brownbeckley94@gmail.com">Contact</a>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/chart.min.js"></script>
+<script>
+
+const STATS = {"total":59404,"countries":118,"sources":22,"hosts":151,"year_min":1900,"year_max":2026,"no_country":6472,"qc_pass":22631,"qc_fail":672,"qc_unassessed":36101,"qc_pass_pct":38.1,"gcf_yes":17754,"gcf_pct":29.9,"top_countries":[["United States",15039],["China",9317],["Canada",3954],["Australia",2853],["Spain",2043],["France",2040],["Germany",1554],["Saudi Arabia",1340],["Netherlands",1237],["Japan",1117],["United Kingdom",913],["Singapore",804],["India",784],["Switzerland",717],["Russian Federation",699],["Brazil",627],["Italy",403],["Mexico",385],["Norway",351],["Denmark",344]],"top_sources":[["respiratory",18976],["healthcare setting",6571],["urinary",4249],["skin/wound",3287],["blood",3147],["clinical (unspecified)",2511],["environmental",2289],["gastrointestinal",1901],["culture/lab",1834],["tissue (unspecified)",1200],["unspecified",946],["bodily fluid",543],["ear",490],["oral",462],["ocular",309],["animal/livestock",180],["catheter/device",129],["bone/joint",104],["nasal/screening",84],["food",76]],"top_hosts":[["Homo sapiens",48130],["not applicable",1640],["patient",410],["missing",379],["P-trap",378],["not collected",297],["Canis lupus familiaris",295],["Environmental",275],["Canis lupus",59],["Environment",46],["Not applicable",43],["dog",43],["Gallus gallus domesticus",37],["U-Bend",31],["equidae",31]],"top_strains":[["CFRL18",281],["308",203],["Pseudomonas aeruginosa",64],["Liverpool Epidemic Strain",40],["1894",39],["AUST-02 substr. M3L7",24],["P24",22],["Microbial",20],["P. aeruginosa",19],["PAO1",18],["17",17],["MDRGX",17],["P33",17],["ST5",17],["51",16],["282",16],["ST13",16],["ST235",15],["ST9",15],["98",14]],"assembly_dist":[["Contig",50401],["Scaffold",6675],["Complete Genome",2066],["Chromosome",262]],"year_dist":[[1900,21],[1905,4],[1918,23],[1921,2],[1923,2],[1924,2],[1925,1],[1936,1],[1937,1],[1938,3],[1944,2],[1946,1],[1949,1],[1950,1],[1953,1],[1954,1],[1955,5],[1957,7],[1958,2],[1959,1],[1960,3],[1961,2],[1962,1],[1963,1],[1967,1],[1969,3],[1970,1],[1971,2],[1975,2],[1978,1],[1979,1],[1980,2],[1981,1],[1982,6],[1983,4],[1984,1],[1985,16],[1986,10],[1987,15],[1988,27],[1989,23],[1990,21],[1991,34],[1992,56],[1993,38],[1994,18],[1995,51],[1996,13],[1997,73],[1998,39],[1999,40],[2000,71],[2001,64],[2002,73],[2003,134],[2004,160],[2005,541],[2006,430],[2007,423],[2008,498],[2009,419],[2010,547],[2011,657],[2012,842],[2013,1119],[2014,1063],[2015,1488],[2016,1314],[2017,2308],[2018,5111],[2019,5556],[2020,4044],[2021,4237],[2022,4621],[2023,5044],[2024,4426],[2025,2514],[2026,704]],"continent_dist":[["North America",19415],["Asia",15168],["Europe",11832],["Oceania",3035],["South America",1608],["Africa",1085],["Other",789]],"country_markers":[{"country":"United States","count":15039,"lat":37.09,"lng":-95.71,"continent":"North America"},{"country":"China","count":9317,"lat":35.86,"lng":104.2,"continent":"Asia"},{"country":"Canada","count":3954,"lat":56.13,"lng":-106.35,"continent":"North America"},{"country":"Australia","count":2853,"lat":-25.27,"lng":133.78,"continent":"Oceania"},{"country":"Spain","count":2043,"lat":40.46,"lng":-3.75,"continent":"Europe"},{"country":"France","count":2040,"lat":46.23,"lng":2.21,"continent":"Europe"},{"country":"Germany","count":1554,"lat":51.17,"lng":10.45,"continent":"Europe"},{"country":"Saudi Arabia","count":1340,"lat":23.89,"lng":45.08,"continent":"Asia"},{"country":"Netherlands","count":1237,"lat":52.13,"lng":5.29,"continent":"Europe"},{"country":"Japan","count":1117,"lat":36.2,"lng":138.25,"continent":"Asia"},{"country":"United Kingdom","count":913,"lat":55.38,"lng":-3.44,"continent":"Europe"},{"country":"Singapore","count":804,"lat":1.35,"lng":103.82,"continent":"Asia"},{"country":"India","count":784,"lat":20.59,"lng":78.96,"continent":"Asia"},{"country":"Switzerland","count":717,"lat":46.82,"lng":8.23,"continent":"Europe"},{"country":"Brazil","count":627,"lat":-14.24,"lng":-51.93,"continent":"South America"},{"country":"Italy","count":403,"lat":41.87,"lng":12.57,"continent":"Europe"},{"country":"Mexico","count":385,"lat":23.63,"lng":-102.55,"continent":"North America"},{"country":"Norway","count":351,"lat":60.47,"lng":8.47,"continent":"Europe"},{"country":"Denmark","count":344,"lat":56.26,"lng":9.5,"continent":"Europe"},{"country":"Belgium","count":340,"lat":50.5,"lng":4.47,"continent":"Europe"},{"country":"Thailand","count":319,"lat":15.87,"lng":100.99,"continent":"Asia"},{"country":"Chile","count":318,"lat":-35.68,"lng":-71.54,"continent":"South America"},{"country":"Czechia","count":295,"lat":49.82,"lng":15.47,"continent":"Europe"},{"country":"Slovenia","count":261,"lat":46.15,"lng":14.99,"continent":"Europe"},{"country":"Pakistan","count":251,"lat":30.38,"lng":69.35,"continent":"Asia"},{"country":"Indonesia","count":247,"lat":-0.79,"lng":113.92,"continent":"Asia"},{"country":"Colombia","count":242,"lat":4.57,"lng":-74.3,"continent":"South America"},{"country":"Estonia","count":237,"lat":58.6,"lng":25.01,"continent":"Europe"},{"country":"Nigeria","count":207,"lat":9.08,"lng":8.68,"continent":"Africa"},{"country":"Egypt","count":190,"lat":26.82,"lng":30.8,"continent":"Africa"},{"country":"Poland","count":185,"lat":51.92,"lng":19.15,"continent":"Europe"},{"country":"Greece","count":174,"lat":39.07,"lng":21.82,"continent":"Europe"},{"country":"South Africa","count":166,"lat":-30.56,"lng":22.94,"continent":"Africa"},{"country":"Ukraine","count":146,"lat":48.38,"lng":31.17,"continent":"Europe"},{"country":"Argentina","count":131,"lat":-38.42,"lng":-63.62,"continent":"South America"},{"country":"Fiji","count":130,"lat":-17.71,"lng":178.06,"continent":"Oceania"},{"country":"Taiwan","count":129,"lat":23.7,"lng":120.96,"continent":"Asia"},{"country":"Portugal","count":122,"lat":39.4,"lng":-8.22,"continent":"Europe"},{"country":"Ghana","count":120,"lat":7.95,"lng":-1.02,"continent":"Africa"},{"country":"Israel","count":117,"lat":31.05,"lng":34.85,"continent":"Asia"},{"country":"Bulgaria","count":115,"lat":42.73,"lng":25.49,"continent":"Europe"},{"country":"Lebanon","count":105,"lat":33.85,"lng":35.86,"continent":"Asia"},{"country":"Vietnam","count":95,"lat":14.06,"lng":108.28,"continent":"Asia"},{"country":"Turkey","count":92,"lat":38.96,"lng":35.24,"continent":"Asia"},{"country":"Sweden","count":90,"lat":60.13,"lng":18.64,"continent":"Europe"},{"country":"Bolivia","count":87,"lat":-16.29,"lng":-63.59,"continent":"South America"},{"country":"Kenya","count":86,"lat":-0.02,"lng":37.91,"continent":"Africa"},{"country":"Bangladesh","count":80,"lat":23.68,"lng":90.36,"continent":"Asia"},{"country":"Peru","count":80,"lat":-9.19,"lng":-75.02,"continent":"South America"},{"country":"Hungary","count":71,"lat":47.16,"lng":19.5,"continent":"Europe"},{"country":"Ethiopia","count":71,"lat":9.15,"lng":40.49,"continent":"Africa"},{"country":"South Korea","count":70,"lat":35.91,"lng":127.77,"continent":"Asia"},{"country":"Ecuador","count":65,"lat":-1.83,"lng":-78.18,"continent":"South America"},{"country":"Austria","count":64,"lat":47.52,"lng":14.55,"continent":"Europe"},{"country":"Malaysia","count":60,"lat":4.21,"lng":101.98,"continent":"Asia"},{"country":"Morocco","count":56,"lat":31.79,"lng":-7.09,"continent":"Africa"},{"country":"Tanzania","count":55,"lat":-6.37,"lng":34.89,"continent":"Africa"},{"country":"New Zealand","count":52,"lat":-40.9,"lng":174.89,"continent":"Oceania"},{"country":"Nepal","count":48,"lat":28.39,"lng":84.12,"continent":"Asia"},{"country":"Tunisia","count":39,"lat":33.89,"lng":9.54,"continent":"Africa"},{"country":"Myanmar","count":37,"lat":21.91,"lng":95.96,"continent":"Asia"},{"country":"Philippines","count":36,"lat":12.88,"lng":121.77,"continent":"Asia"},{"country":"Latvia","count":35,"lat":56.88,"lng":24.6,"continent":"Europe"},{"country":"Croatia","count":31,"lat":45.1,"lng":15.2,"continent":"Europe"},{"country":"Romania","count":29,"lat":45.94,"lng":24.97,"continent":"Europe"},{"country":"Iraq","count":28,"lat":33.22,"lng":43.68,"continent":"Asia"},{"country":"Uganda","count":28,"lat":1.37,"lng":32.29,"continent":"Africa"},{"country":"Paraguay","count":27,"lat":-23.44,"lng":-58.44,"continent":"South America"},{"country":"Qatar","count":21,"lat":25.35,"lng":51.18,"continent":"Asia"},{"country":"Algeria","count":20,"lat":28.03,"lng":1.66,"continent":"Africa"},{"country":"Côte d'Ivoire","count":20,"lat":7.54,"lng":-5.55,"continent":"Africa"},{"country":"Venezuela","count":18,"lat":6.42,"lng":-66.59,"continent":"South America"},{"country":"Uruguay","count":13,"lat":-32.52,"lng":-55.77,"continent":"South America"},{"country":"Kuwait","count":13,"lat":29.31,"lng":47.48,"continent":"Asia"},{"country":"Cyprus","count":11,"lat":35.13,"lng":33.43,"continent":"Asia"},{"country":"Ireland","count":11,"lat":53.41,"lng":-8.24,"continent":"Europe"},{"country":"Kazakhstan","count":11,"lat":48.02,"lng":66.92,"continent":"Asia"},{"country":"Guatemala","count":10,"lat":15.78,"lng":-90.23,"continent":"North America"},{"country":"Armenia","count":10,"lat":40.07,"lng":45.04,"continent":"Asia"},{"country":"Haiti","count":8,"lat":18.97,"lng":-72.29,"continent":"North America"},{"country":"Lithuania","count":7,"lat":55.17,"lng":23.88,"continent":"Europe"},{"country":"Slovakia","count":7,"lat":48.67,"lng":19.7,"continent":"Europe"},{"country":"Nicaragua","count":7,"lat":12.87,"lng":-85.21,"continent":"North America"},{"country":"Serbia","count":6,"lat":44.02,"lng":21.01,"continent":"Europe"},{"country":"Niger","count":6,"lat":17.61,"lng":8.08,"continent":"Africa"},{"country":"Puerto Rico","count":5,"lat":18.22,"lng":-66.59,"continent":"North America"},{"country":"Iran","count":5,"lat":32.43,"lng":53.69,"continent":"Asia"},{"country":"Jordan","count":5,"lat":30.59,"lng":36.24,"continent":"Asia"},{"country":"Albania","count":4,"lat":41.15,"lng":20.17,"continent":"Europe"},{"country":"Cambodia","count":4,"lat":12.57,"lng":104.99,"continent":"Asia"},{"country":"Afghanistan","count":4,"lat":33.94,"lng":67.71,"continent":"Asia"},{"country":"Panama","count":4,"lat":8.54,"lng":-80.78,"continent":"North America"},{"country":"United Arab Emirates","count":4,"lat":23.42,"lng":53.85,"continent":"Asia"},{"country":"Sudan","count":3,"lat":12.86,"lng":30.22,"continent":"Africa"},{"country":"Georgia","count":3,"lat":42.32,"lng":43.36,"continent":"Asia"},{"country":"Sierra Leone","count":3,"lat":8.46,"lng":-11.78,"continent":"Africa"},{"country":"Zambia","count":3,"lat":-13.13,"lng":27.85,"continent":"Africa"},{"country":"Burkina Faso","count":2,"lat":12.24,"lng":-1.56,"continent":"Africa"},{"country":"Rwanda","count":2,"lat":-1.94,"lng":29.87,"continent":"Africa"},{"country":"Democratic Republic of the Congo","count":2,"lat":-4.04,"lng":21.76,"continent":"Africa"},{"country":"Cameroon","count":2,"lat":7.37,"lng":12.35,"continent":"Africa"},{"country":"Costa Rica","count":2,"lat":9.75,"lng":-83.75,"continent":"North America"},{"country":"Benin","count":1,"lat":9.31,"lng":2.32,"continent":"Africa"},{"country":"Gambia","count":1,"lat":13.44,"lng":-15.31,"continent":"Africa"},{"country":"Libya","count":1,"lat":26.34,"lng":17.23,"continent":"Africa"},{"country":"Bahrain","count":1,"lat":25.93,"lng":50.64,"continent":"Asia"},{"country":"Senegal","count":1,"lat":14.5,"lng":-14.45,"continent":"Africa"},{"country":"Dominican Republic","count":1,"lat":18.74,"lng":-70.16,"continent":"North America"}],"map_skipped":10,"heatmap_cs":{"rows":["United States","China","Canada","Australia","Spain","France","Germany","Saudi Arabia","Netherlands","Japan","United Kingdom","Singapore","India","Switzerland","Russian Federation"],"cols":["respiratory","healthcare setting","urinary","skin/wound","blood","clinical (unspecified)","environmental","gastrointestinal","culture/lab","tissue (unspecified)"],"data":[[5696,872,2246,1414,845,57,444,322,87,660],[2336,1467,200,186,190,467,401,595,678,170],[919,1805,18,32,197,0,556,219,35,2],[549,313,86,111,75,1171,68,12,7,13],[568,1,87,43,146,385,9,40,1,1],[324,863,153,101,69,70,102,45,16,5],[334,319,52,44,11,40,60,34,157,3],[65,1,16,8,20,0,0,0,0,1],[614,31,102,86,19,0,8,101,23,18],[362,2,159,79,71,19,40,20,2,3],[554,0,23,78,17,0,28,39,19,9],[85,101,87,90,160,15,18,12,197,4],[125,18,98,72,76,16,51,4,8,22],[140,170,11,39,12,0,116,4,22,7],[84,4,16,46,5,0,4,5,316,87]]},"heatmap_ch":{"rows":["United States","China","Canada","Australia","Spain","France","Germany","Saudi Arabia","Netherlands","Japan","United Kingdom","Singapore","India","Switzerland","Russian Federation"],"cols":["Homo sapiens","not applicable","patient","missing","P-trap","not collected","Canis lupus familiaris","Environmental","Canis lupus","Environment"],"data":[[13833,23,0,19,0,257,77,2,0,0],[7784,446,410,10,0,1,0,0,0,0],[2467,873,0,2,0,0,0,266,0,0],[2697,19,0,14,0,0,0,0,13,0],[1831,64,0,0,0,0,0,0,0,0],[1313,72,0,1,378,1,0,0,0,41],[946,2,0,8,0,0,53,0,0,0],[169,0,0,0,0,0,0,0,0,0],[1205,0,0,0,0,0,0,0,0,0],[984,25,0,1,0,0,1,0,0,0],[747,7,0,1,0,3,24,0,41,0],[583,0,0,197,0,0,0,0,0,0],[617,1,0,3,0,0,1,0,1,0],[351,23,0,0,0,0,0,0,0,0],[408,8,0,0,0,0,0,0,0,0]]},"heatmap_sh":{"rows":["respiratory","healthcare setting","urinary","skin/wound","blood","clinical (unspecified)","environmental","gastrointestinal","culture/lab","tissue (unspecified)"],"cols":["Homo sapiens","not applicable","patient","missing","P-trap","not collected","Canis lupus familiaris","Environmental","Canis lupus","Environment"],"data":[[18342,3,0,1,0,0,1,0,2,0],[3994,1146,410,11,378,92,0,0,0,2],[4101,0,0,1,0,0,7,0,2,0],[3175,0,0,0,0,0,26,0,6,0],[3126,1,0,1,0,0,0,0,0,0],[2284,27,0,0,0,0,0,0,0,0],[280,182,0,23,0,165,0,272,0,41],[1587,0,0,2,0,0,36,0,0,0],[1226,11,0,202,0,6,1,0,3,0],[933,100,0,12,0,4,0,0,0,0]]},"filter_values":{"country":["United States","China","Canada","Australia","Spain","France","Germany","Saudi Arabia","Netherlands","Japan","United Kingdom","Singapore","India","Switzerland","Russian Federation","Brazil","Italy","Mexico","Norway","Denmark","Belgium","Thailand","Chile","Czechia","Slovenia","Pakistan","Indonesia","Colombia","Estonia","Nigeria","Egypt","Poland","Greece","South Africa","Ukraine","Argentina","Fiji","Taiwan","Portugal","Ghana","Israel","Bulgaria","Lebanon","Vietnam","Turkey","Sweden","Bolivia","Kenya","Bangladesh","Peru","Ethiopia","Hungary","South Korea","restricted access","Ecuador","Austria","Malaysia","Morocco","Tanzania","New Zealand","Nepal","Tunisia","Myanmar","Philippines","Latvia","Croatia","Romania","Iraq","Uganda","Paraguay","Qatar","Algeria","Côte d'Ivoire","Venezuela","Kuwait","Uruguay","Cyprus","Ireland","Kazakhstan","Armenia","Guatemala","Pacific Ocean","Haiti","Lithuania","Nicaragua","Slovakia","Niger","Serbia","Iran","Jordan","Puerto Rico","Afghanistan","Albania","Cambodia","Panama","United Arab Emirates","Georgia","Indian Ocean","Sierra Leone","Sudan","Zambia","Burkina Faso","Cameroon","Costa Rica","Democratic Republic of the Congo","Gaza Strip","Greenland","Rwanda","Bahrain","Benin","Dominican Republic","Gambia","Guernsey","Libya","Republic of the Congo","Reunion","Senegal","Tokyo"],"source":["respiratory","healthcare setting","urinary","skin/wound","blood","clinical (unspecified)","environmental","gastrointestinal","culture/lab","tissue (unspecified)","unspecified","bodily fluid","ear","oral","ocular","animal/livestock","catheter/device","bone/joint","nasal/screening","food","genital","csf"],"host":["Homo sapiens","not applicable","patient","missing","P-trap","not collected","Canis lupus familiaris","Environmental","Canis lupus","Environment","Not applicable","dog","Gallus gallus domesticus","U-Bend","equidae","Felis catus","Feline","Water","bovine","Gallus gallus","Canine","not available: not collected","WWTP inflow","cattle","canine","Bos taurus","Homo sapiens sapiens","chicken","Felidae","cow","environment","Equus","Pseudomonas","WW outflow Samariterstift","water","Bos indicus","Dendrocygna viduata","Laboratory strain","Reptilia","Sus scrofa domesticus","Zophobas morio","sugarcane","Bos taurus indicus","Control Strain","Delphinidae","Dog","Equus caballus","Phalangeriformes","Solanum lycopersicum","Triticum turgidum subsp. durum cv. Svevo","cat","coyote","dolphin","feline","Agaricus bisporus","Allium cepa","Amaranthus spinosus","Capra hircus","Cat","Equus ferus caballus","Holotrichia oblita","Humpbacked fly","Macrobrachium rosenbergii","Musca domestica","Oyster","Testudines","Triticum aestivum","Wastewater","Aglaonema","Astronotus ocellatus","Atriplex portulacoides","Bacteria","Black rice","Bothrops asper","Camellia sinensis","Canis","Cervus elaphus","Chinese chive","Cicer arietinum","Citrus x aurantiifolia","Degraded seaweed","Diploderma yangi","Diplothrix legata","Echis carinatus","Equus asinus","Feline sp.","Hermetia illucens","Holstein cow","Homo","Human urine","Leporidae","Macropodidae","Macropus","Magellanic penguin","Maize","Mink","Morus alba","Mus musculus CF-1","NIST Mixed Microbial RM strain","Nicotiana tabacum","Nothobranchius guentheri","Oreochromis niloticus (Nile tilapia)","Oryctolagus cuniculus","Oryza sativa","Oryza sativa indica RPBio 226","Pelodiscus sinensis","Petroleum hydrocarbon contamination of soil","Phascolarctos cinereus","Photinia glabra","Physignathus cocincinus","Pinnipedia","Plant","Plant:tobacco plant","Plantae","Psittaciformes","Sesamum indicum","Severely burned patient","Subsurface shale","Sus scrofa","Sus scrofa cristatus","Tetradesmus dimorphus","Tobacco","Tursiops truncatus (Bottlenose dolphin)","Turtle","Vegetable","Zea mays","ZymoBIOMICS Microbial Community Standard Strain","activated sludge","canis","cotton","cystic fibrosis (CF) patients","elephant","environmental","falcons","fly","forest musk deer","homo-sapiens","horse","humen being","male","mice","mouse","nematode","orange","pig","potato","rhizosphere of Helianthus annuus","rice","soil","strawberry","swallow"],"year":["2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","2014","2013","2012","2011","2010","2009","2008","2007","2006","2005","2004","2003","2002","2001","2000","1999","1998","1997","1996","1995","1994","1993","1992","1991","1990","1989","1988","1987","1986","1985","1984","1983","1982","1981","1980","1979","1978","1975","1971","1970","1969","1967","1963","1962","1961","1960","1959","1958","1957","1955","1954","1953","1950","1949","1946","1944","1938","1937","1936","1925","1924","1923","1921","1918","1905","1900"],"assembly_level":["Contig","Scaffold","Complete Genome","Chromosome"]},"generated":"2026-11-20 17:10:17"};
+const COLUMNS = [["accession", "Accession", "string"], ["gcf_status", "RefSeq", "string"], ["country", "Country", "string"], ["region", "Region", "string"], ["source", "Source", "string"], ["host", "Host", "string"], ["year", "Year", "string"], ["strain", "Strain", "string"], ["assembly_level", "Assembly", "string"], ["biosample", "BioSample", "string"], ["bioproject", "BioProject", "string"], ["checkm_completeness", "CheckM comp. (%)", "number"], ["checkm_contamination", "CheckM contam. (%)", "number"], ["checkm_marker_set", "CheckM lineage", "string"], ["busco_complete", "BUSCO complete", "string"], ["busco_duplicated", "BUSCO dup.", "string"], ["busco_fragmented", "BUSCO frag.", "string"], ["busco_lineage", "BUSCO lineage", "string"], ["gc_percent", "GC %", "number"], ["total_length", "Total (bp)", "number"], ["n_contigs", "Contigs", "number"], ["n_scaffolds", "Scaffolds", "number"], ["n50_contig", "N50 contig", "number"], ["n50_scaffold", "N50 scaffold", "number"], ["seq_tech", "Seq. tech", "string"], ["submitter", "Submitter", "string"], ["seq_rel_date", "Release date", "string"], ["wgs_project", "WGS project", "string"], ["gca_accession", "GCA accession", "string"], ["gcf_accession", "GCF accession", "string"]];
+const DEFAULT_VISIBLE = ["accession", "gcf_status", "country", "region", "source", "host", "year", "strain", "assembly_level", "biosample", "bioproject"];
+const CONTINENT_COLORS = {"Africa": "#f59e0b", "Asia": "#dc2626", "Europe": "#3b82f6", "North America": "#10b981", "South America": "#8b5cf6", "Oceania": "#06b6d4", "Other": "#94a3b8"};
+const ACCENT = "#06b6d4";
+const COL_KEY = 'pseuda_geography_cols_v2';
+const DATA_URL = "data/geography_genomes.json";
+
+// ── state ──
+let DATA = [];
+let filtered = [];
+let currentPage = 1;
+let pageSize = 100;
+let sortKey = null;
+let sortAsc = true;
+const selected = new Set();
+const filters = {
+    country: "", source: "", host: "", year: "", assembly_level: "",
+    qc_status: "", gcf: "",
+};
+
+// ── DOM ──
+const tbody = document.getElementById('table-body');
+const thead = document.getElementById('table-head');
+const paginationEl = document.getElementById('pagination');
+const selCounter = document.getElementById('sel-counter');
+const colPanel = document.getElementById('col-panel');
+const colToggleBtn = document.getElementById('col-toggle-btn');
+const searchInput = document.getElementById('search');
+
+// ── helpers ──
+function esc(s) {
+    return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function download(filename, content, mime) {
+    const blob = new Blob([content], { type: mime + ';charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+}
+function shortLabel(s, max) {
+    max = max || 26;
+    s = String(s);
+    return s.length <= max ? s : s.slice(0, max - 1) + '…';
+}
+// Matches Python: missing completeness -> unassessed; missing contamination -> fail
+function getQCStatus(row) {
+    const c = parseFloat(row.checkm_completeness);
+    const x = parseFloat(row.checkm_contamination);
+    if (isNaN(c)) return 'unassessed';
+    if (c >= 95 && !isNaN(x) && x <= 5) return 'pass';
+    return 'fail';
+}
+
+// ── column state ──
+function getColumnState() {
+    const saved = localStorage.getItem(COL_KEY);
+    if (saved) {
+        try {
+            const arr = JSON.parse(saved);
+            if (Array.isArray(arr) && arr.length === COLUMNS.length) return arr;
+        } catch (e) {}
+    }
+    const defaults = new Set(DEFAULT_VISIBLE);
+    return COLUMNS.map(c => defaults.has(c[0]));
+}
+function saveColumnState(state) {
+    localStorage.setItem(COL_KEY, JSON.stringify(state));
+}
+function getVisibleColumns() {
+    const state = getColumnState();
+    return COLUMNS.filter((c, i) => state[i]);
+}
+
+// ── filters ──
+function applyFilters() {
+    const term = searchInput.value.trim().toLowerCase();
+    filtered = DATA.filter(row => {
+        if (term) {
+            let found = false;
+            for (const [k] of COLUMNS) {
+                if (String(row[k] || '').toLowerCase().includes(term)) { found = true; break; }
+            }
+            if (!found) return false;
+        }
+        if (filters.country && row.country !== filters.country) return false;
+        if (filters.source && row.source !== filters.source) return false;
+        if (filters.host && row.host !== filters.host) return false;
+        if (filters.year && row.year !== filters.year) return false;
+        if (filters.assembly_level && row.assembly_level !== filters.assembly_level) return false;
+        if (filters.qc_status) {
+            if (getQCStatus(row) !== filters.qc_status) return false;
+        }
+        if (filters.gcf === 'yes' && row.gcf_status !== 'Yes') return false;
+        if (filters.gcf === 'no' && row.gcf_status === 'Yes') return false;
+        return true;
+    });
+    applySort();
+    currentPage = 1;
+    renderBody();
+    renderPagination();
+    renderChips();
+    renderSnapshot();
+}
+
+function applySort() {
+    if (!sortKey) return;
+    const numericCols = new Set([
+        'checkm_completeness', 'checkm_contamination',
+        'gc_percent', 'total_length', 'n_contigs', 'n_scaffolds',
+        'n50_contig', 'n50_scaffold', 'year',
+    ]);
+    filtered.sort((a, b) => {
+        const av = a[sortKey] == null ? '' : a[sortKey];
+        const bv = b[sortKey] == null ? '' : b[sortKey];
+        if (numericCols.has(sortKey)) {
+            const an = parseFloat(av), bn = parseFloat(bv);
+            if (!isNaN(an) && !isNaN(bn)) return sortAsc ? an - bn : bn - an;
+        }
+        return sortAsc
+            ? String(av).localeCompare(String(bv))
+            : String(bv).localeCompare(String(av));
+    });
+}
+
+// ── chips ──
+function renderChips() {
+    const parts = [];
+    if (filters.country)        parts.push(['country', 'Country', filters.country]);
+    if (filters.source)         parts.push(['source', 'Source', filters.source]);
+    if (filters.host)           parts.push(['host', 'Host', filters.host]);
+    if (filters.year)           parts.push(['year', 'Year', filters.year]);
+    if (filters.assembly_level) parts.push(['assembly_level', 'Assembly', filters.assembly_level]);
+    if (filters.qc_status)      parts.push(['qc_status', 'QC',
+        filters.qc_status === 'pass' ? 'CheckM pass (≥95/≤5)'
+        : filters.qc_status === 'fail' ? 'CheckM fail'
+        : 'Unassessed']);
+    if (filters.gcf === 'yes')  parts.push(['gcf', 'RefSeq', 'Has GCF']);
+    if (filters.gcf === 'no')   parts.push(['gcf', 'RefSeq', 'No GCF']);
+
+    document.getElementById('filter-chips').innerHTML = parts.map(([k, l, v]) =>
+        '<span class="chip">' + l + ': <strong>' + esc(v) + '</strong>' +
+        '<button data-clear="' + k + '">×</button></span>'
+    ).join('');
+    document.querySelectorAll('#filter-chips button').forEach(b => {
+        b.addEventListener('click', () => {
+            const k = b.dataset.clear;
+            filters[k] = "";
+            const sel = document.querySelector('.filter-select[data-filter-key="' + k + '"]');
+            if (sel) sel.value = '';
+            if (k === 'qc_status') document.getElementById('qc-filter').value = '';
+            if (k === 'gcf') document.getElementById('gcf-filter').value = '';
+            applyFilters();
+        });
+    });
+}
+
+// ── snapshot ──
+function renderSnapshot() {
+    const n = filtered.length;
+    if (n === 0) {
+        document.getElementById('snapshot').innerHTML =
+            '<div class="snap-title">Live snapshot</div>' +
+            '<div class="snap-body">No genomes match the current filters.</div>';
+        return;
+    }
+    let qcPass = 0, qcUnassessed = 0, gcf = 0;
+    for (const r of filtered) {
+        const s = getQCStatus(r);
+        if (s === 'pass') qcPass++;
+        else if (s === 'unassessed') qcUnassessed++;
+        if (r.gcf_status === 'Yes') gcf++;
+    }
+    const parts = [];
+    if (filters.country)        parts.push('from <strong>' + esc(filters.country) + '</strong>');
+    if (filters.source)         parts.push('isolated from <strong>' + esc(filters.source) + '</strong>');
+    if (filters.host)           parts.push('host <strong>' + esc(filters.host) + '</strong>');
+    if (filters.year)           parts.push('collected in <strong>' + esc(filters.year) + '</strong>');
+    if (filters.assembly_level) parts.push('assembly level <strong>' + esc(filters.assembly_level) + '</strong>');
+    const desc = parts.length ? ' filtered to genomes ' + parts.join(', ') + '.' : ' across the full collection.';
+    document.getElementById('snapshot').innerHTML =
+        '<div class="snap-title">Live snapshot</div>' +
+        '<div class="snap-body"><strong>' + n.toLocaleString() + '</strong> genomes' + desc + ' ' +
+        '<strong>' + qcPass.toLocaleString() + '</strong> (' + (qcPass/n*100).toFixed(1) + '%) are CheckM-validated; ' +
+        '<strong>' + qcUnassessed.toLocaleString() + '</strong> have no CheckM assessment. ' +
+        '<strong>' + gcf.toLocaleString() + '</strong> (' + (gcf/n*100).toFixed(1) + '%) have a RefSeq sibling.' +
+        '</div>';
+}
+
+// ── table ──
+function renderHead() {
+    const cols = getVisibleColumns();
+    let html = '<tr>';
+    html += '<th class="checkbox-col"><input type="checkbox" id="select-all"></th>';
+    for (const [key, label] of cols) {
+        html += '<th class="sortable" data-key="' + key + '">' + label + '</th>';
+    }
+    html += '</tr>';
+    thead.innerHTML = html;
+
+    thead.querySelectorAll('th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+            const key = th.dataset.key;
+            if (sortKey === key) sortAsc = !sortAsc;
+            else { sortKey = key; sortAsc = true; }
+            applySort();
+            renderBody();
+        });
+    });
+    const selectAll = document.getElementById('select-all');
+    if (selectAll) {
+        selectAll.addEventListener('change', e => {
+            const pageRows = getVisibleRows();
+            if (e.target.checked) pageRows.forEach(r => selected.add(r.accession));
+            else pageRows.forEach(r => selected.delete(r.accession));
+            renderBody();
+            updateSelectAll();
+        });
+    }
+}
+
+function getVisibleRows() {
+    const start = (currentPage - 1) * pageSize;
+    return filtered.slice(start, start + pageSize);
+}
+
+function renderBody() {
+    const cols = getVisibleColumns();
+    const rows = getVisibleRows();
+    if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="' + (cols.length + 1) + '">' +
+            '<div class="empty-state"><div class="icon">🔍</div>' +
+            '<div>No matching rows</div></div></td></tr>';
+        updateSelCounter(); updateSelectAll(); return;
+    }
+    tbody.innerHTML = rows.map(row => {
+        const isSel = selected.has(row.accession);
+        let cells = '<td class="checkbox-col">' +
+            '<input type="checkbox" class="row-check" data-acc="' + esc(row.accession) + '"' +
+            ' aria-label="Select ' + esc(row.accession) + '"' +
+            (isSel ? ' checked' : '') + '></td>';
+        for (const [key] of cols) cells += '<td>' + formatCell(key, row[key], row) + '</td>';
+        return '<tr class="' + (isSel ? 'selected' : '') + '" data-acc="' + esc(row.accession) + '">' +
+            cells + '</tr>';
+    }).join('');
+
+    tbody.querySelectorAll('.row-check').forEach(cb => {
+        cb.addEventListener('change', e => {
+            const acc = e.target.dataset.acc;
+            if (e.target.checked) selected.add(acc);
+            else selected.delete(acc);
+            e.target.closest('tr').classList.toggle('selected', e.target.checked);
+            updateSelCounter(); updateSelectAll();
+        });
+    });
+    updateSelCounter(); updateSelectAll();
+}
+
+function updateSelectAll() {
+    const cb = document.getElementById('select-all');
+    if (!cb) return;
+    const pageRows = getVisibleRows();
+    const allSel = pageRows.length > 0 && pageRows.every(r => selected.has(r.accession));
+    const anySel = pageRows.some(r => selected.has(r.accession));
+    cb.checked = allSel;
+    cb.indeterminate = anySel && !allSel;
+}
+
+function formatCell(key, val, row) {
+    const v = val == null ? '' : String(val);
+    if (v === '—' || v === '') return '<span class="dim">—</span>';
+    if (key === 'accession') return '<span class="accession-cell">' + esc(v) + '</span>';
+    if (key === 'country') return '<span class="country-pill">' + esc(v) + '</span>';
+    if (key === 'source') return '<span class="source-pill">' + esc(v) + '</span>';
+    if (key === 'year') return '<span class="year-pill">' + esc(v) + '</span>';
+    if (key === 'gcf_status') {
+        if (v === 'Yes') return '<span class="gcf-yes">✓ Yes</span>';
+        return '<span class="gcf-no">—</span>';
+    }
+    if (key === 'biosample' || key === 'bioproject' ||
+        key === 'gca_accession' || key === 'gcf_accession' ||
+        key === 'wgs_project') {
+        return '<span class="mono-cell">' + esc(v) + '</span>';
+    }
+    if (key === 'checkm_completeness' || key === 'checkm_contamination') {
+        const f = parseFloat(v);
+        if (key === 'checkm_completeness') {
+            let cls = 'qc-mid';
+            if (f >= 95) cls = 'qc-pass';
+            else if (f < 80) cls = 'qc-fail';
+            return '<span class="' + cls + '">' + esc(v) + '</span>';
+        } else {
+            let cls = 'qc-pass';
+            if (f > 10) cls = 'qc-fail';
+            else if (f > 5) cls = 'qc-mid';
+            return '<span class="' + cls + '">' + esc(v) + '</span>';
+        }
+    }
+    if (key === 'gc_percent' || key === 'total_length' ||
+        key === 'n_contigs' || key === 'n_scaffolds' ||
+        key === 'n50_contig' || key === 'n50_scaffold') {
+        return '<span class="mono-cell">' + esc(v) + '</span>';
+    }
+    return esc(v);
+}
+
+// ── pagination ──
+function renderPagination() {
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    paginationEl.innerHTML =
+        '<button id="prev-page"' + (currentPage === 1 ? ' disabled' : '') + '>← Prev</button>' +
+        '<span class="page-info">Page ' + currentPage + ' / ' + totalPages +
+        ' · ' + filtered.length.toLocaleString() + ' rows</span>' +
+        '<button id="next-page"' + (currentPage === totalPages ? ' disabled' : '') + '>Next →</button>' +
+        '<label class="page-size-label">Show <select id="page-size">' +
+        '<option value="50"' + (pageSize === 50 ? ' selected' : '') + '>50</option>' +
+        '<option value="100"' + (pageSize === 100 ? ' selected' : '') + '>100</option>' +
+        '<option value="500"' + (pageSize === 500 ? ' selected' : '') + '>500</option>' +
+        '</select> per page</label>';
+    document.getElementById('prev-page').addEventListener('click', () => {
+        if (currentPage > 1) { currentPage--; renderBody(); renderPagination(); }
+    });
+    document.getElementById('next-page').addEventListener('click', () => {
+        if (currentPage < totalPages) { currentPage++; renderBody(); renderPagination(); }
+    });
+    document.getElementById('page-size').addEventListener('change', e => {
+        pageSize = parseInt(e.target.value);
+        currentPage = 1; renderBody(); renderPagination();
+    });
+}
+
+function updateSelCounter() {
+    selCounter.textContent = selected.size.toLocaleString() + ' selected';
+}
+
+// ── export ──
+function getExportRows() {
+    const scope = document.getElementById('export-scope').value;
+    if (scope === 'selected') return DATA.filter(r => selected.has(r.accession));
+    return filtered;
+}
+
+document.querySelectorAll('.export-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const fmt = btn.dataset.fmt;
+        const rows = getExportRows();
+        if (!rows.length) return;
+        const stamp = new Date().toISOString().slice(0, 10);
+        const base = 'pseuda_geography_' + stamp;
+        const keys = COLUMNS.map(([k]) => k);
+        const headers = COLUMNS.map(([, l]) => l);
+
+        if (fmt === 'tsv') {
+            const lines = [headers.join('\t')];
+            for (const r of rows) lines.push(
+                keys.map(k => String(r[k] || '').replace(/\t/g, ' ')).join('\t')
+            );
+            download(base + '.tsv', lines.join('\n'), 'text/tab-separated-values');
+        } else if (fmt === 'csv') {
+            const h = headers.map(x => '"' + x + '"');
+            const lines = [h.join(',')];
+            for (const r of rows) lines.push(
+                keys.map(k => '"' + String(r[k] || '').replace(/"/g, '""') + '"').join(',')
+            );
+            download(base + '.csv', lines.join('\n'), 'text/csv');
+        } else if (fmt === 'json') {
+            const out = rows.map(r => {
+                const o = {};
+                for (const k of keys) o[k] = r[k];
+                return o;
+            });
+            download(base + '.json', JSON.stringify(out, null, 2), 'application/json');
+        } else if (fmt === 'accessions') {
+            const accs = rows.map(r => r.accession).join('\n');
+            download(base + '_accessions.txt', accs, 'text/plain');
+        }
+    });
+});
+
+// ── column panel ──
+function renderColumnPanel() {
+    const state = getColumnState();
+    const defaultSet = new Set(DEFAULT_VISIBLE);
+    let html = '';
+    let lastGroup = null;
+    COLUMNS.forEach((col, i) => {
+        const group = defaultSet.has(col[0]) ? 'Default' : 'Additional';
+        if (group !== lastGroup) {
+            html += '<div class="col-group-header">' + group + '</div>';
+            lastGroup = group;
+        }
+        html += '<label><input type="checkbox" data-idx="' + i + '"' +
+            (state[i] ? ' checked' : '') +
+            '><span>' + col[1] + '</span></label>';
+    });
+    colPanel.innerHTML = html;
+    colPanel.querySelectorAll('input[type=checkbox]').forEach(cb => {
+        cb.addEventListener('change', e => {
+            const idx = parseInt(e.target.dataset.idx);
+            const newState = getColumnState();
+            newState[idx] = e.target.checked;
+            saveColumnState(newState);
+            renderHead();
+            renderBody();
+        });
+    });
+}
+colToggleBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    colPanel.classList.toggle('open');
+});
+document.addEventListener('click', e => {
+    if (!colPanel.contains(e.target) && e.target !== colToggleBtn) {
+        colPanel.classList.remove('open');
+    }
+});
+
+// ── filters wiring ──
+document.querySelectorAll('.filter-select').forEach(sel => {
+    sel.addEventListener('change', () => {
+        filters[sel.dataset.filterKey] = sel.value;
+        applyFilters();
+    });
+});
+document.getElementById('qc-filter').addEventListener('change', e => {
+    filters.qc_status = e.target.value;
+    applyFilters();
+});
+document.getElementById('gcf-filter').addEventListener('change', e => {
+    filters.gcf = e.target.value;
+    applyFilters();
+});
+document.getElementById('flt-clear').addEventListener('click', () => {
+    for (const k of Object.keys(filters)) filters[k] = '';
+    document.querySelectorAll('.filter-select').forEach(s => s.value = '');
+    document.getElementById('qc-filter').value = '';
+    document.getElementById('gcf-filter').value = '';
+    applyFilters();
+});
+searchInput.addEventListener('input', () => {
+    clearTimeout(window._searchTimer);
+    window._searchTimer = setTimeout(applyFilters, 180);
+});
+
+// ── charts + map ──
+Chart.defaults.font.family = "'Inter', -apple-system, sans-serif";
+Chart.defaults.color = '#475569';
+const charts = {};
+
+function colorsByPosition(n) {
+    const palette = ['#06b6d4','#3b82f6','#8b5cf6','#a855f7','#ec4899','#ef4444',
+                     '#f97316','#f59e0b','#10b981','#14b8a6','#6366f1','#84cc16'];
+    return Array.from({length: n}, (_, i) => palette[i % palette.length]);
+}
+
+function makeDonut(id, items, colors) {
+    const ctx = document.getElementById(id);
+    if (!ctx) return;
+    if (charts[id]) charts[id].destroy();
+    charts[id] = new Chart(ctx, {
+        type: 'doughnut',
+        data: { labels: items.map(x => x.label),
+                 datasets: [{ data: items.map(x => x.count),
+                              backgroundColor: items.map((x, i) => colors(x.label, i)),
+                              borderColor: '#fff', borderWidth: 3 }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '58%',
+                   plugins: { legend: { position: 'right', labels: { font: { size: 11 } } } } },
+    });
+}
+
+function makeHBar(id, items, palette, onClick) {
+    const ctx = document.getElementById(id);
+    if (!ctx) return;
+    if (charts[id]) charts[id].destroy();
+    charts[id] = new Chart(ctx, {
+        type: 'bar',
+        data: { labels: items.map(x => shortLabel(x.label, 26)),
+                 datasets: [{ data: items.map(x => x.count),
+                              backgroundColor: items.map((_, i) => palette[i % palette.length]),
+                              borderRadius: 5 }] },
+        options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+                   plugins: { legend: { display: false },
+                              tooltip: { callbacks: { label: c => c.parsed.x.toLocaleString() + ' genomes' } } },
+                   onClick: onClick,
+                   onHover: (e, items) => { e.native.target.style.cursor = items.length && onClick ? 'pointer' : 'default'; },
+                   scales: { x: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                             y: { grid: { display: false }, ticks: { font: { size: 11 } } } } },
+    });
+}
+
+function makeHeatmap(elId, hm) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    if (!hm.rows.length || !hm.cols.length) {
+        el.innerHTML = '<div style="color:#94a3b8;padding:16px;text-align:center;">Not enough paired data</div>';
+        return;
+    }
+    const max = Math.max(1, ...hm.data.flat());
+    const stops = [[240,249,255],[186,230,253],[125,211,252],[56,189,248],[2,132,199],[12,74,110]];
+    const colorFor = v => {
+        if (v === 0) return '#f8fafc';
+        const t = Math.pow(v / max, 0.55);
+        const [r, g, b] = stops[Math.min(stops.length - 1, Math.floor(t * stops.length))];
+        return 'rgb(' + r + ',' + g + ',' + b + ')';
+    };
+    const textColor = v => Math.pow(v / max, 0.55) > 0.4 ? '#fff' : '#0c4a6e';
+    let html = '<table class="heatmap-table"><thead><tr><th></th>';
+    for (const c of hm.cols) html += '<th>' + esc(c) + '</th>';
+    html += '</tr></thead><tbody>';
+    for (let i = 0; i < hm.rows.length; i++) {
+        html += '<tr><th class="row-header">' + esc(hm.rows[i]) + '</th>';
+        for (let j = 0; j < hm.cols.length; j++) {
+            const v = hm.data[i][j];
+            html += '<td style="background:' + colorFor(v) + ';color:' + textColor(v) + ';" title="' + esc(hm.rows[i] + ' × ' + hm.cols[j]) + ': ' + v + '">' + (v > 0 ? v : '') + '</td>';
+        }
+        html += '</tr>';
+    }
+    el.innerHTML = html + '</tbody></table>';
+}
+
+function renderWorldMap(markers) {
+    const mapEl = document.getElementById('worldmap');
+    if (!mapEl) return;
+    if (typeof L === 'undefined') {
+        mapEl.innerHTML = '<div style="padding:40px;text-align:center;color:#64748b;">' +
+            '⚠️ Map requires Leaflet (CDN). Check internet connection and reload.</div>';
+        return;
+    }
+    const map = L.map('worldmap', { worldCopyJump: true, scrollWheelZoom: false })
+        .setView([20, 0], 2);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap', maxZoom: 8, minZoom: 2,
+    }).addTo(map);
+
+    const maxCount = Math.max(1, ...markers.map(m => m.count));
+    const scale = Math.sqrt(maxCount);
+
+    markers.forEach(m => {
+        const radius = Math.max(3, (Math.sqrt(m.count) / scale) * 34);
+        const color = CONTINENT_COLORS[m.continent] || '#94a3b8';
+        const bubble = L.circleMarker([m.lat, m.lng], {
+            radius: radius, fillColor: color, color: '#ffffff',
+            weight: 1.5, fillOpacity: 0.65, opacity: 0.9,
+        })
+        .bindPopup(
+            '<b>' + esc(m.country) + '</b><br>' +
+            '<span style="color:#64748b;font-size:0.9em;">' + esc(m.continent) + '</span><br>' +
+            '<strong style="color:#06b6d4;font-size:1.1em;">' + m.count.toLocaleString() + '</strong> genomes'
+        )
+        .addTo(map);
+        bubble.on('click', () => {
+            filters.country = m.country;
+            const sel = document.querySelector('.filter-select[data-filter-key="country"]');
+            if (sel) sel.value = m.country;
+            applyFilters();
+        });
+    });
+
+    const legendEl = document.getElementById('map-legend');
+    if (legendEl) {
+        const seen = {};
+        markers.forEach(m => { seen[m.continent] = (seen[m.continent] || 0) + m.count; });
+        legendEl.innerHTML = Object.entries(seen).sort((a, b) => b[1] - a[1]).map(([cont, cnt]) =>
+            '<span class="item"><span class="dot" style="background:' +
+            (CONTINENT_COLORS[cont] || '#94a3b8') + ';"></span>' +
+            esc(cont) + ' (' + cnt.toLocaleString() + ')</span>'
+        ).join('');
+    }
+}
+
+function renderCharts() {
+    // Top countries
+    makeHBar('countryChart',
+        STATS.top_countries.map(x => ({ label: x[0], count: x[1] })),
+        colorsByPosition(STATS.top_countries.length),
+        (e, items) => {
+            if (!items.length) return;
+            const label = STATS.top_countries[items[0].index][0];
+            filters.country = label;
+            const sel = document.querySelector('.filter-select[data-filter-key="country"]');
+            if (sel) sel.value = label;
+            applyFilters();
+        });
+
+    // Continent donut
+    makeDonut('continentChart',
+        STATS.continent_dist.map(x => ({ label: x[0], count: x[1] })),
+        (label) => CONTINENT_COLORS[label] || '#94a3b8');
+
+    // Sources
+    makeHBar('sourceChart',
+        STATS.top_sources.map(x => ({ label: x[0], count: x[1] })),
+        colorsByPosition(STATS.top_sources.length),
+        (e, items) => {
+            if (!items.length) return;
+            const label = STATS.top_sources[items[0].index][0];
+            filters.source = label;
+            const sel = document.querySelector('.filter-select[data-filter-key="source"]');
+            if (sel) sel.value = label;
+            applyFilters();
+        });
+
+    // Hosts
+    makeHBar('hostChart',
+        STATS.top_hosts.map(x => ({ label: x[0], count: x[1] })),
+        ['#f59e0b','#f97316','#ef4444','#dc2626','#ec4899','#a855f7',
+         '#8b5cf6','#6366f1','#3b82f6','#0ea5e9','#06b6d4','#10b981']);
+
+    // Strains
+    makeHBar('strainChart',
+        STATS.top_strains.map(x => ({ label: x[0], count: x[1] })),
+        colorsByPosition(STATS.top_strains.length));
+
+    // Year line
+    const yCtx = document.getElementById('yearChart');
+    if (yCtx) {
+        if (charts['yearChart']) charts['yearChart'].destroy();
+        charts['yearChart'] = new Chart(yCtx, {
+            type: 'line',
+            data: { labels: STATS.year_dist.map(x => x[0]),
+                     datasets: [{ label: 'Genomes',
+                                  data: STATS.year_dist.map(x => x[1]),
+                                  borderColor: ACCENT,
+                                  backgroundColor: 'rgba(6,182,212,0.15)',
+                                  borderWidth: 2.5, pointRadius: 2.5,
+                                  pointHoverRadius: 6, tension: 0.25, fill: true }] },
+            options: { responsive: true, maintainAspectRatio: false,
+                       plugins: { legend: { display: false } },
+                       scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                                 x: { grid: { display: false } } } },
+        });
+    }
+
+    // Assembly donut (semantic quality colors)
+    const ASSEMBLY_COLORS = {
+        'Complete Genome': '#10b981',
+        'Chromosome':      '#06b6d4',
+        'Scaffold':        '#f59e0b',
+        'Contig':          '#dc2626',
+    };
+    makeDonut('assemblyChart',
+        STATS.assembly_dist.map(x => ({ label: x[0], count: x[1] })),
+        (label) => ASSEMBLY_COLORS[label] || '#94a3b8');
+
+    // Heatmaps
+    makeHeatmap('hm-cs', STATS.heatmap_cs);
+    makeHeatmap('hm-ch', STATS.heatmap_ch);
+    makeHeatmap('hm-sh', STATS.heatmap_sh);
+}
+
+// ── init ──
+async function init() {
+    // 1. Charts + map render synchronously from STATS
+    renderCharts();
+    renderWorldMap(STATS.country_markers);
+
+    // 2. Fetch genome rows
+    try {
+        const r = await fetch(DATA_URL);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        DATA = await r.json();
+    } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="12"><div class="empty-state">' +
+            '<div class="icon">⚠️</div>' +
+            '<div>Failed to load genomes: ' + esc(err.message) + '</div>' +
+            '<div style="margin-top:8px;font-size:0.85em;">Refresh to retry.</div></div></td></tr>';
+        return;
+    }
+    console.info('PSEUDA geography: ' + DATA.length.toLocaleString() + ' genome rows loaded');
+
+    // 3. Init table
+    filtered = DATA.slice();
+    renderHead();
+    applyFilters();
+    renderColumnPanel();
+}
+
+init();
+
+</script>
+</body>
+</html>

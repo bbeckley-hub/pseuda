@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistics — PSEUDA</title>
+<meta name="description" content="Cross-tabulations of MLST, O-serotype, source, and year for the PSEUDA Pseudomonas aeruginosa catalogue.">
+<style>
+:root {
+    --gold: #d4af37; --navy: #0a1628; --cyan: #06b6d4;
+    --cyan-dark: #0891b2; --cyan-deep: #155e75;
+    --cyan-light: #cffafe; --cyan-bg: #ecfeff;
+    --bg: #f8fafc; --card: #ffffff; --text: #1e293b;
+    --muted: #64748b; --border: #e2e8f0;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+.argus-nav { background: var(--navy); color: white; padding: 20px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 2px solid rgba(6,182,212,0.3); }
+.argus-nav .brand { display: flex; align-items: center; gap: 20px; text-decoration: none; flex-shrink: 0; }
+.argus-nav .brand-emoji { font-size: 5.6em; line-height: 1; filter: drop-shadow(0 0 14px #06b6d4aa); flex-shrink: 0; }
+.argus-nav .brand-text { display: flex; flex-direction: column; gap: 3px; }
+.argus-nav .brand-name { font-weight: 900; font-size: 3.45em; letter-spacing: 2px; color: var(--gold); line-height: 1; }
+.argus-nav .brand-tagline { font-size: 1em; font-weight: 400; color: #94a3b8; line-height: 1.15; max-width: 520px; }
+.argus-nav .links { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+.argus-nav .links a { color: #cbd5e1; text-decoration: none; padding: 7px 12px; border-radius: 6px; font-size: 0.84em; font-weight: 500; transition: all 0.15s; white-space: nowrap; }
+.argus-nav .links a:hover { background: rgba(255,255,255,0.08); color: white; }
+.argus-nav .links a.active { background:#dc2626; color:#0a1628; font-weight:700; box-shadow:0 3px 10px rgba(220,38,38,0.5); }
+/* fix_navs.py canonical nav (matches generate_about.py) */
+.argus-nav { background: #0a1628; color: white; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid rgba(6,182,212,0.3); }
+.argus-nav .brand { display: flex; align-items: center; gap: 20px; text-decoration: none; flex-shrink: 0; }
+.argus-nav .brand-emoji { font-size: 5.6em; line-height: 1; filter: drop-shadow(0 0 14px #06b6d4aa); flex-shrink: 0; }
+.argus-nav .brand-text { display: flex; flex-direction: column; gap: 3px; }
+.argus-nav .brand-name { font-weight: 900; font-size: 3.45em; letter-spacing: 2px; color: #d4af37; line-height: 1; }
+.argus-nav .brand-tagline { font-size: 1.0em; font-weight: 400; color: #94a3b8; line-height: 1.15; max-width: 520px; }
+.argus-nav .links { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+.argus-nav .links a { color: #cbd5e1; text-decoration: none; padding: 7px 12px; border-radius: 6px; font-size: 0.84em; font-weight: 500; transition: all 0.15s; white-space: nowrap; }
+.argus-nav .links a:hover { background: rgba(255,255,255,0.08); color: white; }
+.argus-nav .links a.active { background: #dc2626; color: #0a1628; font-weight: 700; box-shadow: 0 3px 10px rgba(220,38,38,0.5); }
+@media (max-width: 900px) { .argus-nav { flex-direction: column; align-items: flex-start; gap: 12px; } .argus-nav .brand-tagline { max-width: 100%; } .argus-nav .brand-emoji { font-size: 3.6em; } .argus-nav .brand-name { font-size: 2.2em; } }
+@media (max-width: 700px) { .argus-nav { padding: 14px 16px; } }
+
+
+.page-header { background:
+    radial-gradient(circle at 20% 25%, rgba(6,182,212,0.15) 0%, transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(8,145,178,0.10) 0%, transparent 50%),
+    linear-gradient(135deg, var(--navy) 0%, #0c4a6e 55%, #155e75 100%);
+    color: white; padding: 40px 32px 32px; position: relative; overflow: hidden; }
+.page-header::before { content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 36px 36px; opacity: 0.4; pointer-events: none; }
+.page-header .inner { position: relative; z-index: 1; max-width: 1500px; }
+.page-header h1 { font-size: 2.2em; margin-bottom: 6px; font-weight: 900; }
+.page-header .subtitle { color: #a5f3fc; font-size: 1.05em; margin-bottom: 24px; }
+
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px; max-width: 1500px; }
+.stat-card { background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 16px 18px; backdrop-filter: blur(8px); }
+.stat-card.highlight { background: rgba(6,182,212,0.20); border-color: rgba(6,182,212,0.55); }
+.stat-card .value { font-size: 1.9em; font-weight: 900; color: #67e8f9; line-height: 1.1; }
+.stat-card.highlight .value { color: #f0fdff; }
+.stat-card .label { font-size: 0.82em; color: #cbd5e1; text-transform: uppercase;
+    letter-spacing: 0.5px; margin-top: 4px; font-weight: 600; }
+
+main { max-width: 1500px; margin: 0 auto; padding: 28px 32px 60px; }
+
+.section-title { font-size: 1.45em; color: var(--navy);
+    margin: 40px 0 6px; font-weight: 800;
+    padding-bottom: 10px; border-bottom: 3px solid var(--cyan);
+    display: inline-block; }
+.section-sub { color: var(--muted); font-size: 0.94em;
+    margin-bottom: 22px; max-width: 900px; line-height: 1.65; }
+
+.chart-grid { display: grid; gap: 20px; margin-bottom: 24px; }
+.chart-grid.two { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
+.chart-grid.full { grid-template-columns: 1fr; }
+
+.chart-card { background: var(--card); border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    padding: 20px 22px; transition: all 0.2s; }
+.chart-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+.chart-card h3 { font-size: 1.05em; color: var(--navy); font-weight: 800; margin-bottom: 4px; }
+.chart-card .chart-sub { font-size: 0.82em; color: var(--muted); margin-bottom: 16px; }
+.chart-canvas-wrap { position: relative; height: 340px; }
+.chart-canvas-wrap.tall { height: 500px; }
+
+.empty-state { text-align: center; padding: 60px 20px; color: var(--muted);
+    background: var(--card); border-radius: 12px; border: 1px solid var(--border); }
+.empty-state .icon { font-size: 3em; opacity: 0.4; margin-bottom: 12px; }
+.empty-state strong { color: var(--navy); }
+
+.note-block { background: linear-gradient(135deg, var(--cyan-bg) 0%, #f0fdff 100%);
+    border-left: 5px solid var(--cyan); border-radius: 12px;
+    padding: 18px 24px; margin: 28px 0; color: #155e75;
+    font-size: 0.92em; line-height: 1.65; }
+.note-block strong { color: var(--cyan-dark); font-weight: 800; }
+.note-block code { background: rgba(255,255,255,0.7); padding: 2px 7px;
+    border-radius: 4px; font-family: monospace; font-size: 0.9em; }
+
+.argus-footer { background: var(--navy); color: #94a3b8; padding: 32px;
+    text-align: center; font-size: 0.88em; margin-top: 60px;
+    border-top: 2px solid #06b6d433; }
+.argus-footer .footer-line { margin: 6px 0; }
+.argus-footer a { color: var(--gold); text-decoration: none; }
+.argus-footer a:hover { text-decoration: underline; }
+.argus-footer .full-name { color: #cbd5e1; font-size: 0.95em; }
+.argus-footer .full-name strong { color: var(--gold); }
+
+@media (max-width: 900px) {
+    .argus-nav { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .argus-nav .brand-emoji { font-size: 3.6em; }
+    .argus-nav .brand-name { font-size: 2.2em; }
+    .argus-nav .brand-tagline { max-width: 100%; }
+    .chart-grid.two { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+    .page-header { padding: 28px 20px 24px; }
+    main { padding: 20px 16px 40px; }
+    .argus-nav { padding: 14px 16px; }
+    .chart-canvas-wrap.tall { height: 400px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="argus-nav">
+    <a class="brand" href="index.html">
+        <span class="brand-emoji">💧</span>
+        <span class="brand-text">
+            <span class="brand-name">PSEUDA</span>
+            <span class="brand-tagline">Pseudomonas Unified Database for Analysis</span>
+        </span>
+    </a>
+    <div class="links">
+        <a href="index.html">Home</a>
+        <a href="pages/mlst.html">MLST</a>
+        <a href="pages/past.html">PAST</a>
+        <a href="pages/master.html">MASTER</a>
+        <a href="pages/amr.html">AMR</a>
+        <a href="pages/vir.html">Virulence</a>
+        <a href="geography.html">Geography</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="manual.html">CLI Manual</a>
+        <a href="about.html">About</a>
+    </div>
+</nav>
+
+<header class="page-header">
+    <div class="inner">
+        <h1>📊 Statistics</h1>
+        <div class="subtitle">MLST × O-serotype × source × year cross-tabulations</div>
+        <div class="stat-row">
+            <div class="stat-card highlight"><div class="value">59,404</div><div class="label">Total Genomes</div></div>
+            <div class="stat-card"><div class="value">999</div><div class="label">MLST Typed</div></div>
+            <div class="stat-card"><div class="value">956</div><div class="label">PAST Typed</div></div>
+            <div class="stat-card"><div class="value">956</div><div class="label">Both Typed</div></div>
+            <div class="stat-card"><div class="value">118</div><div class="label">Countries</div></div>
+            <div class="stat-card"><div class="value">22,673</div><div class="label">CheckM-validated</div></div>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <!-- Baseline distributions -->
+    <h2 class="section-title">📈 Baseline distributions</h2>
+    <p class="section-sub">
+        Overall MLST sequence type distribution and O-antigen serotype distribution
+        across the typed subset. ST235, ST111, and ST175 are the dominant MDR clones;
+        O6 and O11 are the vaccine-target serotypes (highlighted in red/orange).
+    </p>
+    <div class="chart-grid two">
+        <div class="chart-card">
+            <h3>Top 20 MLST sequence types</h3>
+            <div class="chart-sub">Pasteur scheme · typed subset (999 genomes)</div>
+            <div class="chart-canvas-wrap tall"><canvas id="stChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>O-Antigen serotype distribution</h3>
+            <div class="chart-sub">PAST serotyping · O6 and O11 highlighted (956 genomes)</div>
+            <div class="chart-canvas-wrap tall"><canvas id="otypeChart"></canvas></div>
+        </div>
+    </div>
+
+    <!-- THE KEY CHART — ST × O-type -->
+    <h2 class="section-title">🧬 ST × O-Serotype association</h2>
+    <p class="section-sub">
+        Which O-antigen serotypes co-occur with which MLST sequence types.
+        In <em>P. aeruginosa</em>, certain STs are strongly tied to specific serotypes —
+        ST235 → O11, ST111 → O6/O11, ST175 → O6, etc. The stacked bars show the
+        serotype composition of each ST (top 15 STs by count).
+    </p>
+    <div class="chart-grid full">
+        <div class="chart-card">
+            <h3>ST × O-Serotype matrix</h3>
+            <div class="chart-sub">Top 15 STs · stacked by O-antigen serotype · O6 red, O11 orange</div>
+            <div class="chart-canvas-wrap tall"><canvas id="stOtypeChart"></canvas></div>
+        </div>
+    </div>
+
+    <!-- ST × Source -->
+    <h2 class="section-title">🏥 ST × isolation source</h2>
+    <p class="section-sub">
+        Which STs appear in which isolation sources. The <strong>respiratory</strong>,
+        <strong>blood</strong>, and <strong>urinary</strong> categories are the
+        clinically dominant sources; <strong>environmental</strong> is the
+        environmental reservoir. ST-specific source biases reveal niche adaptation.
+    </p>
+    <div class="chart-grid full">
+        <div class="chart-card">
+            <h3>ST × Source</h3>
+            <div class="chart-sub">Top 15 STs · stacked by isolation source (top 8 sources)</div>
+            <div class="chart-canvas-wrap tall"><canvas id="stSourceChart"></canvas></div>
+        </div>
+    </div>
+
+    <!-- ST × Decade -->
+    <h2 class="chart-grid full" style="display:none"></h2>
+    <h2 class="section-title">📅 ST × collection decade</h2>
+    <p class="section-sub">
+        Temporal evolution of the major STs. Growth or decline of specific STs
+        across decades reveals clonal replacement events. Genomes without
+        collection year are excluded from this chart.
+    </p>
+    <div class="chart-grid full">
+        <div class="chart-card">
+            <h3>ST × Collection decade</h3>
+            <div class="chart-sub">Top 10 STs · genomes per decade</div>
+            <div class="chart-canvas-wrap tall"><canvas id="stDecadeChart"></canvas></div>
+        </div>
+    </div>
+
+    <!-- O-type × Source -->
+    <h2 class="section-title">🏷️ O-Serotype × isolation source</h2>
+    <p class="section-sub">
+        Source distribution within each O-antigen serotype. Vaccine-target serotypes
+        (O6, O11) should show strong clinical source bias if their role in
+        hospital-acquired infections is confirmed in this collection.
+    </p>
+    <div class="chart-grid full">
+        <div class="chart-card">
+            <h3>O-Serotype × Source</h3>
+            <div class="chart-sub">All O-serotypes · stacked by isolation source (top 8 sources)</div>
+            <div class="chart-canvas-wrap tall"><canvas id="otSourceChart"></canvas></div>
+        </div>
+    </div>
+
+    <!-- O-type × Decade -->
+    <h2 class="section-title">📅 O-Serotype × collection decade</h2>
+    <p class="section-sub">
+        Temporal distribution of O-serotypes. Rising O6/O11 frequencies over time
+        would corroborate the vaccine-target rationale.
+    </p>
+    <div class="chart-grid full">
+        <div class="chart-card">
+            <h3>O-Serotype × Collection decade</h3>
+            <div class="chart-sub">All O-serotypes · genomes per decade</div>
+            <div class="chart-canvas-wrap tall"><canvas id="otDecadeChart"></canvas></div>
+        </div>
+    </div>
+
+    <!-- Geography & QC -->
+    <h2 class="section-title">🌍 Geography &amp; assembly quality</h2>
+    <p class="section-sub">
+        Coverage across all 59,404 genomes regardless of typing status.
+    </p>
+    <div class="chart-grid two">
+        <div class="chart-card">
+            <h3>Top 20 countries</h3>
+            <div class="chart-sub">Samples with documented country</div>
+            <div class="chart-canvas-wrap"><canvas id="countryChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>Isolation source distribution</h3>
+            <div class="chart-sub">Normalized source categories</div>
+            <div class="chart-canvas-wrap"><canvas id="sourceChart"></canvas></div>
+        </div>
+    </div>
+    <div class="chart-grid two">
+        <div class="chart-card">
+            <h3>Collection year timeline</h3>
+            <div class="chart-sub">Genomes per year of isolation (all genomes)</div>
+            <div class="chart-canvas-wrap"><canvas id="yearChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>Assembly level</h3>
+            <div class="chart-sub">Complete / Chromosome / Scaffold / Contig</div>
+            <div class="chart-canvas-wrap"><canvas id="asmChart"></canvas></div>
+        </div>
+    </div>
+    <div class="chart-grid full">
+        <div class="chart-card">
+            <h3>CheckM completeness distribution</h3>
+            <div class="chart-sub">Genomes per 5% completeness bin · green ≥95%, cyan 80–95%, amber 50–80%, red &lt;50%</div>
+            <div class="chart-canvas-wrap"><canvas id="checkmChart"></canvas></div>
+        </div>
+    </div>
+
+    <div class="note-block">
+        <strong>📖 About these statistics</strong>
+        Cross-tabulations use the <strong>956</strong> genomes with both
+        MLST and PAST assignments. Baseline distributions use all typed genomes
+        (999 for MLST, 956 for PAST).
+        Geography and assembly QC cover all 59,404 genomes regardless of typing.
+        Gene content analysis (AMR, Virulence) lives on the dedicated
+        <a href="pages/amr.html">AMR</a> and <a href="pages/vir.html">Virulence</a> pages.
+        All numbers are recomputed live from the merged TSVs on each regeneration.
+    </div>
+
+</main>
+
+<footer class="argus-footer">
+    <div class="footer-line full-name"><strong>PSEUDA</strong> — Pseudomonas Unified Database for Analysis</div>
+    <div class="footer-line">Part of the <strong style="color:#d4af37;">ARGUS</strong> family · University of Ghana Medical School · MIT License</div>
+    <div class="footer-line">Data updated 2026-11-20 17:10:18 · <a href="https://github.com/bbeckley-hub/pseuda">GitHub</a> · <a href="about.html">About</a></div>
+</footer>
+
+<script src="assets/chart.min.js"></script>
+<script>
+const STATS = {"total":59404,"n_st_typed":999,"n_ot_typed":956,"n_both_typed":956,"n_countries":118,"n_sources":22,"n_qc_pass":22673,"n_checkm":23303,"st_top20":[{"label":"ST235","count":58},{"label":"STUNKNOWN","count":48},{"label":"ST244","count":35},{"label":"ST253","count":31},{"label":"ST155","count":25},{"label":"ST111","count":21},{"label":"ST17","count":21},{"label":"ST179","count":19},{"label":"ST773","count":18},{"label":"ST27","count":17},{"label":"ST463","count":17},{"label":"ST274","count":16},{"label":"ST357","count":15},{"label":"ST308","count":14},{"label":"ST260","count":14},{"label":"ST207","count":14},{"label":"ST277","count":13},{"label":"ST1076","count":13},{"label":"ST348","count":13},{"label":"ST175","count":12}],"otype_dist":[{"label":"O11","count":245},{"label":"O6","count":221},{"label":"O1","count":111},{"label":"O5","count":106},{"label":"O4","count":87},{"label":"O3","count":54},{"label":"O7","count":39},{"label":"O10","count":38},{"label":"O12","count":30},{"label":"O9","count":19},{"label":"O13","count":6}],"st_otype_labels":["ST235","STUNKNOWN","ST244","ST253","ST155","ST111","ST17","ST179","ST773","ST27","ST463","ST274","ST357","ST308","ST260"],"st_otype_ds":[{"label":"ST-O11","data":[58,8,0,0,0,0,0,0,17,0,0,0,15,14,0],"color":"#f97316"},{"label":"ST-O6","data":[0,8,0,0,24,0,0,19,0,0,0,0,0,0,14],"color":"#dc2626"},{"label":"ST-O1","data":[0,2,0,0,0,0,20,0,0,17,0,0,0,0,0],"color":"#14b8a6"},{"label":"ST-O5","data":[0,4,18,0,0,0,0,0,0,0,0,0,0,0,0],"color":"#22d3ee"},{"label":"ST-O4","data":[0,3,0,0,0,4,0,0,0,0,17,0,0,0,0],"color":"#0ea5e9"},{"label":"ST-O3","data":[0,7,0,0,0,0,0,0,0,0,0,16,0,0,0],"color":"#3b82f6"},{"label":"ST-O7","data":[0,2,0,0,1,0,0,0,0,0,0,0,0,0,0],"color":"#6366f1"},{"label":"ST-O10","data":[0,1,0,30,0,0,0,0,0,0,0,0,0,0,0],"color":"#8b5cf6"},{"label":"ST-O12","data":[0,1,4,0,0,17,0,0,0,0,0,0,0,0,0],"color":"#a855f7"},{"label":"ST-O9","data":[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],"color":"#d946ef"},{"label":"ST-O13","data":[0,5,0,0,0,0,0,0,0,0,0,0,0,0,0],"color":"#ec4899"}],"st_source_labels":["ST235","STUNKNOWN","ST244","ST253","ST155","ST111","ST17","ST179","ST773","ST27","ST463","ST274","ST357","ST308","ST260"],"st_source_ds":[{"label":"respiratory","data":[11,16,12,11,10,2,15,12,2,8,2,8,3,3,7],"color":"#dc2626"},{"label":"healthcare setting","data":[6,4,3,5,0,5,0,0,2,1,2,0,1,1,0],"color":"#0891b2"},{"label":"urinary","data":[7,2,2,2,0,4,0,0,3,0,1,0,1,2,1],"color":"#f97316"},{"label":"skin/wound","data":[2,2,3,3,1,1,0,1,3,0,0,2,1,2,1],"color":"#f59e0b"},{"label":"blood","data":[3,1,0,0,1,0,1,1,0,0,2,0,2,1,0],"color":"#ef4444"},{"label":"clinical (unspecified)","data":[4,1,0,0,1,0,0,2,1,0,0,0,0,1,0],"color":"#06b6d4"},{"label":"environmental","data":[3,4,1,1,0,1,1,1,0,2,1,1,2,1,1],"color":"#10b981"},{"label":"gastrointestinal","data":[0,2,1,2,0,4,0,0,2,0,1,0,1,0,1],"color":"#14b8a6"}],"st_decade_labels":["1990s","2000s","2010s","2020s"],"st_decade_ds":[{"label":"ST235","data":[0,4,26,25],"color":"#dc2626"},{"label":"STUNKNOWN","data":[1,2,12,19],"color":"#f97316"},{"label":"ST244","data":[0,0,19,13],"color":"#f59e0b"},{"label":"ST253","data":[0,4,13,10],"color":"#84cc16"},{"label":"ST155","data":[0,1,8,6],"color":"#10b981"},{"label":"ST111","data":[0,2,8,5],"color":"#14b8a6"},{"label":"ST17","data":[1,2,9,3],"color":"#06b6d4"},{"label":"ST179","data":[0,0,12,4],"color":"#0891b2"},{"label":"ST773","data":[0,0,3,14],"color":"#3b82f6"},{"label":"ST27","data":[0,2,6,6],"color":"#6366f1"}],"ot_source_labels":["O11","O6","O1","O5","O4","O3","O7","O10","O12","O9","O13"],"ot_source_ds":[{"label":"respiratory","data":[73,96,48,32,26,25,12,14,9,11,0],"color":"#dc2626"},{"label":"healthcare setting","data":[20,9,6,3,6,1,0,5,5,1,0],"color":"#0891b2"},{"label":"urinary","data":[19,10,0,6,6,0,1,1,3,0,0],"color":"#f97316"},{"label":"skin/wound","data":[19,18,6,4,1,3,2,4,2,2,0],"color":"#f59e0b"},{"label":"blood","data":[16,13,8,3,4,1,1,0,0,2,0],"color":"#ef4444"},{"label":"clinical (unspecified)","data":[9,8,3,0,1,1,1,0,0,0,0],"color":"#06b6d4"},{"label":"environmental","data":[10,6,13,12,6,1,5,1,1,0,2],"color":"#10b981"},{"label":"gastrointestinal","data":[5,4,2,5,4,1,0,2,2,0,0],"color":"#14b8a6"}],"ot_decade_labels":["O11","O6","O1","O5","O4","O3","O7","O10","O12","O9","O13"],"ot_decade_ds":[{"label":"1990s","data":[1,2,3,2,1,1,0,0,0,0,0],"color":"#64748b"},{"label":"2000s","data":[9,14,9,6,5,2,5,4,3,1,1],"color":"#0891b2"},{"label":"2010s","data":[107,92,36,33,44,17,12,16,9,6,1],"color":"#06b6d4"},{"label":"2020s","data":[110,73,45,37,26,23,12,11,9,6,4],"color":"#f59e0b"}],"countries":[{"label":"United States","count":15039},{"label":"China","count":9317},{"label":"Canada","count":3954},{"label":"Australia","count":2853},{"label":"Spain","count":2043},{"label":"France","count":2040},{"label":"Germany","count":1554},{"label":"Saudi Arabia","count":1340},{"label":"Netherlands","count":1237},{"label":"Japan","count":1117},{"label":"United Kingdom","count":913},{"label":"Singapore","count":804},{"label":"India","count":784},{"label":"Switzerland","count":717},{"label":"Russian Federation","count":699},{"label":"Brazil","count":627},{"label":"Italy","count":403},{"label":"Mexico","count":385},{"label":"Norway","count":351},{"label":"Denmark","count":344}],"sources":[{"label":"respiratory","count":18976},{"label":"healthcare setting","count":6571},{"label":"urinary","count":4249},{"label":"skin/wound","count":3287},{"label":"blood","count":3147},{"label":"clinical (unspecified)","count":2511},{"label":"environmental","count":2289},{"label":"gastrointestinal","count":1901},{"label":"culture/lab","count":1834},{"label":"tissue (unspecified)","count":1200},{"label":"unspecified","count":946},{"label":"bodily fluid","count":543},{"label":"ear","count":490},{"label":"oral","count":462},{"label":"ocular","count":309},{"label":"animal/livestock","count":180},{"label":"catheter/device","count":129},{"label":"bone/joint","count":104},{"label":"nasal/screening","count":84},{"label":"food","count":76}],"years":[[1900,21],[1905,4],[1918,23],[1921,2],[1923,2],[1924,2],[1925,1],[1936,1],[1937,1],[1938,3],[1944,2],[1946,1],[1949,1],[1950,1],[1953,1],[1954,1],[1955,5],[1957,7],[1958,2],[1959,1],[1960,3],[1961,2],[1962,1],[1963,1],[1967,1],[1969,3],[1970,1],[1971,2],[1975,2],[1978,1],[1979,1],[1980,2],[1981,1],[1982,6],[1983,4],[1984,1],[1985,16],[1986,10],[1987,15],[1988,27],[1989,23],[1990,21],[1991,34],[1992,56],[1993,38],[1994,18],[1995,51],[1996,13],[1997,73],[1998,39],[1999,40],[2000,71],[2001,64],[2002,73],[2003,134],[2004,160],[2005,541],[2006,430],[2007,423],[2008,498],[2009,419],[2010,547],[2011,657],[2012,842],[2013,1119],[2014,1063],[2015,1488],[2016,1314],[2017,2308],[2018,5111],[2019,5556],[2020,4044],[2021,4237],[2022,4621],[2023,5044],[2024,4426],[2025,2514],[2026,704]],"assembly":[{"label":"Contig","count":50401},{"label":"Scaffold","count":6675},{"label":"Complete Genome","count":2066},{"label":"Chromosome","count":262}],"checkm_hist":[0,0,1,0,0,3,3,4,7,7,7,9,12,22,32,41,56,59,367,22673]};
+const ACCENT = '#06b6d4';
+
+Chart.defaults.font.family = "'Inter', -apple-system, sans-serif";
+Chart.defaults.color = '#475569';
+Chart.defaults.plugins.legend.labels.boxWidth = 12;
+Chart.defaults.plugins.legend.labels.padding = 10;
+Chart.defaults.plugins.legend.labels.font = { size: 11 };
+
+const CYAN_PALETTE = ['#06b6d4','#0891b2','#14b8a6','#22d3ee','#5eead4',
+                      '#0e7490','#155e75','#67e8f9','#0d9488','#0ea5e9',
+                      '#0284c7','#0369a1','#38bdf8','#7dd3fc','#bae6fd'];
+
+function cyanFor(n) { return Array.from({length:n}, (_,i) => CYAN_PALETTE[i % CYAN_PALETTE.length]); }
+function shortLabel(s, max) { max = max || 26; s = String(s); return s.length <= max ? s : s.slice(0, max-1) + '…'; }
+function emptyState(el, msg) {
+    if (el && el.parentElement) {
+        el.parentElement.innerHTML = '<div class="empty-state"><div class="icon">⏳</div><div>' + msg + '</div></div>';
+    }
+}
+
+// ── 1. Top 20 STs ────────────────────────────────────────────────────
+function renderSTDist() {
+    const el = document.getElementById('stChart');
+    if (!STATS.st_top20 || !STATS.st_top20.length) { emptyState(el, 'No MLST typing data yet'); return; }
+    new Chart(el, {
+        type: 'bar',
+        data: {
+            labels: STATS.st_top20.map(x => x.label),
+            datasets: [{
+                data: STATS.st_top20.map(x => x.count),
+                backgroundColor: cyanFor(STATS.st_top20.length),
+                borderRadius: 5,
+            }],
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                y: { grid: { display: false }, ticks: { font: { size: 11 } } },
+            },
+        },
+    });
+}
+
+// ── 2. O-Serotype doughnut ────────────────────────────────────────────
+function renderOtypeDist() {
+    const el = document.getElementById('otypeChart');
+    if (!STATS.otype_dist || !STATS.otype_dist.length) { emptyState(el, 'No PAST typing data yet'); return; }
+    const OTYPE_COLORS = { 'O6': '#dc2626', 'O11': '#f97316' };
+    const FALLBACK = ['#06b6d4','#0891b2','#14b8a6','#22d3ee','#0ea5e9','#3b82f6','#6366f1','#8b5cf6','#a855f7','#d946ef','#ec4899'];
+    let fbIdx = 0;
+    const colors = STATS.otype_dist.map(x => {
+        if (OTYPE_COLORS[x.label]) return OTYPE_COLORS[x.label];
+        return FALLBACK[fbIdx++ % FALLBACK.length];
+    });
+    new Chart(el, {
+        type: 'doughnut',
+        data: {
+            labels: STATS.otype_dist.map(x => x.label),
+            datasets: [{ data: STATS.otype_dist.map(x => x.count), backgroundColor: colors, borderColor: '#fff', borderWidth: 3 }],
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false, cutout: '55%',
+            plugins: {
+                legend: { position: 'right', labels: { boxWidth: 12, padding: 8 } },
+                tooltip: { callbacks: { label: c => {
+                    const total = c.dataset.data.reduce((a,b) => a+b, 0);
+                    return c.label + ': ' + c.parsed.toLocaleString() + ' (' + ((c.parsed/total)*100).toFixed(1) + '%)';
+                }}},
+            },
+        },
+    });
+}
+
+// ── Shared stacked bar renderer ──────────────────────────────────────
+function renderStacked(canvasId, labels, datasets, options) {
+    const el = document.getElementById(canvasId);
+    if (!el) return;
+    if (!labels || !labels.length || !datasets || !datasets.length) {
+        emptyState(el, (options && options.emptyMsg) || 'No data yet');
+        return;
+    }
+    const config = {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: datasets.map(ds => ({
+                label: ds.label,
+                data: ds.data,
+                backgroundColor: ds.color || '#06b6d4',
+            })),
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { boxWidth: 10, padding: 6, font: { size: 10 } },
+                },
+                tooltip: { callbacks: { label: c => c.dataset.label + ': ' + c.parsed.y.toLocaleString() } },
+            },
+            scales: {
+                x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } },
+                y: { stacked: true, beginAtZero: true, grid: { color: '#f1f5f9' } },
+            },
+        },
+    };
+    if (options && options.indexAxis) {
+        config.options.indexAxis = options.indexAxis;
+        config.options.scales = {
+            x: { stacked: true, beginAtZero: true, grid: { color: '#f1f5f9' } },
+            y: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } },
+        };
+    }
+    new Chart(el, config);
+}
+
+// ── Baseline + geography + QC ────────────────────────────────────────
+function renderCountries() {
+    const el = document.getElementById('countryChart');
+    if (!STATS.countries || !STATS.countries.length) { emptyState(el, 'No country data'); return; }
+    new Chart(el, {
+        type: 'bar',
+        data: {
+            labels: STATS.countries.map(x => shortLabel(x.label, 22)),
+            datasets: [{ data: STATS.countries.map(x => x.count), backgroundColor: cyanFor(STATS.countries.length), borderRadius: 5 }],
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                y: { grid: { display: false }, ticks: { font: { size: 10 } } },
+            },
+        },
+    });
+}
+
+function renderSources() {
+    const el = document.getElementById('sourceChart');
+    if (!STATS.sources || !STATS.sources.length) { emptyState(el, 'No source data'); return; }
+    new Chart(el, {
+        type: 'bar',
+        data: {
+            labels: STATS.sources.map(x => shortLabel(x.label, 22)),
+            datasets: [{ data: STATS.sources.map(x => x.count), backgroundColor: cyanFor(STATS.sources.length), borderRadius: 5 }],
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                y: { grid: { display: false }, ticks: { font: { size: 10 } } },
+            },
+        },
+    });
+}
+
+function renderYearTimeline() {
+    const el = document.getElementById('yearChart');
+    if (!STATS.years || !STATS.years.length) { emptyState(el, 'No year data'); return; }
+    new Chart(el, {
+        type: 'line',
+        data: {
+            labels: STATS.years.map(x => String(x[0])),
+            datasets: [{ data: STATS.years.map(x => x[1]), borderColor: '#06b6d4',
+                backgroundColor: 'rgba(6,182,212,0.15)', borderWidth: 2.5,
+                pointRadius: 2.5, pointHoverRadius: 5, tension: 0.25, fill: true }],
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                x: { grid: { display: false }, ticks: { maxRotation: 60, autoSkip: true, maxTicksLimit: 25 } },
+            },
+        },
+    });
+}
+
+function renderAssembly() {
+    const el = document.getElementById('asmChart');
+    if (!STATS.assembly || !STATS.assembly.length) return;
+    const ASM_COLORS = { 'Complete Genome': '#10b981', 'Chromosome': '#06b6d4',
+                        'Scaffold': '#f59e0b', 'Contig': '#dc2626' };
+    new Chart(el, {
+        type: 'doughnut',
+        data: {
+            labels: STATS.assembly.map(x => x.label),
+            datasets: [{ data: STATS.assembly.map(x => x.count),
+                backgroundColor: STATS.assembly.map(x => ASM_COLORS[x.label] || '#94a3b8'),
+                borderColor: '#fff', borderWidth: 3 }],
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false, cutout: '55%',
+            plugins: {
+                legend: { position: 'right', labels: { boxWidth: 12, padding: 10 } },
+                tooltip: { callbacks: { label: c => {
+                    const total = c.dataset.data.reduce((a,b) => a+b, 0);
+                    return c.label + ': ' + c.parsed.toLocaleString() + ' (' + ((c.parsed/total)*100).toFixed(1) + '%)';
+                }}},
+            },
+        },
+    });
+}
+
+function renderCheckm() {
+    const el = document.getElementById('checkmChart');
+    if (!STATS.checkm_hist || !STATS.checkm_hist.some(x => x > 0)) { emptyState(el, 'No CheckM data'); return; }
+    const bins = STATS.checkm_hist.map((_, i) => (i === 19) ? '95–100' : (i*5) + '–' + (i*5+5));
+    new Chart(el, {
+        type: 'bar',
+        data: {
+            labels: bins,
+            datasets: [{ data: STATS.checkm_hist, backgroundColor: STATS.checkm_hist.map((v, i) => {
+                if (i >= 19) return '#10b981';
+                if (i >= 16) return '#06b6d4';
+                if (i >= 10) return '#f59e0b';
+                return '#dc2626';
+            }), borderRadius: 4 }],
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+            },
+        },
+    });
+}
+
+// ── Render all ───────────────────────────────────────────────────────
+renderSTDist();
+renderOtypeDist();
+
+renderStacked('stOtypeChart', STATS.st_otype_labels, STATS.st_otype_ds,
+    { emptyMsg: 'No ST × O-type combinations available' });
+
+renderStacked('stSourceChart', STATS.st_source_labels, STATS.st_source_ds,
+    { emptyMsg: 'No ST × source data' });
+
+renderStacked('stDecadeChart', STATS.st_decade_labels, STATS.st_decade_ds,
+    { emptyMsg: 'No ST × decade data' });
+
+renderStacked('otSourceChart', STATS.ot_source_labels, STATS.ot_source_ds,
+    { emptyMsg: 'No O-type × source data' });
+
+renderStacked('otDecadeChart', STATS.ot_decade_labels, STATS.ot_decade_ds,
+    { emptyMsg: 'No O-type × decade data' });
+
+renderCountries();
+renderSources();
+renderYearTimeline();
+renderAssembly();
+renderCheckm();
+</script>
+
+</body>
+</html>

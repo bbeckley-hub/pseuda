@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual — PSEUDA</title>
+<style>
+:root{--gold:#d4af37;--navy:#0a1628;--cyan:#06b6d4;--cyan-dark:#0891b2;--cyan-deep:#155e75;--cyan-light:#cffafe;--cyan-bg:#ecfeff;--bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;}
+.argus-nav{background:var(--navy);color:#fff;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 2px 12px rgba(0,0,0,.15);position:sticky;top:0;z-index:100;border-bottom:2px solid rgba(6,182,212,.3);}
+.argus-nav .brand{display:flex;align-items:center;gap:20px;text-decoration:none;flex-shrink:0;}
+.argus-nav .brand-emoji{font-size:5.6em;line-height:1;filter:drop-shadow(0 0 14px #06b6d4aa);flex-shrink:0;}
+.argus-nav .brand-text{display:flex;flex-direction:column;gap:3px;}
+.argus-nav .brand-name{font-weight:900;font-size:3.45em;letter-spacing:2px;color:var(--gold);line-height:1;}
+.argus-nav .brand-tagline{font-size:1em;font-weight:400;color:#94a3b8;line-height:1.15;max-width:520px;}
+.argus-nav .links{display:flex;gap:3px;align-items:center;flex-wrap:wrap;}
+.argus-nav .links a{color:#cbd5e1;text-decoration:none;padding:7px 12px;border-radius:6px;font-size:.84em;font-weight:500;transition:all .15s;white-space:nowrap;}
+.argus-nav .links a:hover{background:rgba(255,255,255,.08);color:#fff;}
+.argus-nav .links a.active{background:#dc2626;color:#0a1628;font-weight:700;box-shadow:0 3px 10px rgba(220,38,38,.5);}
+/* fix_navs.py canonical nav (matches generate_about.py) */
+.argus-nav { background: #0a1628; color: white; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid rgba(6,182,212,0.3); }
+.argus-nav .brand { display: flex; align-items: center; gap: 20px; text-decoration: none; flex-shrink: 0; }
+.argus-nav .brand-emoji { font-size: 5.6em; line-height: 1; filter: drop-shadow(0 0 14px #06b6d4aa); flex-shrink: 0; }
+.argus-nav .brand-text { display: flex; flex-direction: column; gap: 3px; }
+.argus-nav .brand-name { font-weight: 900; font-size: 3.45em; letter-spacing: 2px; color: #d4af37; line-height: 1; }
+.argus-nav .brand-tagline { font-size: 1.0em; font-weight: 400; color: #94a3b8; line-height: 1.15; max-width: 520px; }
+.argus-nav .links { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+.argus-nav .links a { color: #cbd5e1; text-decoration: none; padding: 7px 12px; border-radius: 6px; font-size: 0.84em; font-weight: 500; transition: all 0.15s; white-space: nowrap; }
+.argus-nav .links a:hover { background: rgba(255,255,255,0.08); color: white; }
+.argus-nav .links a.active { background: #dc2626; color: #0a1628; font-weight: 700; box-shadow: 0 3px 10px rgba(220,38,38,0.5); }
+@media (max-width: 900px) { .argus-nav { flex-direction: column; align-items: flex-start; gap: 12px; } .argus-nav .brand-tagline { max-width: 100%; } .argus-nav .brand-emoji { font-size: 3.6em; } .argus-nav .brand-name { font-size: 2.2em; } }
+@media (max-width: 700px) { .argus-nav { padding: 14px 16px; } }
+
+.page-header{background:radial-gradient(circle at 20% 25%,rgba(6,182,212,.15) 0%,transparent 55%),linear-gradient(135deg,var(--navy) 0%,#0c4a6e 55%,#155e75 100%);color:#fff;padding:40px 32px 32px;}
+.page-header h1{font-size:2.2em;margin-bottom:6px;font-weight:900;}
+.page-header .subtitle{color:#a5f3fc;font-size:1.05em;}
+main{max-width:900px;margin:0 auto;padding:60px 32px;}
+.coming-soon{background:var(--card);border-radius:14px;padding:60px 40px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);text-align:center;}
+.coming-soon .icon{font-size:5em;margin-bottom:20px;}
+.coming-soon h2{color:var(--navy);font-size:1.6em;margin-bottom:12px;border:none;padding:0;display:block;}
+.coming-soon p{color:#475569;font-size:1em;line-height:1.75;margin-bottom:14px;max-width:600px;margin-left:auto;margin-right:auto;}
+.coming-soon a{color:var(--cyan-dark);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--cyan-dark);}
+.argus-footer{background:var(--navy);color:#94a3b8;padding:32px;text-align:center;font-size:.88em;margin-top:60px;border-top:2px solid #06b6d433;}
+.argus-footer a{color:var(--gold);text-decoration:none;}
+.argus-footer .footer-line{margin:6px 0;}
+.argus-footer .full-name{color:#cbd5e1;font-size:.95em;}
+.argus-footer .full-name strong{color:var(--gold);}
+@media (max-width:900px){.argus-nav{flex-direction:column;align-items:flex-start;gap:12px;}.argus-nav .brand-emoji{font-size:3.6em;}.argus-nav .brand-name{font-size:2.2em;}}
+@media (max-width:700px){.page-header{padding:28px 20px 24px;}main{padding:30px 20px 40px;}.coming-soon{padding:40px 24px;}}
+</style>
+</head>
+<body>
+
+<nav class="argus-nav">
+    <a class="brand" href="index.html">
+        <span class="brand-emoji">💧</span>
+        <span class="brand-text">
+            <span class="brand-name">PSEUDA</span>
+            <span class="brand-tagline">Pseudomonas Unified Database for Analysis</span>
+        </span>
+    </a>
+    <div class="links"><a href="index.html">Home</a><a href="pages/mlst.html">MLST</a><a href="pages/past.html">PAST</a>
+<a href="pages/master.html">MASTER</a><a href="pages/amr.html">AMR</a><a href="pages/vir.html">Virulence</a><a href="geography.html">Geography</a><a href="statistics.html">Statistics</a><a href="downloads.html">Downloads</a><a href="manual.html" class="active">CLI Manual</a><a href="about.html">About</a></div>
+</nav>
+
+<header class="page-header">
+    <h1>📖 Manual</h1>
+    <div class="subtitle">Per-module user guide and worked examples</div>
+</header>
+
+<main>
+    <div class="coming-soon">
+        <div class="icon">🚧</div>
+        <h2>The manual is being written</h2>
+        <p>
+            This will be the complete per-module user guide: how to query each page,
+            how to combine filters, how to export accessions, and worked
+            epidemiological examples (ST235 with O11, MDR clone tracking,
+            vaccine-serotype surveillance).
+        </p>
+        <p>
+            In the meantime, every module already has an <strong>About</strong> tab
+            on its own page explaining its data source and how to use it.
+            Start with the <a href="index.html">landing page</a> or the
+            <a href="statistics.html">statistics dashboard</a>.
+        </p>
+    </div>
+</main>
+
+<footer class="argus-footer">
+    <div class="footer-line full-name"><strong>PSEUDA</strong> — Pseudomonas Unified Database for Analysis</div>
+    <div class="footer-line">Part of the <strong style="color:#d4af37;">ARGUS</strong> family · University of Ghana Medical School · MIT License</div>
+    <div class="footer-line">Data updated 2026-11-08 · <a href="https://github.com/bbeckley-hub/pseuda">GitHub</a> · <a href="about.html">About</a></div>
+</footer>
+
+</body>
+</html>

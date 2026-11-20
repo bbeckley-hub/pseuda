@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virulence Factors — PSEUDA</title>
+<style>
+:root{--gold:#d4af37;--navy:#0a1628;--accent:#06b6d4;--bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;}
+.argus-nav{background:var(--navy);color:#fff;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 2px 12px rgba(0,0,0,.15);position:sticky;top:0;z-index:100;border-bottom:2px solid #06b6d444;}
+.argus-nav .brand{display:flex;align-items:center;gap:20px;text-decoration:none;flex-shrink:0;}
+.argus-nav .brand-emoji{font-size:5.6em;line-height:1;filter:drop-shadow(0 0 14px #06b6d4aa);flex-shrink:0;}
+.argus-nav .brand-text{display:flex;flex-direction:column;gap:3px;}
+.argus-nav .brand-name{font-weight:900;font-size:3.45em;letter-spacing:2px;color:var(--gold);line-height:1;}
+.argus-nav .brand-tagline{font-size:1em;font-weight:400;color:#94a3b8;line-height:1.15;max-width:520px;}
+.argus-nav .links{display:flex;gap:3px;align-items:center;flex-wrap:wrap;}
+.argus-nav .links a{color:#cbd5e1;text-decoration:none;padding:7px 12px;border-radius:6px;font-size:.84em;font-weight:500;transition:all .15s;white-space:nowrap;}
+.argus-nav .links a:hover{background:rgba(255,255,255,.08);color:#fff;}
+.argus-nav .links a.active{background:#dc2626;color:#0a1628;font-weight:700;box-shadow:0 3px 10px rgba(220,38,38,0.5);}
+/* fix_navs.py canonical nav (matches generate_about.py) */
+.argus-nav { background: #0a1628; color: white; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid rgba(6,182,212,0.3); }
+.argus-nav .brand { display: flex; align-items: center; gap: 20px; text-decoration: none; flex-shrink: 0; }
+.argus-nav .brand-emoji { font-size: 5.6em; line-height: 1; filter: drop-shadow(0 0 14px #06b6d4aa); flex-shrink: 0; }
+.argus-nav .brand-text { display: flex; flex-direction: column; gap: 3px; }
+.argus-nav .brand-name { font-weight: 900; font-size: 3.45em; letter-spacing: 2px; color: #d4af37; line-height: 1; }
+.argus-nav .brand-tagline { font-size: 1.0em; font-weight: 400; color: #94a3b8; line-height: 1.15; max-width: 520px; }
+.argus-nav .links { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+.argus-nav .links a { color: #cbd5e1; text-decoration: none; padding: 7px 12px; border-radius: 6px; font-size: 0.84em; font-weight: 500; transition: all 0.15s; white-space: nowrap; }
+.argus-nav .links a:hover { background: rgba(255,255,255,0.08); color: white; }
+.argus-nav .links a.active { background: #dc2626; color: #0a1628; font-weight: 700; box-shadow: 0 3px 10px rgba(220,38,38,0.5); }
+@media (max-width: 900px) { .argus-nav { flex-direction: column; align-items: flex-start; gap: 12px; } .argus-nav .brand-tagline { max-width: 100%; } .argus-nav .brand-emoji { font-size: 3.6em; } .argus-nav .brand-name { font-size: 2.2em; } }
+@media (max-width: 700px) { .argus-nav { padding: 14px 16px; } }
+
+.page-header{background:radial-gradient(circle at 20% 25%,rgba(6,182,212,.15) 0%,transparent 55%),radial-gradient(circle at 80% 75%,rgba(8,145,178,.1) 0%,transparent 50%),linear-gradient(135deg,var(--navy) 0%,#0c4a6e 55%,#155e75 100%);color:#fff;padding:40px 32px 32px;}
+.page-header h1{font-size:2.2em;margin-bottom:6px;font-weight:900;}
+.page-header .subtitle{color:#a5f3fc;font-size:1.05em;margin-bottom:24px;}
+main{max-width:1400px;margin:0 auto;padding:28px 32px 60px;}
+.tab-strip{display:flex;gap:6px;margin-bottom:20px;background:var(--card);padding:8px;border-radius:12px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);width:fit-content;}
+.tab-btn{padding:10px 22px;border:none;border-radius:8px;background:transparent;color:var(--muted);font-size:.92em;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit;}
+.tab-btn:hover{background:#f1f5f9;color:var(--text);}
+.tab-btn.active{background:var(--accent);color:#fff;box-shadow:0 3px 10px #06b6d455;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+.gene-picker{background:var(--card);border-radius:12px;border:1px solid var(--border);padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.04);margin-bottom:18px;}
+.meta-filters{display:flex;gap:12px;align-items:flex-end;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.mf-label{display:flex;flex-direction:column;gap:4px;font-size:.72em;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+.mf-select{padding:8px 12px;border:2px solid var(--border);border-radius:8px;background:#fff;font-size:.95em;font-family:inherit;color:var(--text);min-width:180px;cursor:pointer;outline:none;font-weight:600;}
+.mf-select:focus{border-color:var(--accent);}
+.mf-clear{padding:9px 14px;border:2px solid var(--border);border-radius:8px;background:#fff;font-family:inherit;font-size:.82em;font-weight:700;color:var(--muted);cursor:pointer;transition:all .15s;text-transform:uppercase;letter-spacing:.4px;}
+.mf-clear:hover{border-color:#ef4444;color:#991b1b;}
+.mf-clear:disabled{opacity:.4;cursor:not-allowed;}
+.picker-label{font-size:.82em;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:block;}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.gene-chip{padding:6px 14px;border-radius:16px;border:2px solid var(--border);background:#fff;color:var(--text);font-size:.85em;font-weight:700;cursor:pointer;transition:all .15s;font-family:'SF Mono',Monaco,monospace;}
+.gene-chip:hover{border-color:var(--accent);color:var(--accent);}
+.gene-chip.selected{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 8px #06b6d455;}
+.gene-chip.disabled{opacity:.4;cursor:not-allowed;background:#f1f5f9;}
+.selected-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);margin-bottom:14px;min-height:54px;flex-wrap:wrap;}
+.selected-bar .label{font-size:.82em;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.selected-gene{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:16px;background:var(--accent);color:#fff;font-size:.85em;font-weight:700;font-family:'SF Mono',Monaco,monospace;}
+.selected-gene .remove{cursor:pointer;font-weight:900;padding:0 4px;opacity:.8;}
+.selected-gene .remove:hover{opacity:1;}
+.selected-empty{color:var(--muted);font-style:italic;font-size:.9em;}
+.mode-toggle{display:flex;gap:2px;background:#f1f5f9;padding:4px;border-radius:8px;margin-left:auto;}
+.mode-btn{padding:6px 16px;border:none;border-radius:6px;background:transparent;cursor:pointer;font-size:.85em;font-weight:700;color:var(--muted);font-family:inherit;transition:all .15s;}
+.mode-btn.active{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.08);}
+.result-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.result-count{font-size:1.05em;font-weight:700;color:var(--text);}
+.result-count strong{color:var(--accent);font-size:1.15em;}
+.result-hint{color:var(--muted);font-size:.92em;}
+.export-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.export-btn{padding:9px 16px;border:none;border-radius:8px;font-size:.88em;font-weight:600;cursor:pointer;transition:all .15s;color:#fff;background:var(--accent);font-family:inherit;}
+.export-btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 12px #06b6d455;}
+.export-btn:disabled{opacity:.4;cursor:not-allowed;}
+.export-btn.secondary{background:#64748b;}
+.table-wrap{background:var(--card);border-radius:12px;border:1px solid var(--border);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.table-scroll{max-height:68vh;overflow:auto;}
+table{width:100%;border-collapse:collapse;font-size:.9em;}
+thead th{background:#f1f5f9;padding:12px 14px;text-align:left;font-weight:700;color:#334155;font-size:.85em;text-transform:uppercase;letter-spacing:.3px;position:sticky;top:0;z-index:5;cursor:pointer;user-select:none;border-bottom:2px solid var(--border);white-space:nowrap;}
+thead th:hover{background:#e2e8f0;}
+thead th.sortable::after{content:' ⇅';opacity:.35;font-size:.85em;}
+thead th.sorted-asc::after{content:' ▲';opacity:1;color:var(--accent);}
+thead th.sorted-desc::after{content:' ▼';opacity:1;color:var(--accent);}
+tbody td{padding:11px 14px;border-bottom:1px solid #f1f5f9;vertical-align:middle;}
+tbody tr:hover td{background:#f8fafc;}
+.accession-cell{font-family:'SF Mono',Monaco,monospace;font-weight:700;color:var(--text);font-size:.88em;}
+.meta-cell{font-size:.85em;color:#475569;}
+.match-yes{color:#059669;font-weight:800;font-size:1.1em;text-align:center;}
+.match-no{color:#cbd5e1;text-align:center;}
+.copy-btn{padding:4px 10px;font-size:.78em;font-weight:700;border-radius:6px;border:1px solid var(--border);background:#fff;cursor:pointer;font-family:inherit;color:var(--muted);transition:all .15s;}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent);}
+.freq-controls{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap;background:var(--card);padding:14px 18px;border-radius:12px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.freq-controls input,.freq-controls select{padding:9px 12px;border:2px solid var(--border);border-radius:8px;font-size:.9em;font-family:inherit;color:var(--text);outline:none;}
+.freq-controls input{flex:1;min-width:200px;}
+.freq-controls input:focus,.freq-controls select:focus{border-color:var(--accent);}
+.prev-bar-track{flex:1;height:10px;background:#f1f5f9;border-radius:5px;overflow:hidden;}
+.prev-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent) 0%,#7f1d1d 100%);border-radius:5px;}
+.prev-cell{display:flex;align-items:center;gap:10px;min-width:180px;}
+.prev-value{font-weight:700;font-size:.88em;min-width:52px;text-align:right;}
+.num-cell{font-family:'SF Mono',Monaco,monospace;font-weight:700;color:#334155;text-align:right;}
+.gene-name{font-family:'SF Mono',Monaco,monospace;font-weight:700;color:var(--text);}
+.family-pill{display:inline-block;padding:3px 10px;border-radius:12px;background:#f1f5f9;color:#475569;font-family:'SF Mono',Monaco,monospace;font-weight:700;font-size:.78em;}
+.pagination{display:flex;gap:12px;align-items:center;justify-content:center;padding:14px 18px;background:#f8fafc;border-top:1px solid var(--border);font-size:.88em;flex-wrap:wrap;}
+.pagination button{padding:7px 14px;border:1px solid var(--border);background:#fff;border-radius:6px;cursor:pointer;font-weight:600;color:var(--text);font-family:inherit;}
+.pagination button:hover:not(:disabled){background:var(--accent);color:#fff;border-color:var(--accent);}
+.pagination button:disabled{opacity:.4;cursor:not-allowed;}
+.pagination .page-info{color:var(--muted);font-weight:600;}
+.page-size-label{display:flex;align-items:center;gap:6px;font-size:.85em;color:var(--muted);font-weight:600;margin-left:auto;white-space:nowrap;}
+.page-size-label select{padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:#fff;font-family:inherit;font-size:1em;cursor:pointer;font-weight:700;color:var(--text);}
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted);}
+.empty-state .icon{font-size:3em;opacity:.4;margin-bottom:12px;}
+.about-content{background:var(--card);border-radius:12px;padding:30px 36px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);max-width:900px;}
+.about-content h2{color:var(--navy);margin-bottom:14px;font-size:1.5em;border-bottom:3px solid var(--accent);padding-bottom:10px;display:inline-block;}
+.about-content h3{color:#334155;margin:24px 0 10px;font-size:1.1em;}
+.about-content p{margin-bottom:12px;color:#475569;}
+.about-content ul{padding-left:24px;margin-bottom:14px;}
+.about-content li{margin-bottom:6px;color:#475569;}
+.about-content code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:.9em;font-family:'SF Mono',Monaco,monospace;}
+.about-content a{color:var(--accent);text-decoration:none;font-weight:600;}
+.argus-footer{background:var(--navy);color:#94a3b8;padding:32px;text-align:center;font-size:.88em;margin-top:60px;border-top:2px solid #06b6d433;}
+.argus-footer a{color:var(--gold);text-decoration:none;}
+.argus-footer .footer-line{margin:6px 0;}
+.argus-footer .full-name{color:#cbd5e1;font-size:.95em;letter-spacing:.2px;}
+.argus-footer .full-name strong{color:var(--gold);}
+@media (max-width:900px){.argus-nav{flex-direction:column;align-items:flex-start;gap:12px;}.argus-nav .brand-tagline{max-width:100%;}.argus-nav .brand-emoji{font-size:3.6em;}.argus-nav .brand-name{font-size:2.2em;}}
+@media (max-width:700px){.page-header{padding:28px 20px 24px;}main{padding:20px 16px 40px;}.argus-nav{padding:14px 16px;}.tab-strip{width:100%;}.mode-toggle{margin-left:0;}}
+</style>
+</head>
+<body>
+
+<nav class="argus-nav">
+    <a class="brand" href="../index.html">
+        <span class="brand-emoji">💧</span>
+        <span class="brand-text">
+            <span class="brand-name">PSEUDA</span>
+            <span class="brand-tagline">Pseudomonas Unified Database for Analysis</span>
+        </span>
+    </a>
+    <div class="links">
+        <a href="../index.html">Home</a>
+        <a href="../pages/mlst.html">MLST</a>
+        <a href="../pages/past.html">PAST</a>
+        <a href="../pages/master.html">MASTER</a>
+        <a href="../pages/amr.html">AMR</a>
+        <a href="../pages/vir.html" class="active">Virulence</a>
+        <a href="../geography.html">Geography</a>
+        <a href="../statistics.html">Statistics</a>
+        <a href="../downloads.html">Downloads</a>
+        <a href="../manual.html">CLI Manual</a>
+        <a href="../about.html">About</a>
+    </div>
+</nav>
+
+<header class="page-header">
+    <h1>🦠 Virulence Factors</h1>
+    <div class="subtitle">Search & retrieve P. aeruginosa genomes by virulence determinants</div>
+</header>
+
+<main>
+    <div class="tab-strip">
+        <button class="tab-btn active" data-tab="search">🔎 Gene Search</button>
+        <button class="tab-btn" data-tab="freq">📊 All Genes</button>
+        <button class="tab-btn" data-tab="about">ℹ️ About</button>
+    </div>
+
+    <!-- Tab 1: search -->
+    <div class="tab-panel active" id="tab-search">
+        <div class="gene-picker">
+            <div class="meta-filters">
+                <label class="mf-label"><span>Country</span>
+                    <select id="flt-country" class="mf-select"><option value="">All countries</option></select>
+                </label>
+                <label class="mf-label"><span>Source</span>
+                    <select id="flt-source" class="mf-select"><option value="">All sources</option></select>
+                </label>
+                <button id="flt-clear" class="mf-clear" title="Clear filters">✕ Clear</button>
+            </div>
+            <span class="picker-label">Quick pick — click genes to filter samples</span>
+            <div class="chip-row" id="chip-row"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:.82em;color:#94a3b8;">
+                    Pick up to 5 genes. Match ALL = samples must carry every selected gene.
+                </span>
+                <span id="load-status" style="display:none;font-size:.82em;color:#059669;font-weight:600;"></span>
+            </div>
+        </div>
+
+        <div class="selected-bar" id="selected-bar"></div>
+
+        <div class="result-bar">
+            <div class="result-count" id="result-count"><span class="result-hint">No genes selected</span></div>
+            <div class="export-bar">
+                <button class="export-btn" data-fmt="tsv" disabled>⬇ TSV</button>
+                <button class="export-btn" data-fmt="csv" disabled>⬇ CSV</button>
+                <button class="export-btn" data-fmt="json" disabled>⬇ JSON</button>
+                <button class="export-btn secondary" data-fmt="accessions" disabled>🧬 Accessions</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <div class="table-scroll">
+                <table>
+                    <thead id="table-head"></thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </div>
+
+    <!-- Tab 2: all genes -->
+    <div class="tab-panel" id="tab-freq">
+        <div class="freq-controls">
+            <input type="text" id="freq-search" placeholder="🔍 Search gene name or family...">
+            <select id="freq-family"><option value="">All families</option><option value="algD">algD</option><option value="algU">algU</option><option value="aprA">aprA</option><option value="cdrA">cdrA</option><option value="clpV">clpV</option><option value="exlA">exlA</option><option value="exlB">exlB</option><option value="exoS">exoS</option><option value="exoT">exoT</option><option value="exoU">exoU</option><option value="exoY">exoY</option><option value="fliA">fliA</option><option value="fliC">fliC</option><option value="fptA">fptA</option><option value="fpvA">fpvA</option><option value="hcp1">hcp1</option><option value="hcp2">hcp2</option><option value="hcp3">hcp3</option><option value="lasA">lasA</option><option value="lasB">lasB</option><option value="lasI">lasI</option><option value="lasR">lasR</option><option value="mucA">mucA</option><option value="mucB">mucB</option><option value="pchA">pchA</option><option value="pchE">pchE</option><option value="pcrV">pcrV</option><option value="pelA">pelA</option><option value="phzA">phzA</option><option value="phzB">phzB</option><option value="phzH">phzH</option><option value="phzM">phzM</option><option value="phzS">phzS</option><option value="pilA">pilA</option><option value="pilB">pilB</option><option value="pilQ">pilQ</option><option value="pilY1">pilY1</option><option value="plcH">plcH</option><option value="plcN">plcN</option><option value="popB">popB</option><option value="popD">popD</option><option value="pqsA">pqsA</option><option value="pqsR">pqsR</option><option value="prpL">prpL</option><option value="pslA">pslA</option><option value="pvdA">pvdA</option><option value="pvdD">pvdD</option><option value="pvdS">pvdS</option><option value="rhlI">rhlI</option><option value="rhlR">rhlR</option><option value="toxA">toxA</option><option value="vgrG">vgrG</option></select>
+            <input type="number" id="freq-min-prev" value="0" min="0" max="100" step="1"
+                   style="width:130px;" placeholder="Min prevalence %">
+        </div>
+        <div class="table-wrap">
+            <div class="table-scroll">
+                <table><thead id="freq-head"></thead><tbody id="freq-body"></tbody></table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 3: about -->
+    <div class="tab-panel" id="tab-about">
+        <div class="about-content">
+            <h2>About this dataset</h2>
+            <p>This page lets you retrieve genomes by <strong>Virulence</strong> gene content.
+            Pick up to 5 genes, choose <strong>Match ANY</strong> or <strong>Match ALL</strong>, and
+            download the accession list.</p>
+
+            <h3>Data source</h3>
+            <p>Gene presence is derived from <strong>PseudoScope v1.3.0</strong> running:</p>
+            <ul>
+                <li><strong>AMRFinderPlus</strong> (NCBI)</li>
+                <li><strong>ABRicate</strong> against CARD, ResFinder, NCBI_AMR, MEGARes, ARG-ANNOT, VFDB</li>
+                <li><strong>Point mutation detection</strong> for chromosomal resistance genes</li>
+            </ul>
+
+            <h3>Clinically relevant filter</h3>
+            <p>Only ~41 clinically meaningful gene families are shown here, not the
+            full raw output. Variants collapse to family (e.g. <code>blaPDC-5</code> →
+            <code>blaPDC</code>), and cross-database duplicates are counted once.</p>
+
+            <h3>How to use it</h3>
+            <ol style="padding-left:24px;margin-bottom:14px;color:#475569;">
+                <li>Click a quick-pick gene chip</li>
+                <li>Add up to 4 more genes — table updates instantly</li>
+                <li>Switch between <strong>Match ANY</strong> and <strong>Match ALL</strong></li>
+                <li>Click <strong>🧬 Accessions</strong> to download the list</li>
+                <li>Feed to <code>datasets download genome accession --inputfile list.txt</code></li>
+            </ol>
+
+            <h3>Cite</h3>
+            <ul>
+                <li>Beckley B. <em>PseudoScope v1.3.0</em>. GitHub 2026.
+                    <a href="https://github.com/bbeckley-hub/pseudoscope" target="_blank">GitHub</a></li>
+            </ul>
+        </div>
+    </div>
+</main>
+
+<footer class="argus-footer">
+    <div class="footer-line full-name"><strong>PSEUDA</strong> — Pseudomonas Unified Database for Analysis</div>
+    <div class="footer-line">Part of the <strong style="color:#d4af37;">ARGUS</strong> family · University of Ghana Medical School · MIT License</div>
+    <div class="footer-line">Data updated 2026-11-20 17:10 · <a href="https://github.com/bbeckley-hub/pseuda">GitHub</a> · <a href="about.html">About</a></div>
+</footer>
+
+<script>
+const GENE_META = [{"id": "exos", "label": "exoS", "patterns": ["exoS"], "desc": "T3SS effector", "num_genomes": 2, "prev_pct": 100.0}, {"id": "exot", "label": "exoT", "patterns": ["exoT"], "desc": "T3SS effector", "num_genomes": 2, "prev_pct": 100.0}, {"id": "exou", "label": "exoU", "patterns": ["exoU"], "desc": "T3SS phospholipase", "num_genomes": 0, "prev_pct": 0.0}, {"id": "exoy", "label": "exoY", "patterns": ["exoY"], "desc": "T3SS adenylate cyclase", "num_genomes": 2, "prev_pct": 100.0}, {"id": "pcrv", "label": "pcrV", "patterns": ["pcrV"], "desc": "T3SS translocon", "num_genomes": 2, "prev_pct": 100.0}, {"id": "hcp1", "label": "hcp1", "patterns": ["hcp1"], "desc": "T6SS effector", "num_genomes": 2, "prev_pct": 100.0}, {"id": "hcp2", "label": "hcp2", "patterns": ["hcp2"], "desc": "", "num_genomes": 0, "prev_pct": 0.0}, {"id": "hcp3", "label": "hcp3", "patterns": ["hcp3"], "desc": "", "num_genomes": 0, "prev_pct": 0.0}, {"id": "vgrg", "label": "vgrG", "patterns": ["vgrG"], "desc": "T6SS spike", "num_genomes": 2, "prev_pct": 100.0}, {"id": "clpv", "label": "clpV", "patterns": ["clpV"], "desc": "", "num_genomes": 2, "prev_pct": 100.0}, {"id": "toxa", "label": "toxA", "patterns": ["toxA"], "desc": "Exotoxin A", "num_genomes": 2, "prev_pct": 100.0}, {"id": "exla", "label": "exlA", "patterns": ["exlA"], "desc": "Exolysin", "num_genomes": 0, "prev_pct": 0.0}, {"id": "plch", "label": "plcH", "patterns": ["plcH"], "desc": "Hemolytic PLC", "num_genomes": 2, "prev_pct": 100.0}, {"id": "plcn", "label": "plcN", "patterns": ["plcN"], "desc": "", "num_genomes": 0, "prev_pct": 0.0}, {"id": "phza", "label": "phzA", "patterns": ["phzA"], "desc": "Pyocyanin biosynthesis", "num_genomes": 2, "prev_pct": 100.0}, {"id": "phzm", "label": "phzM", "patterns": ["phzM"], "desc": "", "num_genomes": 2, "prev_pct": 100.0}, {"id": "phzs", "label": "phzS", "patterns": ["phzS"], "desc": "", "num_genomes": 2, "prev_pct": 100.0}, {"id": "pvda", "label": "pvdA", "patterns": ["pvdA"], "desc": "Pyoverdine", "num_genomes": 2, "prev_pct": 100.0}, {"id": "pvds", "label": "pvdS", "patterns": ["pvdS"], "desc": "", "num_genomes": 2, "prev_pct": 100.0}, {"id": "fpva", "label": "fpvA", "patterns": ["fpvA"], "desc": "", "num_genomes": 1, "prev_pct": 50.0}, {"id": "pcha", "label": "pchA", "patterns": ["pchA"], "desc": "Pyochelin", "num_genomes": 2, "prev_pct": 100.0}, {"id": "pche", "label": "pchE", "patterns": ["pchE"], "desc": "", "num_genomes": 2, "prev_pct": 100.0}, {"id": "pila", "label": "pilA", "patterns": ["pilA"], "desc": "Type IV pili", "num_genomes": 1, "prev_pct": 50.0}, {"id": "pilb", "label": "pilB", "patterns": ["pilB"], "desc": "", "num_genomes": 2, "prev_pct": 100.0}, {"id": "pilq", "label": "pilQ", "patterns": ["pilQ"], "desc": "", "num_genomes": 2, "prev_pct": 100.0}, {"id": "flic", "label": "fliC", "patterns": ["fliC"], "desc": "Flagellin", "num_genomes": 1, "prev_pct": 50.0}, {"id": "algd", "label": "algD", "patterns": ["algD"], "desc": "Alginate", "num_genomes": 2, "prev_pct": 100.0}, {"id": "algu", "label": "algU", "patterns": ["algU"], "desc": "", "num_genomes": 2, "prev_pct": 100.0}, {"id": "muca", "label": "mucA", "patterns": ["mucA"], "desc": "Mucoid phenotype", "num_genomes": 2, "prev_pct": 100.0}, {"id": "pela", "label": "pelA", "patterns": ["pelA"], "desc": "PEL polysaccharide", "num_genomes": 0, "prev_pct": 0.0}, {"id": "psla", "label": "pslA", "patterns": ["pslA"], "desc": "PSL polysaccharide", "num_genomes": 0, "prev_pct": 0.0}, {"id": "cdra", "label": "cdrA", "patterns": ["cdrA"], "desc": "", "num_genomes": 0, "prev_pct": 0.0}, {"id": "lasa", "label": "lasA", "patterns": ["lasA"], "desc": "LasA protease", "num_genomes": 2, "prev_pct": 100.0}, {"id": "lasb", "label": "lasB", "patterns": ["lasB"], "desc": "Elastase LasB", "num_genomes": 2, "prev_pct": 100.0}, {"id": "apra", "label": "aprA", "patterns": ["aprA"], "desc": "Alkaline protease", "num_genomes": 2, "prev_pct": 100.0}, {"id": "lasi", "label": "lasI", "patterns": ["lasI"], "desc": "Las QS", "num_genomes": 2, "prev_pct": 100.0}, {"id": "lasr", "label": "lasR", "patterns": ["lasR"], "desc": "", "num_genomes": 2, "prev_pct": 100.0}, {"id": "rhli", "label": "rhlI", "patterns": ["rhlI"], "desc": "Rhl QS", "num_genomes": 2, "prev_pct": 100.0}, {"id": "rhlr", "label": "rhlR", "patterns": ["rhlR"], "desc": "", "num_genomes": 2, "prev_pct": 100.0}, {"id": "pqsa", "label": "pqsA", "patterns": ["pqsA"], "desc": "PQS QS", "num_genomes": 0, "prev_pct": 0.0}, {"id": "pqsr", "label": "pqsR", "patterns": ["pqsR"], "desc": "", "num_genomes": 0, "prev_pct": 0.0}];
+const FREQ_DATA = [{"gene": "algD", "family": "algD", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "algU", "family": "algU", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "aprA", "family": "aprA", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "clpV", "family": "clpV", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "exoS", "family": "exoS", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "exoT", "family": "exoT", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "exoY", "family": "exoY", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "fliA", "family": "fliA", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "fptA", "family": "fptA", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "hcp1", "family": "hcp1", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "lasA", "family": "lasA", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "lasB", "family": "lasB", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "lasI", "family": "lasI", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "lasR", "family": "lasR", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "mucA", "family": "mucA", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "mucB", "family": "mucB", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "pchA", "family": "pchA", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "pchE", "family": "pchE", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "pcrV", "family": "pcrV", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "phzA", "family": "phzA", "num_genomes": 2, "prevalence": 0.0, "occurrences": 4}, {"gene": "phzB", "family": "phzB", "num_genomes": 2, "prevalence": 0.0, "occurrences": 4}, {"gene": "phzH", "family": "phzH", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "phzM", "family": "phzM", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "phzS", "family": "phzS", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "pilB", "family": "pilB", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "pilQ", "family": "pilQ", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "pilY1", "family": "pilY1", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "plcH", "family": "plcH", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "popB", "family": "popB", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "popD", "family": "popD", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "pvdA", "family": "pvdA", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "pvdS", "family": "pvdS", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "rhlI", "family": "rhlI", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "rhlR", "family": "rhlR", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "toxA", "family": "toxA", "num_genomes": 2, "prevalence": 0.0, "occurrences": 2}, {"gene": "vgrG", "family": "vgrG", "num_genomes": 2, "prevalence": 0.0, "occurrences": 8}, {"gene": "fliC", "family": "fliC", "num_genomes": 1, "prevalence": 0.0, "occurrences": 1}, {"gene": "fpvA", "family": "fpvA", "num_genomes": 1, "prevalence": 0.0, "occurrences": 1}, {"gene": "pilA", "family": "pilA", "num_genomes": 1, "prevalence": 0.0, "occurrences": 1}, {"gene": "pvdD", "family": "pvdD", "num_genomes": 1, "prevalence": 0.0, "occurrences": 1}, {"gene": "cdrA", "family": "cdrA", "num_genomes": 0, "prevalence": 0.0, "occurrences": 0}, {"gene": "exlA", "family": "exlA", "num_genomes": 0, "prevalence": 0.0, "occurrences": 0}, {"gene": "exlB", "family": "exlB", "num_genomes": 0, "prevalence": 0.0, "occurrences": 0}, {"gene": "exoU", "family": "exoU", "num_genomes": 0, "prevalence": 0.0, "occurrences": 0}, {"gene": "hcp2", "family": "hcp2", "num_genomes": 0, "prevalence": 0.0, "occurrences": 0}, {"gene": "hcp3", "family": "hcp3", "num_genomes": 0, "prevalence": 0.0, "occurrences": 0}, {"gene": "pelA", "family": "pelA", "num_genomes": 0, "prevalence": 0.0, "occurrences": 0}, {"gene": "plcN", "family": "plcN", "num_genomes": 0, "prevalence": 0.0, "occurrences": 0}, {"gene": "pqsA", "family": "pqsA", "num_genomes": 0, "prevalence": 0.0, "occurrences": 0}, {"gene": "pqsR", "family": "pqsR", "num_genomes": 0, "prevalence": 0.0, "occurrences": 0}, {"gene": "prpL", "family": "prpL", "num_genomes": 0, "prevalence": 0.0, "occurrences": 0}, {"gene": "pslA", "family": "pslA", "num_genomes": 0, "prevalence": 0.0, "occurrences": 0}];
+const SAMPLE_INDEX_URL = "data/vir_samples.json";
+const ACCENT = "#06b6d4";
+const DB_KEY = "vir";
+const MAX_GENES = 5;
+
+let sampleIndex = null, indexLoaded = false, indexLoading = false;
+let selected = [];
+let matchMode = 'ANY';
+let results = [];
+let currentPage = 1, pageSize = 100;
+
+const tbody = document.getElementById('table-body');
+const thead = document.getElementById('table-head');
+const resultCount = document.getElementById('result-count');
+const paginationEl = document.getElementById('pagination');
+const selectedBar = document.getElementById('selected-bar');
+const chipRow = document.getElementById('chip-row');
+const loadStatus = document.getElementById('load-status');
+
+function esc(s) {
+    return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function download(filename, content, mime) {
+    const blob = new Blob([content], { type: mime + ';charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+}
+
+async function ensureIndex() {
+    if (indexLoaded || indexLoading) return;
+    indexLoading = true;
+    loadStatus.textContent = 'Loading sample index…';
+    loadStatus.style.display = 'inline-block';
+    try {
+        const resp = await fetch(SAMPLE_INDEX_URL);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        sampleIndex = await resp.json();
+        indexLoaded = true;
+        loadStatus.textContent = '✓ Index loaded (' +
+            Object.keys(sampleIndex.samples).length.toLocaleString() + ' samples)';
+        populateMetaFilters();
+        setTimeout(() => { loadStatus.style.display = 'none'; }, 2000);
+    } catch (e) {
+        loadStatus.textContent = '⚠️ ' + e.message;
+        loadStatus.style.color = '#dc2626';
+    } finally {
+        indexLoading = false;
+    }
+}
+
+function populateMetaFilters() {
+    const countries = new Map(), sources = new Map();
+    for (const rec of Object.values(sampleIndex.samples)) {
+        const c = rec.c, s = rec.s;
+        if (c && c !== "—") countries.set(c, (countries.get(c)||0) + 1);
+        if (s && s !== "—") sources.set(s,  (sources.get(s)||0)  + 1);
+    }
+    const sortByCount = (a, b) => b[1] - a[1];
+    const cOpts = [...countries.entries()].sort(sortByCount)
+        .map(([k, n]) => '<option value="' + esc(k) + '">' + esc(k) + ' (' + n + ')</option>').join("");
+    const sOpts = [...sources.entries()].sort(sortByCount)
+        .map(([k, n]) => '<option value="' + esc(k) + '">' + esc(k) + ' (' + n + ')</option>').join("");
+    const cSel = document.getElementById("flt-country");
+    const sSel = document.getElementById("flt-source");
+    cSel.innerHTML = '<option value="">All countries</option>' + cOpts;
+    sSel.innerHTML = '<option value="">All sources</option>' + sOpts;
+    cSel.addEventListener("change", runSearch);
+    sSel.addEventListener("change", runSearch);
+    document.getElementById("flt-clear").addEventListener("click", () => {
+        cSel.value = ""; sSel.value = ""; runSearch();
+    });
+}
+
+function renderChips() {
+    chipRow.innerHTML = GENE_META.map(g => {
+        const isSel = selected.includes(g.id);
+        const isDisabled = !isSel && selected.length >= MAX_GENES;
+        const cls = 'gene-chip' + (isSel ? ' selected' : '') + (isDisabled ? ' disabled' : '');
+        const desc = g.desc ? ' — ' + g.desc : '';
+        return '<button class="' + cls + '" data-gene="' + g.id + '" title="' +
+            esc(g.label + desc + ' (' + g.prev_pct + '%)') + '">' + esc(g.label) + '</button>';
+    }).join('');
+    chipRow.querySelectorAll('.gene-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = btn.dataset.gene;
+            if (selected.includes(id)) {
+                selected = selected.filter(x => x !== id);
+                renderSelectedBar(); renderChips(); runSearch();
+            } else if (selected.length < MAX_GENES) {
+                selected.push(id);
+                ensureIndex().then(() => {
+                    renderSelectedBar(); renderChips(); runSearch();
+                });
+            }
+        });
+    });
+}
+
+function renderSelectedBar() {
+    if (selected.length === 0) {
+        selectedBar.innerHTML = '<span class="label">Selected genes</span>' +
+            '<span class="selected-empty">Pick up to ' + MAX_GENES + ' genes from the chips above</span>';
+        return;
+    }
+    const chips = selected.map(id => {
+        const g = GENE_META.find(x => x.id === id);
+        return '<span class="selected-gene">' + esc(g.label) +
+            '<span class="remove" data-id="' + id + '">×</span></span>';
+    }).join('');
+    selectedBar.innerHTML = '<span class="label">Selected genes</span>' + chips +
+        '<div class="mode-toggle">' +
+        '<button class="mode-btn ' + (matchMode === 'ANY' ? 'active' : '') + '" data-mode="ANY">Match ANY</button>' +
+        '<button class="mode-btn ' + (matchMode === 'ALL' ? 'active' : '') + '" data-mode="ALL">Match ALL</button>' +
+        '</div>';
+    selectedBar.querySelectorAll('.remove').forEach(el => {
+        el.addEventListener('click', () => {
+            selected = selected.filter(x => x !== el.dataset.id);
+            renderSelectedBar(); renderChips(); runSearch();
+        });
+    });
+    selectedBar.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            matchMode = btn.dataset.mode;
+            renderSelectedBar(); runSearch();
+        });
+    });
+}
+
+function runSearch() {
+    if (selected.length === 0 || !indexLoaded) {
+        results = []; renderResults(); return;
+    }
+    const selIdxs = selected.map(id => sampleIndex.genes.findIndex(g => g.id === id));
+    const cSel = document.getElementById("flt-country");
+    const sSel = document.getElementById("flt-source");
+    const cf = cSel ? cSel.value : "";
+    const sf = sSel ? sSel.value : "";
+    const matches = [];
+    for (const [acc, rec] of Object.entries(sampleIndex.samples)) {
+        if (cf && rec.c !== cf) continue;
+        if (sf && rec.s !== sf) continue;
+        const geneArr = rec.g || [];
+        const presentSet = new Set(geneArr);
+        const flags = selIdxs.map(i => presentSet.has(i));
+        const ok = matchMode === 'ANY' ? flags.some(x => x) : flags.every(x => x);
+        if (ok) {
+            matches.push({
+                accession: acc, okFlags: flags,
+                country: rec.c || '—', source: rec.s || '—', year: rec.y || '—',
+            });
+        }
+    }
+    results = matches;
+    currentPage = 1;
+    renderResults();
+    const clr = document.getElementById("flt-clear");
+    if (clr) clr.disabled = !(cf || sf);
+}
+
+function renderHead() {
+    const cols = ['Accession'];
+    for (const id of selected) {
+        const g = GENE_META.find(x => x.id === id);
+        cols.push(g.label);
+    }
+    cols.push('Country', 'Source', 'Year', 'Copy');
+    let html = '<tr>';
+    for (const c of cols) html += '<th>' + esc(c) + '</th>';
+    html += '</tr>';
+    thead.innerHTML = html;
+}
+
+function renderResults() {
+    renderHead();
+    if (selected.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="99"><div class="empty-state"><div class="icon">🧬</div>' +
+            '<div>Pick one or more genes above to retrieve matching genomes</div></div></td></tr>';
+        resultCount.innerHTML = '<span class="result-hint">No genes selected</span>';
+        paginationEl.innerHTML = '';
+        document.querySelectorAll('.export-btn').forEach(b => b.disabled = true);
+        return;
+    }
+    if (!indexLoaded) {
+        tbody.innerHTML = '<tr><td colspan="99"><div class="empty-state"><div class="icon">⏳</div>' +
+            '<div>Loading sample index…</div></div></td></tr>';
+        resultCount.innerHTML = '<span class="result-hint">Waiting for index…</span>';
+        paginationEl.innerHTML = '';
+        return;
+    }
+    resultCount.innerHTML = '<strong>' + results.length.toLocaleString() + '</strong> sample' +
+        (results.length === 1 ? '' : 's') + ' match';
+    if (results.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="99"><div class="empty-state"><div class="icon">🔍</div>' +
+            '<div>No samples match your criteria</div></div></td></tr>';
+        paginationEl.innerHTML = '';
+        document.querySelectorAll('.export-btn').forEach(b => b.disabled = true);
+        return;
+    }
+    const totalPages = Math.max(1, Math.ceil(results.length / pageSize));
+    if (currentPage > totalPages) currentPage = totalPages;
+    const start = (currentPage - 1) * pageSize;
+    const slice = results.slice(start, start + pageSize);
+    tbody.innerHTML = slice.map(r => {
+        let cells = '<td class="accession-cell">' + esc(r.accession) + '</td>';
+        for (const ok of r.okFlags) {
+            cells += '<td class="' + (ok ? 'match-yes' : 'match-no') + '">' + (ok ? '✓' : '·') + '</td>';
+        }
+        cells += '<td class="meta-cell">' + esc(r.country || '—') + '</td>';
+        cells += '<td class="meta-cell">' + esc(r.source  || '—') + '</td>';
+        cells += '<td class="meta-cell">' + esc(r.year    || '—') + '</td>';
+        cells += '<td><button class="copy-btn" data-acc="' + esc(r.accession) + '">📋</button></td>';
+        return '<tr>' + cells + '</tr>';
+    }).join('');
+    tbody.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            navigator.clipboard.writeText(btn.dataset.acc);
+            const old = btn.textContent;
+            btn.textContent = '✓';
+            setTimeout(() => { btn.textContent = old; }, 1200);
+        });
+    });
+    paginationEl.innerHTML =
+        '<button id="prev-page"' + (currentPage === 1 ? ' disabled' : '') + '>← Prev</button>' +
+        '<span class="page-info">Page ' + currentPage + ' / ' + totalPages + ' · ' +
+        results.length.toLocaleString() + ' matches</span>' +
+        '<button id="next-page"' + (currentPage === totalPages ? ' disabled' : '') + '>Next →</button>' +
+        '<label class="page-size-label">Show <select id="page-size">' +
+        '<option value="50"' + (pageSize === 50 ? ' selected' : '') + '>50</option>' +
+        '<option value="100"' + (pageSize === 100 ? ' selected' : '') + '>100</option>' +
+        '<option value="500"' + (pageSize === 500 ? ' selected' : '') + '>500</option>' +
+        '</select> per page</label>';
+    document.getElementById('prev-page').addEventListener('click', () => {
+        if (currentPage > 1) { currentPage--; renderResults(); }
+    });
+    document.getElementById('next-page').addEventListener('click', () => {
+        if (currentPage < totalPages) { currentPage++; renderResults(); }
+    });
+    document.getElementById('page-size').addEventListener('change', e => {
+        pageSize = parseInt(e.target.value); currentPage = 1; renderResults();
+    });
+    document.querySelectorAll('.export-btn').forEach(b => b.disabled = false);
+}
+
+document.querySelectorAll('.export-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        if (selected.length === 0 || results.length === 0) return;
+        const fmt = btn.dataset.fmt;
+        const stamp = new Date().toISOString().slice(0, 10);
+        const base = 'pseuda_' + DB_KEY + '_' + selected.join('_') + '_' + stamp;
+
+        if (fmt === 'accessions') {
+            download(base + '_accessions.txt',
+                results.map(r => r.accession).join('\n'), 'text/plain');
+            return;
+        }
+        const geneLabels = selected.map(id => GENE_META.find(x => x.id === id).label);
+        const header = ['Accession', ...geneLabels, 'Country', 'Source', 'Year'];
+        if (fmt === 'tsv' || fmt === 'csv') {
+            const sep = fmt === 'tsv' ? '\t' : ',';
+            const q = fmt === 'csv';
+            const hdr = header.map(h => q ? '"' + h + '"' : h).join(sep);
+            const lines = [hdr];
+            for (const r of results) {
+                const vals = [r.accession, ...r.okFlags.map(ok => ok ? '1' : '0'),
+                              r.country, r.source, r.year];
+                lines.push(vals.map(v => {
+                    const s = String(v);
+                    if (q) return '"' + s.replace(/"/g, '""') + '"';
+                    return s;
+                }).join(sep));
+            }
+            download(base + '.' + fmt, lines.join('\n'),
+                fmt === 'tsv' ? 'text/tab-separated-values' : 'text/csv');
+        } else if (fmt === 'json') {
+            const out = results.map(r => {
+                const o = { accession: r.accession };
+                selected.forEach((id, i) => {
+                    o[GENE_META.find(x => x.id === id).label] = r.okFlags[i];
+                });
+                o.country = r.country; o.source = r.source; o.year = r.year;
+                return o;
+            });
+            download(base + '.json', JSON.stringify(out, null, 2), 'application/json');
+        }
+    });
+});
+
+// Frequency table
+let freqSortKey = 'prevalence', freqSortAsc = false;
+function freqApplySort() {
+    FREQ_DATA.sort((a, b) => {
+        const av = a[freqSortKey], bv = b[freqSortKey];
+        if (typeof av === 'number' && typeof bv === 'number') {
+            return freqSortAsc ? av - bv : bv - av;
+        }
+        return freqSortAsc ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
+    });
+}
+function freqRender() {
+    const term = (document.getElementById('freq-search').value || '').toLowerCase();
+    const family = document.getElementById('freq-family').value;
+    const minPrev = parseFloat(document.getElementById('freq-min-prev').value) || 0;
+    const rows = FREQ_DATA.filter(r => {
+        if (term && !(r.gene.toLowerCase().includes(term) || r.family.toLowerCase().includes(term))) return false;
+        if (family && r.family !== family) return false;
+        if (r.prevalence < minPrev) return false;
+        return true;
+    });
+    freqApplySort();
+    const tbody2 = document.getElementById('freq-body');
+    const thead2 = document.getElementById('freq-head');
+    const cols = [
+        { key: 'gene', label: 'Gene' },
+        { key: 'family', label: 'Family' },
+        { key: 'num_genomes', label: 'Genomes' },
+        { key: 'prevalence', label: 'Prevalence' },
+        { key: 'occurrences', label: 'Occurrences' },
+    ];
+    thead2.innerHTML = '<tr>' + cols.map(c => {
+        const cls = freqSortKey === c.key ? (freqSortAsc ? 'sorted-asc' : 'sorted-desc') : '';
+        return '<th class="sortable ' + cls + '" data-fkey="' + c.key + '">' + c.label + '</th>';
+    }).join('') + '</tr>';
+    thead2.querySelectorAll('th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+            const k = th.dataset.fkey;
+            if (freqSortKey === k) freqSortAsc = !freqSortAsc;
+            else { freqSortKey = k; freqSortAsc = false; }
+            freqRender();
+        });
+    });
+    if (rows.length === 0) {
+        tbody2.innerHTML = '<tr><td colspan="5"><div class="empty-state"><div class="icon">🔍</div><div>No genes match</div></div></td></tr>';
+        return;
+    }
+    tbody2.innerHTML = rows.slice(0, 1000).map(r => {
+        const barWidth = Math.max(1, Math.min(100, r.prevalence));
+        const color = r.prevalence >= 50 ? '#991b1b' : (r.prevalence >= 10 ? '#b45309' : '#64748b');
+        return '<tr>' +
+            '<td><span class="gene-name">' + esc(r.gene) + '</span></td>' +
+            '<td><span class="family-pill">' + esc(r.family) + '</span></td>' +
+            '<td class="num-cell">' + r.num_genomes.toLocaleString() + '</td>' +
+            '<td><div class="prev-cell">' +
+                '<div class="prev-bar-track"><div class="prev-bar-fill" style="width:' + barWidth + '%;"></div></div>' +
+                '<span class="prev-value" style="color:' + color + '">' + r.prevalence.toFixed(1) + '%</span>' +
+            '</div></td>' +
+            '<td class="num-cell">' + r.occurrences.toLocaleString() + '</td>' +
+            '</tr>';
+    }).join('');
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'freq') freqRender();
+    });
+});
+
+['freq-search', 'freq-family', 'freq-min-prev'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => { clearTimeout(window._ft); window._ft = setTimeout(freqRender, 200); });
+    el.addEventListener('change', freqRender);
+});
+
+renderChips();
+renderSelectedBar();
+renderResults();
+freqRender();
+document.getElementById('chip-row').addEventListener('click', ensureIndex, { once: true });
+</script>
+</body>
+</html>

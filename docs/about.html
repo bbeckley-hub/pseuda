@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — PSEUDA</title>
+<meta name="description" content="About PSEUDA — an integrated genomic resource for Pseudomonas aeruginosa surveillance, with dual MLST and O-antigen serotyping, assembly QC, and full metadata.">
+<style>
+
+:root {
+    --gold: #d4af37;
+    --navy: #0a1628;
+    --cyan: #06b6d4;
+    --cyan-dark: #0891b2;
+    --cyan-deep: #155e75;
+    --cyan-light: #cffafe;
+    --cyan-bg: #ecfeff;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Nav */
+.argus-nav {
+    background: var(--navy); color: white; padding: 20px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 2px solid rgba(6,182,212,0.3);
+}
+.argus-nav .brand { display: flex; align-items: center; gap: 20px;
+    text-decoration: none; flex-shrink: 0; }
+.argus-nav .brand-emoji { font-size: 5.6em; line-height: 1;
+    filter: drop-shadow(0 0 14px #06b6d4aa); flex-shrink: 0; }
+.argus-nav .brand-text { display: flex; flex-direction: column; gap: 3px; }
+.argus-nav .brand-name { font-weight: 900; font-size: 3.45em;
+    letter-spacing: 2px; color: var(--gold); line-height: 1; }
+.argus-nav .brand-tagline { font-size: 1.0em; font-weight: 400;
+    color: #94a3b8; line-height: 1.15; max-width: 520px; }
+.argus-nav .links { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+.argus-nav .links a { color: #cbd5e1; text-decoration: none;
+    padding: 7px 12px; border-radius: 6px; font-size: 0.84em;
+    font-weight: 500; transition: all 0.15s; white-space: nowrap; }
+.argus-nav .links a:hover { background: rgba(255,255,255,0.08); color: white; }
+.argus-nav .links a.active { background:#dc2626; color:#0a1628;
+    font-weight:700; box-shadow:0 3px 10px rgba(220,38,38,0.5); }
+
+/* Hero */
+.about-hero {
+    background:
+        radial-gradient(circle at 25% 30%, rgba(6,182,212,0.25) 0%, transparent 55%),
+        radial-gradient(circle at 75% 70%, rgba(6,182,212,0.15) 0%, transparent 50%),
+        linear-gradient(135deg, var(--navy) 0%, #0c4a6e 60%, #155e75 100%);
+    color: white; padding: 70px 32px 55px;
+    text-align: center; position: relative; overflow: hidden;
+}
+.about-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 40px 40px; opacity: 0.3; pointer-events: none;
+}
+.about-hero-inner { position: relative; max-width: 900px; margin: 0 auto; z-index: 1; }
+.about-hero h1 {
+    font-size: 2.8em; font-weight: 900; color: #67e8f9;
+    letter-spacing: 2px; margin-bottom: 12px;
+    text-shadow: 0 4px 24px rgba(6,182,212,0.5);
+}
+.about-hero .hero-sub { font-size: 1.15em; color: #cbd5e1;
+    margin-bottom: 8px; font-weight: 500; }
+.about-hero .hero-tag {
+    display: inline-block; background: rgba(6,182,212,0.18); color: #67e8f9;
+    padding: 6px 18px; border-radius: 20px; font-size: 0.85em;
+    font-weight: 700; letter-spacing: 0.5px; margin-top: 10px;
+    border: 1px solid rgba(6,182,212,0.4);
+}
+
+/* Quote banner */
+.quote-banner {
+    background:
+        radial-gradient(circle at 30% 40%, rgba(6,182,212,0.15) 0%, transparent 55%),
+        radial-gradient(circle at 70% 60%, rgba(59,130,246,0.1) 0%, transparent 50%),
+        linear-gradient(135deg, #0a1628 0%, #1e293b 100%);
+    color: white; padding: 56px 32px 44px;
+    text-align: center; position: relative; overflow: hidden;
+    border-top: 1px solid rgba(6,182,212,0.2);
+    border-bottom: 1px solid rgba(6,182,212,0.2);
+}
+.quote-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 40px 40px; opacity: 0.25; pointer-events: none;
+}
+.quote-banner .quote-inner {
+    position: relative; max-width: 900px; margin: 0 auto; z-index: 1;
+    min-height: 150px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+}
+.quote-banner .quote-mark { font-size: 3.2em; line-height: 1;
+    color: rgba(103,232,249,0.4); font-family: Georgia, serif;
+    display: block; margin-bottom: -10px; }
+.quote-banner .quote-text {
+    font-size: 1.35em; font-style: italic; color: #f8fafc;
+    line-height: 1.55; font-weight: 300;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    max-width: 780px; margin-bottom: 18px;
+}
+.quote-banner .quote-author {
+    font-size: 0.92em; color: #67e8f9; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.quote-banner .quote-dots {
+    position: relative; z-index: 1; display: flex;
+    justify-content: center; gap: 6px; margin-top: 22px;
+    flex-wrap: wrap; max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.quote-banner .quote-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); transition: all 0.3s ease;
+}
+.quote-banner .quote-dot.active { background: #67e8f9;
+    width: 20px; border-radius: 3px; }
+.quote-banner.fading .quote-text,
+.quote-banner.fading .quote-author { opacity: 0; transform: translateY(-6px); }
+
+/* Main content */
+main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
+
+.about-section {
+    background: var(--card); border-radius: 14px;
+    padding: 34px 40px; margin-bottom: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.about-section h2 {
+    font-size: 1.55em; color: var(--navy); margin-bottom: 18px;
+    display: flex; align-items: center; gap: 12px;
+    padding-bottom: 12px; border-bottom: 3px solid var(--cyan);
+    font-weight: 800;
+}
+.about-section h3 {
+    font-size: 1.1em; color: #334155;
+    margin: 22px 0 10px; font-weight: 700;
+}
+.about-section p { color: #475569; margin-bottom: 14px; font-size: 1.0em; }
+.about-section ul, .about-section ol {
+    margin: 8px 0 16px 24px; color: #475569;
+}
+.about-section li { margin-bottom: 8px; line-height: 1.65; }
+.about-section code {
+    background: #f1f5f9; padding: 2px 7px; border-radius: 5px;
+    font-family: 'SF Mono', Monaco, monospace; font-size: 0.88em;
+    color: #334155; border: 1px solid #e2e8f0;
+}
+.about-section a {
+    color: var(--cyan-dark); text-decoration: none;
+    font-weight: 600; border-bottom: 1px dotted var(--cyan-dark);
+}
+.about-section a:hover { color: #0e7490; border-bottom-color: #0e7490; }
+
+.lead { font-size: 1.08em; color: #334155;
+    line-height: 1.75; margin-bottom: 18px; }
+
+/* Colour metaphor panel */
+.metaphor-panel {
+    background:
+        radial-gradient(circle at 20% 30%, rgba(6,182,212,0.15) 0%, transparent 60%),
+        linear-gradient(135deg, #0c4a6e 0%, #0a1628 50%, #155e75 100%);
+    color: white; border-radius: 16px; padding: 40px 44px;
+    margin-bottom: 24px; position: relative; overflow: hidden;
+    border: 1px solid rgba(103,232,249,0.25);
+    box-shadow: 0 20px 60px rgba(12,74,110,0.35);
+}
+.metaphor-panel::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(103,232,249,0.12) 1px, transparent 1px);
+    background-size: 30px 30px; opacity: 0.5; pointer-events: none;
+}
+.metaphor-panel .mp-eyebrow {
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78em; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #67e8f9;
+    padding: 5px 14px; border-radius: 20px;
+    background: rgba(6,182,212,0.2);
+    border: 1px solid rgba(103,232,249,0.4);
+    margin-bottom: 16px;
+}
+.metaphor-panel .mp-quote {
+    position: relative; z-index: 1;
+    font-size: 1.5em; font-weight: 300; font-style: italic;
+    color: #f0f9ff; line-height: 1.5;
+    margin-bottom: 20px; max-width: 800px;
+    letter-spacing: 0.2px;
+}
+.metaphor-panel .mp-quote strong { font-weight: 700; color: #67e8f9; }
+.metaphor-panel .mp-body {
+    position: relative; z-index: 1;
+    color: #cbd5e1; font-size: 1.0em; line-height: 1.75;
+    max-width: 800px;
+}
+.metaphor-panel .mp-body strong { color: #f8fafc; }
+.metaphor-panel .mp-body em { color: #67e8f9; font-style: normal; font-weight: 600; }
+.metaphor-panel .mp-credit {
+    position: relative; z-index: 1;
+    margin-top: 20px; padding-top: 18px;
+    border-top: 1px solid rgba(103,232,249,0.2);
+    color: #94a3b8; font-size: 0.86em;
+    font-weight: 600; letter-spacing: 0.3px;
+}
+
+/* Feature grid */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px; margin-top: 20px;
+}
+.feature-card {
+    background: #f8fafc; border-radius: 12px;
+    padding: 22px 20px; border: 1px solid var(--border);
+    transition: all 0.2s;
+}
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    border-color: var(--cyan);
+}
+.feature-card .f-icon { font-size: 1.9em;
+    display: block; margin-bottom: 10px; line-height: 1; }
+.feature-card h4 { color: var(--navy);
+    font-size: 1.05em; margin-bottom: 6px; font-weight: 700; }
+.feature-card p { color: var(--muted);
+    font-size: 0.9em; margin: 0; line-height: 1.55; }
+
+/* Stat callout */
+.stat-callout {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px; margin: 20px 0 10px;
+}
+.stat-callout .s {
+    background: linear-gradient(135deg, var(--navy) 0%, #155e75 100%);
+    color: white; padding: 18px 14px; border-radius: 10px; text-align: center;
+}
+.stat-callout .s .s-num {
+    font-size: 1.9em; font-weight: 800; color: #67e8f9;
+    display: block; line-height: 1.1; margin-bottom: 4px;
+}
+.stat-callout .s .s-lbl {
+    font-size: 0.78em; color: #94a3b8;
+    text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;
+}
+
+/* ARGUS panel */
+.argus-panel {
+    background: linear-gradient(135deg, #0a1628 0%, #1e1b4b 60%, #2e1065 100%);
+    color: white; border-radius: 16px; padding: 34px 40px;
+    margin-bottom: 24px; border: 1px solid rgba(212,175,55,0.3);
+    position: relative; overflow: hidden;
+    box-shadow: 0 12px 40px rgba(10,22,40,0.25);
+}
+.argus-panel::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(212,175,55,0.12) 1px, transparent 1px);
+    background-size: 32px 32px; opacity: 0.5; pointer-events: none;
+}
+.argus-panel .argus-header {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 20px;
+    margin-bottom: 20px; padding-bottom: 18px;
+    border-bottom: 2px solid rgba(212,175,55,0.3);
+}
+.argus-panel .argus-eye { font-size: 3.2em; line-height: 1;
+    filter: drop-shadow(0 0 16px rgba(212,175,55,0.6)); flex-shrink: 0; }
+.argus-panel .argus-title-block h2 {
+    font-size: 1.8em; font-weight: 900; color: #d4af37;
+    letter-spacing: 2px; margin-bottom: 2px;
+    border: none; padding: 0; display: block;
+}
+.argus-panel .argus-title-block .argus-tagline {
+    font-size: 0.92em; color: #cbd5e1;
+    font-weight: 500; letter-spacing: 0.3px;
+}
+.argus-panel > p {
+    position: relative; z-index: 1;
+    color: #cbd5e1; font-size: 0.98em;
+    line-height: 1.7; margin-bottom: 14px;
+}
+.argus-panel > p strong { color: #f8fafc; }
+.argus-grid {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; margin-top: 22px;
+}
+.pathogen-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 16px 18px;
+    text-decoration: none; color: inherit;
+    transition: all 0.2s; display: flex;
+    flex-direction: column; gap: 8px; position: relative;
+}
+.pathogen-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: var(--pc, #d4af37);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.pathogen-card.current {
+    background: rgba(6,182,212,0.18);
+    border-color: rgba(6,182,212,0.6);
+    box-shadow: 0 0 0 1px rgba(6,182,212,0.3) inset;
+}
+.pathogen-card .pc-top { display: flex; align-items: center; gap: 10px; }
+.pathogen-card .pc-emoji { font-size: 1.6em; line-height: 1; }
+.pathogen-card .pc-name {
+    font-weight: 900; font-size: 1.05em;
+    letter-spacing: 1px; color: var(--pc, #d4af37);
+}
+.pathogen-card .pc-pathogen {
+    font-size: 0.8em; color: #94a3b8;
+    font-style: italic; line-height: 1.3;
+}
+.pathogen-card .pc-status {
+    display: inline-block; padding: 3px 10px; border-radius: 12px;
+    font-size: 0.68em; font-weight: 800;
+    letter-spacing: 0.6px; text-transform: uppercase;
+    align-self: flex-start; margin-top: 4px;
+}
+.pc-status.live      { background: #10b981; color: #052e16; }
+.pc-status.progress  { background: #14b8a6; color: #042f2e; }
+.pc-status.planned   { background: rgba(148,163,184,0.25); color: #cbd5e1; }
+
+.argus-footnote {
+    position: relative; z-index: 1;
+    margin-top: 20px; padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #94a3b8; font-size: 0.88em;
+    font-style: italic; line-height: 1.6;
+}
+
+/* Roadmap */
+.roadmap-list { list-style: none; margin-left: 0; padding-left: 0; }
+.roadmap-list li {
+    padding: 12px 16px 12px 42px;
+    background: #f8fafc; border-radius: 8px;
+    margin-bottom: 8px; border-left: 4px solid var(--border);
+    font-size: 0.95em; position: relative; color: #475569;
+}
+.roadmap-list li::before {
+    content: '○'; position: absolute; left: 16px; top: 50%;
+    transform: translateY(-50%); color: #cbd5e1;
+    font-weight: 700; font-size: 1.1em;
+}
+.roadmap-list li.done { border-left-color: #10b981;
+    background: #f0fdf4; color: #065f46; }
+.roadmap-list li.done::before { content: '✓'; color: #10b981; }
+.roadmap-list li.current { border-left-color: var(--cyan);
+    background: var(--cyan-light); color: var(--cyan-deep); }
+.roadmap-list li.current::before { content: '▶'; color: var(--cyan); }
+.roadmap-list li strong { color: inherit; }
+.roadmap-list li .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 10px;
+    font-size: 0.75em; font-weight: 700;
+    background: rgba(0,0,0,0.06); margin-left: 6px;
+}
+.roadmap-list li.done .badge { background: #d1fae5; color: #065f46; }
+.roadmap-list li.current .badge { background: #cffafe; color: var(--cyan-deep); }
+
+/* Methods list */
+.method-list { list-style: none; margin-left: 0; padding-left: 0; }
+.method-list li {
+    padding: 12px 16px; background: #f8fafc;
+    border-radius: 8px; margin-bottom: 8px;
+    border-left: 4px solid var(--cyan); font-size: 0.95em;
+}
+.method-list li strong { color: var(--navy); }
+.method-list li .tool {
+    color: #64748b; font-family: 'SF Mono', Monaco, monospace;
+    font-size: 0.88em; background: white; padding: 1px 6px;
+    border-radius: 4px; border: 1px solid #e2e8f0; margin-left: 6px;
+}
+
+/* Team */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px; margin-top: 14px;
+}
+.team-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    border-radius: 12px; padding: 24px 22px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--cyan);
+}
+.team-card .t-name { font-size: 1.15em; font-weight: 800;
+    color: var(--navy); margin-bottom: 4px; }
+.team-card .t-role { font-size: 0.82em; font-weight: 700;
+    color: var(--cyan-dark); text-transform: uppercase;
+    letter-spacing: 0.5px; margin-bottom: 10px; }
+.team-card .t-aff { font-size: 0.9em; color: #475569;
+    line-height: 1.55; margin-bottom: 10px; }
+.team-card .t-links { font-size: 0.88em; }
+.team-card .t-links a { color: var(--cyan-dark);
+    text-decoration: none; font-weight: 600;
+    margin-right: 10px; border: none; }
+.team-card .t-links a:hover { color: #0e7490; }
+
+/* Citation blocks */
+.cite-primary {
+    background: linear-gradient(135deg, #cffafe 0%, #ecfeff 100%);
+    border-left: 6px solid var(--cyan);
+    border-radius: 12px; padding: 22px 26px;
+    margin-bottom: 18px; color: var(--cyan-deep);
+}
+.cite-primary .cp-label {
+    font-size: 0.78em; font-weight: 900;
+    color: var(--cyan-dark);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+}
+.cite-primary .cp-text {
+    font-size: 1.0em; color: var(--cyan-deep);
+    line-height: 1.7; margin-bottom: 12px; font-weight: 500;
+}
+.cite-primary .cp-links a {
+    display: inline-block; padding: 8px 16px;
+    background: var(--cyan); color: var(--navy);
+    border-radius: 8px; text-decoration: none;
+    font-weight: 800; font-size: 0.88em;
+    margin-right: 10px; border: none;
+}
+.cite-primary .cp-links a.ghost {
+    background: white; color: var(--cyan-dark);
+    border: 2px solid var(--cyan);
+}
+.cite-primary .cp-links a:hover { transform: translateY(-1px); }
+
+.cite-primary.cite-data {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-left-color: #0ea5e9;
+    color: #0c4a6e;
+}
+.cite-primary.cite-data .cp-label { color: #0369a1; }
+.cite-primary.cite-data .cp-text  { color: #0c4a6e; }
+.cite-primary.cite-data .cp-links a { background: #0ea5e9; color: white; }
+.cite-primary.cite-data .cp-links a.ghost { color: #0369a1; border-color: #0ea5e9; background: white; }
+
+.cite-note {
+    background: #f8fafc; border-radius: 10px;
+    padding: 18px 22px; border-left: 4px solid #cbd5e1;
+    color: #475569; font-size: 0.94em; line-height: 1.7;
+}
+.cite-note strong { color: var(--navy); }
+.cite-note code {
+    background: white; padding: 2px 7px; border-radius: 4px;
+    font-family: 'SF Mono', Monaco, monospace;
+    font-size: 0.85em; border: 1px solid #e2e8f0;
+}
+.cite-note a {
+    color: var(--cyan-dark); text-decoration: none;
+    font-weight: 700; border-bottom: 1px dotted var(--cyan-dark);
+}
+
+/* Acknowledgement */
+.ack-block {
+    background: linear-gradient(135deg, #cffafe 0%, #ecfeff 100%);
+    border-left: 6px solid var(--cyan);
+    border-radius: 12px; padding: 22px 26px; color: var(--cyan-deep);
+}
+.ack-block h3 { color: var(--cyan-dark);
+    margin: 0 0 12px; font-size: 1.1em; }
+.ack-block p { color: #155e75; font-size: 0.94em;
+    margin-bottom: 10px; line-height: 1.7; }
+.ack-block ul { color: #155e75; margin: 8px 0 4px 22px; }
+.ack-block li { margin-bottom: 6px; font-size: 0.94em; }
+.ack-block code { background: rgba(255,255,255,0.7); border: none; }
+
+/* Contact */
+.contact-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.contact-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 10px;
+    text-decoration: none; font-size: 0.94em;
+    font-weight: 700; transition: all 0.15s; border: none;
+}
+.contact-btn.primary { background: var(--navy); color: #67e8f9; }
+.contact-btn.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(10,22,40,0.3);
+}
+.contact-btn.secondary {
+    background: white; color: var(--navy);
+    border: 2px solid var(--border);
+}
+.contact-btn.secondary:hover {
+    border-color: var(--cyan); color: var(--cyan-dark);
+}
+
+/* Support */
+.support-section {
+    background: linear-gradient(135deg, #0a1628 0%, #0c4a6e 100%);
+    color: white; border-radius: 14px; padding: 32px 36px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(103,232,249,0.25);
+    position: relative; overflow: hidden;
+}
+.support-section::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(103,232,249,0.1) 1px, transparent 1px);
+    background-size: 30px 30px; opacity: 0.4; pointer-events: none;
+}
+.support-section h2 {
+    color: #67e8f9;
+    border-bottom-color: rgba(103,232,249,0.3);
+    position: relative; z-index: 1;
+}
+.support-section > p {
+    color: #cbd5e1; font-size: 1.05em;
+    line-height: 1.75; position: relative; z-index: 1;
+}
+.support-section strong { color: #f8fafc; }
+.support-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px; margin-top: 22px;
+    position: relative; z-index: 1;
+}
+.support-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 20px 22px;
+}
+.support-card .icon { font-size: 2em; margin-bottom: 8px; }
+.support-card .title {
+    font-weight: 800; font-size: 1.05em;
+    margin-bottom: 6px; color: #67e8f9;
+}
+.support-card p {
+    font-size: 0.9em; color: #cbd5e1;
+    line-height: 1.55; margin-bottom: 14px;
+}
+.support-card a {
+    display: inline-block; padding: 8px 16px;
+    background: var(--cyan); color: var(--navy);
+    border-radius: 8px; text-decoration: none;
+    font-weight: 800; font-size: 0.88em; border: none;
+}
+.support-card a.ghost {
+    background: rgba(255,255,255,0.08); color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Footer */
+.argus-footer {
+    background: var(--navy); color: #94a3b8;
+    padding: 40px 32px; text-align: center;
+    font-size: 0.88em; margin-top: 40px;
+    border-top: 2px solid #06b6d433;
+}
+.argus-footer .footer-line { margin: 8px 0; }
+.argus-footer a { color: var(--gold); text-decoration: none; font-weight: 600; }
+.argus-footer a:hover { text-decoration: underline; }
+.argus-footer .full-name {
+    color: #cbd5e1; font-size: 1em;
+    letter-spacing: 0.2px; margin-bottom: 14px;
+}
+.argus-footer .full-name strong { color: var(--gold); }
+
+@media (max-width: 900px) {
+    .argus-nav { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .argus-nav .brand-tagline { max-width: 100%; }
+    .argus-nav .brand-emoji { font-size: 3.6em; }
+    .argus-nav .brand-name { font-size: 2.2em; }
+    .about-hero { padding: 50px 20px 40px; }
+    .about-hero h1 { font-size: 2.2em; }
+    main { padding: 30px 20px 40px; }
+    .about-section { padding: 26px 22px; }
+    .support-section { padding: 24px 22px; }
+    .argus-panel { padding: 26px 22px; }
+    .argus-panel .argus-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .metaphor-panel { padding: 28px 24px; }
+    .metaphor-panel .mp-quote { font-size: 1.2em; }
+}
+@media (max-width: 700px) {
+    .argus-nav { padding: 14px 16px; }
+    .about-section h2 { font-size: 1.3em; }
+    .quote-banner { padding: 40px 20px 32px; }
+    .quote-banner .quote-text { font-size: 1.05em; }
+    .quote-banner .quote-inner { min-height: 130px; }
+}
+
+</style>
+</head>
+<body>
+
+<nav class="argus-nav">
+    <a class="brand" href="index.html">
+        <span class="brand-emoji">💧</span>
+        <span class="brand-text">
+            <span class="brand-name">PSEUDA</span>
+            <span class="brand-tagline">Pseudomonas Unified Database for Analysis</span>
+        </span>
+    </a>
+    <div class="links"><a href="index.html">Home</a><a href="pages/mlst.html">MLST</a><a href="pages/past.html">PAST</a><a href="pages/master.html">MASTER</a><a href="pages/amr.html">AMR</a><a href="pages/vir.html">Virulence</a><a href="geography.html">Geography</a><a href="statistics.html">Statistics</a><a href="downloads.html">Downloads</a><a href="manual.html">CLI Manual</a><a href="about.html" class="active">About</a></div>
+</nav>
+
+<header class="about-hero">
+    <div class="about-hero-inner">
+        <h1>About PSEUDA</h1>
+        <p class="hero-sub">A free, open, integrated genomic resource for <em>Pseudomonas aeruginosa</em> surveillance</p>
+        <span class="hero-tag">v0.1.0 · 59,404 GENOMES INDEXED · OPEN ACCESS · MIT LICENSE</span>
+        <div style="margin-top:22px;">
+            <a href="https://github.com/bbeckley-hub/pseuda" target="_blank"
+               style="display:inline-flex;align-items:center;gap:10px;padding:12px 26px;
+                      background:rgba(103,232,249,0.15);color:#67e8f9;
+                      border:2px solid rgba(103,232,249,0.5);border-radius:12px;
+                      text-decoration:none;font-weight:800;font-size:1.02em;
+                      letter-spacing:0.3px;transition:all 0.2s;">
+                ⭐ Star us on GitHub
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- ═══════════ ROTATING QUOTE ═══════════ -->
+<section class="quote-banner" id="quote-banner">
+    <div class="quote-inner">
+        <span class="quote-mark">"</span>
+        <p class="quote-text" id="quote-text">Loading inspiration…</p>
+        <p class="quote-author" id="quote-author"></p>
+    </div>
+    <div class="quote-dots" id="quote-dots"></div>
+</section>
+
+<main>
+
+    <!-- ═══════════ WHAT ═══════════ -->
+    <section class="about-section">
+        <h2>💧 What is PSEUDA?</h2>
+        <p class="lead">
+            <strong>PSEUDA</strong> (Pseudomonas Unified Database for Analysis)
+            is a comprehensive genomic resource that integrates typing, serotype,
+            resistance, virulence, and epidemiological metadata for publicly
+            available <em>Pseudomonas aeruginosa</em> genomes into a single,
+            queryable, user-friendly interface.
+        </p>
+        <p>
+            <em>P. aeruginosa</em> is the WHO's priority-2 critical pathogen, the
+            dominant cause of chronic lung infection in cystic fibrosis, one of
+            the two leading causes of ventilator-associated pneumonia, and an
+            opportunistic pathogen that consumes burn units. Existing resources
+            present fragments of the surveillance picture: a typing database
+            here, an O-antigen reference there, a gene catalogue somewhere else.
+            No single resource combines them behind one query interface with an
+            accession export. That is what PSEUDA is.
+        </p>
+
+        <div class="stat-callout">
+            <div class="s"><span class="s-num">59K</span><span class="s-lbl">Genomes Indexed</span></div>
+            <div class="s"><span class="s-num">118</span><span class="s-lbl">Countries</span></div>
+            <div class="s"><span class="s-num">22</span><span class="s-lbl">Source Categories</span></div>
+            <div class="s"><span class="s-num">38%</span><span class="s-lbl">CheckM-validated</span></div>
+            <div class="s"><span class="s-num">49%</span><span class="s-lbl">O6 + O11 (of typed)</span></div>
+            <div class="s"><span class="s-num">100%</span><span class="s-lbl">Open Access</span></div>
+        </div>
+    </section>
+
+    <!-- ═══════════ THE COLOUR METAPHOR ═══════════ -->
+    <div class="metaphor-panel">
+        <div class="mp-eyebrow">💧 The name</div>
+        <div class="mp-quote">
+            <em>pseuda</em> (n.) — <strong>the colour the pathogen paints itself.</strong>
+        </div>
+        <div class="mp-body">
+            <p>
+                <em>Pseudomonas aeruginosa</em> is named twice for what it looks like.
+                The genus name comes from Greek <em>pseudo-</em> ("false") and
+                <em>monas</em> ("unit"): the false single cell that only reveals its
+                full nature when it forms a biofilm. The species name, <em>aeruginosa</em>,
+                means "verdigris": the blue-green patina of oxidised copper.
+            </p>
+            <p style="margin-top:14px;">
+                That blue-green colour is <strong>pyocyanin</strong>, a pigment no
+                other Gram-negative pathogen produces. In the 1860s, the French
+                pharmacist Carle Gessard first cultured the organism from the blue-green
+                pus of surgical wound dressings and called it <em>Bacterium aeruginosum</em>.
+                The pathogen literally paints itself into view.
+            </p>
+            <p style="margin-top:14px;">
+                <strong>PSEUDA uses cyan as its brand for the same reason.</strong>
+                Every page, every chart, every row in the catalogue is a way of seeing
+                the pathogen's own signature, brought into a queryable, reproducible
+                form. The colour isn't decoration. It's the pathogen's own marker,
+                inherited by the tool built to find it.
+            </p>
+        </div>
+        <div class="mp-credit">— Cyan, from pyocyanin, from the pus of 1860s wound dressings, from the pathogen itself.</div>
+    </div>
+
+    <!-- ═══════════ WHY ═══════════ -->
+    <section class="about-section">
+        <h2>🎯 Why PSEUDA?</h2>
+        <p>
+            <em>Pseudomonas aeruginosa</em> is one of the few bacterial pathogens
+            that combines community acquisition, hospital transmission, chronic
+            infection, and multidrug resistance in a single organism. It is:
+        </p>
+        <ul>
+            <li>The <strong>WHO priority-2 critical pathogen</strong> for new antibiotic development</li>
+            <li>The dominant cause of <strong>chronic lung infection in cystic fibrosis</strong>, responsible for the majority of CF morbidity after age 20</li>
+            <li>A leading cause of <strong>ventilator-associated pneumonia</strong> in adult ICUs</li>
+            <li>One of the most common <strong>burn wound colonisers</strong> and a documented cause of <strong>infective endocarditis</strong> in people who inject drugs</li>
+            <li>Intrinsically resistant to many antibiotic classes and adept at acquiring carbapenemases (<em>bla</em>VIM, <em>bla</em>IMP, <em>bla</em>NDM, <em>bla</em>KPC, <em>bla</em>GES, <em>bla</em>SPM) and mobilised colistin resistance (<em>mcr</em>)</li>
+        </ul>
+        <p>
+            Genomic surveillance is essential for tracking emergent clones,
+            understanding carbapenem-resistance mechanisms, and informing vaccine
+            development (the O-antigen serotypes O6 and O11 are the leading
+            conjugate vaccine targets). The data exists. What hasn't existed is a
+            way to <strong>actually use it</strong> without weeks of setup.
+        </p>
+
+        <h3 style="font-size:1.25em;display:flex;align-items:center;gap:10px;">
+            <span style="font-size:1.8em;line-height:1;">🔒</span>
+            <span>The retrieval bottleneck</span>
+        </h3>
+        <p>
+            A typical surveillance question — <em>"give me all ST235 isolates
+            from respiratory sources in Europe that carry blaVIM and belong to
+            O-serotype O11"</em> — requires, in the current ecosystem, that you
+            either:
+        </p>
+        <ul>
+            <li>Download and re-annotate the entire repository locally (weeks of compute, hundreds of GB)</li>
+            <li>Write custom scripts to query static TSV archives (days of setup, breaks with every update)</li>
+            <li>Manually navigate multiple standalone tools (hours per query, doesn't scale)</li>
+        </ul>
+        <p>
+            None of these works for a researcher in a low-resource setting with a
+            laptop. None works for a clinical microbiologist who needs an answer
+            this afternoon. And none produces the one thing every downstream tool
+            actually consumes: <strong>a clean accession list.</strong>
+        </p>
+
+        <h3 style="font-size:1.35em;display:flex;align-items:center;gap:12px;">
+            <span style="font-size:2.2em;line-height:1;">💧</span>
+            <span>What PSEUDA changes</span>
+        </h3>
+        <p>
+            PSEUDA places <strong>accession retrieval at the centre of the interface</strong>
+            and makes <strong>dual typing (MLST + PAST O-serotype)</strong> a first-class
+            filter rather than an afterthought. Filter by genotype, serotype,
+            geography, or resistance mechanism, combine any criteria, and download
+            a plain-text list ready for
+            <code>datasets download genome accession --inputfile list.txt</code>.
+        </p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <span class="f-icon">🏷️</span>
+                <h4>O-serotype as a first-class filter</h4>
+                <p>PAST O-antigen serotyping joined with MLST. Query "O6 + ST111" or
+                "O11 + ST235" directly. The vaccine-target serotypes are on every page.</p>
+            </div>
+            <div class="feature-card">
+                <span class="f-icon">🔬</span>
+                <h4>Assembly QC visible, not hidden</h4>
+                <p>CheckM completeness and contamination, BUSCO, N50, GC%, sequence
+                platform. Filter to high-quality genomes or RefSeq-validated subsets
+                in one click.</p>
+            </div>
+            <div class="feature-card">
+                <span class="f-icon">⚡</span>
+                <h4>P. aeruginosa gene families, not generic lists</h4>
+                <p>T3SS effectors (exoS, exoT, exoU, exoY), T6SS components, exotoxin A,
+                pyocyanin biosynthesis, pyoverdine and pyochelin siderophores, alginate
+                and PSL/PEL biofilm polysaccharides.</p>
+            </div>
+            <div class="feature-card">
+                <span class="f-icon">🧬</span>
+                <h4>Dual typing, joined</h4>
+                <p>Pasteur MLST ST and O-antigen serotype joined per genome, with
+                cross-tabulations that surface the ST-by-O-type associations
+                (ST235 with O11, ST111 with O6/O11) directly.</p>
+            </div>
+            <div class="feature-card">
+                <span class="f-icon">📊</span>
+                <h4>Interactive statistics</h4>
+                <p>Live dashboard with stacked cross-tabs (ST × O-type, ST × source,
+                ST × decade, O-type × source), filterable charts, and per-module
+                prevalence tables.</p>
+            </div>
+            <div class="feature-card">
+                <span class="f-icon">🌐</span>
+                <h4>Zero barrier to entry</h4>
+                <p>No login. No API key. No cost. No rate limit. Runs entirely in your
+                browser over HTTPS. Works on a phone.</p>
+            </div>
+        </div>
+
+        <p style="margin-top:24px;padding:16px 20px;background:#ecfeff;border-left:4px solid #10b981;border-radius:8px;color:#155e75;font-size:0.95em;">
+            <strong>Why it matters:</strong> Genomic surveillance belongs to everyone,
+            not just to hospitals with bioinformaticians on staff. PSEUDA exists
+            to close that gap, one accession list at a time.
+        </p>
+    </section>
+
+    <!-- ═══════════ ARGUS FAMILY ═══════════ -->
+    <div class="argus-panel">
+        <div class="argus-header">
+            <span class="argus-eye">👁️</span>
+            <div class="argus-title-block">
+                <h2>ARGUS</h2>
+                <div class="argus-tagline">Antimicrobial Resistance Genomic Unified Surveillance</div>
+            </div>
+        </div>
+        <p>
+            PSEUDA is the fourth resource in <strong>ARGUS</strong>, a family of
+            independent, open genomic surveillance sites, each dedicated to one of
+            the WHO priority ESKAPE pathogens. Every resource shares the same
+            architecture: accession-first, metadata-integrated, no login, no install,
+            MIT-licensed. Each has its own name, its own DOI, and its own community.
+        </p>
+        <p>
+            Named for <strong>Argus Panoptes</strong>, the hundred-eyed giant of
+            Greek myth who never slept, the umbrella is a bet that AMR surveillance
+            has to be <em>unified</em> to be useful, and that the pathogens driving
+            the crisis deserve the same treatment.
+        </p>
+        <div class="argus-grid"><a class="pathogen-card" style="--pc: #3b82f6;" href="https://saurus-db.org/"><div class="pc-top"><span class="pc-emoji">🦖</span><span class="pc-name">SAURUS</span></div><div class="pc-pathogen">S. aureus</div><span class="pc-status live">LIVE</span></a>
+<a class="pathogen-card" style="--pc: #7c3aed;" href="https://bbeckley-hub.github.io/eclipse/"><div class="pc-top"><span class="pc-emoji">🌑</span><span class="pc-name">ECLIPSE</span></div><div class="pc-pathogen">E. coli</div><span class="pc-status live">LIVE</span></a>
+<a class="pathogen-card" style="--pc: #0d9488;" href="https://bbeckley-hub.github.io/abyss/"><div class="pc-top"><span class="pc-emoji">🌊</span><span class="pc-name">ABYSS</span></div><div class="pc-pathogen">A. baumannii</div><span class="pc-status live">LIVE</span></a>
+<div class="pathogen-card" style="--pc: #dc2626;"><div class="pc-top"><span class="pc-emoji">🏆</span><span class="pc-name">KLEOS</span></div><div class="pc-pathogen">K. pneumoniae</div><span class="pc-status planned">PLANNED</span></div>
+<a class="pathogen-card current" style="--pc: #06b6d4;" href="index.html"><div class="pc-top"><span class="pc-emoji">💧</span><span class="pc-name">PSEUDA</span></div><div class="pc-pathogen">P. aeruginosa</div><span class="pc-status live">LIVE</span></a>
+<div class="pathogen-card" style="--pc: #f59e0b;"><div class="pc-top"><span class="pc-emoji">👑</span><span class="pc-name">EMPIRE</span></div><div class="pc-pathogen">E. faecium</div><span class="pc-status planned">PLANNED</span></div>
+<div class="pathogen-card" style="--pc: #475569;"><div class="pc-top"><span class="pc-emoji">🌀</span><span class="pc-name">ENTROPY</span></div><div class="pc-pathogen">Enterobacter</div><span class="pc-status planned">PLANNED</span></div>
+        </div>
+        <p class="argus-footnote">
+            Status as of 2026-11-20. SAURUS, ECLIPSE, ABYSS, and PSEUDA are all
+            live. PSEUDA is the first resource to use a dual-typing model
+            (MLST + O-antigen serotype) as the primary axis of analysis. The
+            remaining pathogens are on the roadmap and will ship as their
+            pipelines are built and validated.
+        </p>
+    </div>
+
+    <!-- ═══════════ ROADMAP ═══════════ -->
+    <section class="about-section">
+        <h2>🗺️ Roadmap</h2>
+        <p>
+            PSEUDA is built incrementally toward a single milestone:
+            <strong>complete typing annotation of every public <em>P. aeruginosa</em>
+            genome</strong> in the NCBI Assembly database.
+        </p>
+
+        <ul class="roadmap-list">
+            <li class="done">
+                <strong>v0.1 — Metadata foundation + pilot typing</strong>
+                <span class="badge">LIVE</span><br>
+                59,404 accessions indexed with country, source, host, year, CheckM,
+                BUSCO, GC%, N50, sequencing platform, and dual GCA/GCF accessions
+                from NCBI BioSample. Pilot batch of 999 genomes typed for MLST and
+                PAST serotyping. Five core pages live: MLST, PAST, Geography,
+                Statistics, Downloads. PseudoScope v1.3.0 pipeline wraps Pasteur
+                MLST, PAST O-serotyping, AMRFinderPlus, and ABRicate.
+            </li>
+            <li class="current">
+                <strong>v0.2 — Full typing layer</strong>
+                <span class="badge">IN PROGRESS</span><br>
+                Extend MLST, PAST, AMR, and Virulence annotations from the pilot
+                batch to the full 59,404-genome catalogue. Batch PseudoScope runs
+                via PBS array on the ZUPUTO cluster, then re-merge and regenerate.
+            </li>
+            <li>
+                <strong>v0.3 — Lineages and gene pages</strong><br>
+                Dedicated lineage catalogue page (MDR clone deep-dives: ST235,
+                ST111, ST175, ST244, ST253). Dedicated manual page with per-module
+                worked examples. Additional AMR gene families (AAC, ANT, APH
+                aminoglycoside variants tracked individually).
+            </li>
+            <li>
+                <strong>v1.0 — Full resource</strong><br>
+                All public genomes typed, citable Zenodo DOI, frozen versioned
+                release, peer-reviewed methods manuscript.
+            </li>
+        </ul>
+    </section>
+
+    <!-- ═══════════ DATA SOURCES ═══════════ -->
+    <section class="about-section">
+        <h2>📦 Data sources</h2>
+        <p>PSEUDA combines three publicly available resources into a single integrated view:</p>
+
+        <h3>1. Genome assemblies: NCBI Assembly</h3>
+        <p>
+            Every genome in PSEUDA is sourced from the <strong>NCBI Assembly</strong>
+            database. Accessions are the primary key. Where both a GenBank
+            (<code>GCA_</code>) and RefSeq (<code>GCF_</code>) version exist, both
+            are preserved as separate columns in the metadata table so users can
+            filter to RefSeq-validated subsets (29.9% of genomes have a RefSeq
+            sibling as of v0.1.0).
+        </p>
+
+        <h3>2. Epidemiological metadata: NCBI BioSample</h3>
+        <p>
+            Country of origin, isolation source, host species, and collection
+            year were extracted from <strong>NCBI BioSample</strong> records
+            attached to each assembly. Source values were normalised into 22
+            broad clinical, environmental, food, and animal categories while
+            preserving the raw submitter strings as <code>source_raw</code> for
+            provenance. Coverage: <strong>89%</strong> country, <strong>83%</strong>
+            source, <strong>88%</strong> host, <strong>83%</strong> year.
+            Assembly-level QC (CheckM, BUSCO, GC%, N50s, sequence platform,
+            submitter) covers the full 59,404-genome set.
+        </p>
+
+        <h3>3. Typing annotations: PseudoScope v1.3.0</h3>
+        <p>
+            MLST sequence types (Pasteur scheme) and O-antigen serotypes (PAST
+            serotyping) are produced by <strong>PseudoScope</strong>, an automated
+            pipeline for comprehensive <em>P. aeruginosa</em> genomic analysis.
+            AMR gene families and virulence determinants are detected with the
+            same pipeline via AMRFinderPlus and ABRicate. Point mutations in
+            <em>gyrA</em>, <em>parC</em>, <em>pmrB</em>, <em>mexR</em>,
+            <em>oprD</em>, and other chromosomal resistance loci are also
+            captured.
+        </p>
+    </section>
+
+    <!-- ═══════════ METHODS ═══════════ -->
+    <section class="about-section">
+        <h2>⚙️ Methods &amp; tools</h2>
+        <p>
+            All typing annotations in PSEUDA are produced by
+            <strong>PseudoScope</strong>, an automated pipeline for comprehensive
+            genomic analysis of <em>Pseudomonas aeruginosa</em>. It integrates
+            quality control, dual typing, gene content, and epidemiological
+            metadata into a single reproducible workflow. PseudoScope wraps:
+        </p>
+        <ul class="method-list">
+            <li><strong>Quality control</strong>: FASTA validation with
+                <span class="tool">FastANI</span> species confirmation</li>
+            <li><strong>MLST</strong>: Pasteur 7-locus scheme
+                (<em>acsA</em>, <em>aroE</em>, <em>guaA</em>, <em>mutL</em>,
+                <em>nuoD</em>, <em>ppsA</em>, <em>trpE</em>)
+                <span class="tool">mlst (Seemann)</span> + <span class="tool">PubMLST</span></li>
+            <li><strong>O-antigen serotyping</strong>: PAST (Pseudomonas aeruginosa
+                serotyping) against the O-antigen biosynthesis gene clusters
+                <span class="tool">PAST</span></li>
+            <li><strong>AMR genes</strong>: Resistance determinant detection
+                <span class="tool">AMRFinderPlus</span> +
+                <span class="tool">ABRicate</span> against CARD, ResFinder,
+                NCBI_AMR, MEGARes, ARG-ANNOT</li>
+            <li><strong>Point mutations</strong>: Resistance-conferring point
+                variants in <em>gyrA</em>, <em>gyrB</em>, <em>parC</em>,
+                <em>parE</em>, <em>pmrA</em>, <em>pmrB</em>, <em>phoP</em>,
+                <em>phoQ</em>, <em>mexR</em>, <em>nalC</em>, <em>nalD</em>,
+                <em>mexZ</em>, <em>mexT</em>, <em>nfxB</em>, <em>ampR</em>,
+                <em>ampD</em>, <em>dacB</em>, <em>oprD</em>
+                <span class="tool">AMRFinderPlus</span></li>
+            <li><strong>Virulence factors</strong>: VFDB gene screening, plus
+                <em>P. aeruginosa</em>-specific T3SS effectors (exoS, exoT, exoU,
+                exoY, pcrV), T6SS components (hcp1-3, vgrG, clpV), exotoxin A,
+                exolysin, pyocyanin biosynthesis, and siderophore systems
+                <span class="tool">ABRicate + VFDB</span></li>
+            <li><strong>Lineage catalogue</strong>: literature-curated
+                MDR clone reference (ST235, ST111, ST175, ST244, ST253)
+                <span class="tool">custom</span></li>
+        </ul>
+        <p style="margin-top:18px;">
+            The PseudoScope pipeline is open source and available on
+            <a href="https://github.com/bbeckley-hub/pseudoscope" target="_blank">GitHub</a>.
+            The PSEUDA website generator code is available at
+            <a href="https://github.com/bbeckley-hub/pseuda" target="_blank">github.com/bbeckley-hub/pseuda</a>.
+        </p>
+    </section>
+
+    <!-- ═══════════ TEAM ═══════════ -->
+    <section class="about-section">
+        <h2>👥 The team</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="t-name">Brown Beckley</div>
+                <div class="t-role">Lead Developer · Project Lead</div>
+                <div class="t-aff">
+                    Department of Medical Biochemistry,<br>
+                    University of Ghana Medical School<br>
+                    <span style="color:#94a3b8;font-size:0.9em;">&amp; Department of Biochemistry and Biotechnology, KNUST</span>
+                </div>
+                <div class="t-links">
+                    <a href="mailto:brownbeckley94@gmail.com">✉️ Email</a>
+                    <a href="https://github.com/bbeckley-hub" target="_blank">🐙 GitHub</a>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="t-name">Vincent Amarh</div>
+                <div class="t-role">Co-Investigator</div>
+                <div class="t-aff">
+                    Department of Medical Biochemistry,<br>
+                    University of Ghana Medical School
+                </div>
+                <div class="t-links">
+                    <a href="mailto:vincent.amarh@gmail.com">✉️ Email</a>
+                </div>
+            </div>
+        </div>
+        <p style="margin-top:20px;font-size:0.92em;color:#64748b;">
+            PSEUDA is an independent, unfunded project born out of a need for
+            open, accessible genomic surveillance tools in low- and middle-income
+            settings. We welcome collaborations, bug reports, and feature
+            suggestions.
+        </p>
+    </section>
+
+    <!-- ═══════════ SUPPORT ═══════════ -->
+    <section class="support-section">
+        <h2 style="display:flex;align-items:center;gap:12px;border-bottom:3px solid rgba(103,232,249,0.3);padding-bottom:12px;margin-bottom:18px;font-size:1.55em;font-weight:800;">⭐ Support PSEUDA</h2>
+        <p>
+            PSEUDA is an <strong>independent, unfunded project</strong> built on
+            a shared HPC cluster and GitHub Pages. If you find it useful, there
+            are three easy ways to help it reach more people.
+        </p>
+        <div class="support-grid">
+            <div class="support-card">
+                <div class="icon">⭐</div>
+                <div class="title">Star the repo</div>
+                <p>A GitHub star helps other researchers discover PSEUDA when they
+                search for <em>P. aeruginosa</em> tooling.</p>
+                <a href="https://github.com/bbeckley-hub/pseuda" target="_blank">⭐ Star on GitHub</a>
+            </div>
+            <div class="support-card">
+                <div class="icon">📚</div>
+                <div class="title">Cite us</div>
+                <p>Citations are the strongest signal that open resources deserve
+                funding. Cite PseudoScope and the tools you used in your Methods.</p>
+                <a href="#citation" class="ghost">📚 See citation</a>
+            </div>
+            <div class="support-card">
+                <div class="icon">🐛</div>
+                <div class="title">Report &amp; suggest</div>
+                <p>Found a call that doesn't match the literature? Want a new
+                filter? Open an issue; every report improves the resource.</p>
+                <a href="https://github.com/bbeckley-hub/pseuda/issues" target="_blank" class="ghost">🐛 Open an issue</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ CITATION ═══════════ -->
+    <section class="about-section" id="citation">
+        <h2>📚 Citation</h2>
+
+        <div class="cite-primary">
+            <div class="cp-label">💧 Typing pipeline · PseudoScope</div>
+            <div class="cp-text">
+                Beckley B. <strong>PseudoScope: a species-specific bioinformatics
+                suite for rapid and accessible <em>Pseudomonas aeruginosa</em>
+                genomic analysis</strong>. <em>GitHub</em>. 2026.
+            </div>
+            <div class="cp-links">
+                <a href="https://github.com/bbeckley-hub/pseudoscope" target="_blank">GitHub</a>
+            </div>
+        </div>
+
+        <div class="cite-primary cite-data">
+            <div class="cp-label">📊 Metadata · NCBI</div>
+            <div class="cp-text">
+                All genome assemblies, BioSample metadata, and validation records
+                come from the <strong>NCBI Assembly</strong> and
+                <strong>NCBI BioSample</strong> databases. When you use PSEUDA,
+                cite NCBI as the underlying source.
+            </div>
+            <div class="cp-links">
+                <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/?taxon=287" target="_blank">NCBI Assembly</a>
+                <a class="ghost" href="https://www.ncbi.nlm.nih.gov/biosample/" target="_blank">BioSample</a>
+            </div>
+        </div>
+
+        <div class="cite-note">
+            <p style="margin-bottom:10px;">
+                PseudoScope wraps several well-established community tools,
+                <strong>mlst</strong>, <strong>PAST</strong>,
+                <strong>AMRFinderPlus</strong>, and <strong>ABRicate</strong>,
+                and their reference databases.
+            </p>
+            <p style="margin-bottom:0;">
+                <strong>Please also cite the specific tools you used</strong>
+                in your Methods section, exactly as you would with any other
+                bioinformatics pipeline. Key references include:
+            </p>
+            <ul style="margin-top:8px;padding-left:22px;">
+                <li>Seemann T. <strong>MLST</strong>: Scan contig files against PubMLST
+                    typing schemes. GitHub. 2018.
+                    <a href="https://github.com/tseemann/mlst" target="_blank">GitHub</a></li>
+                <li>Jolley KA, Bray JE, Maiden MCJ. Open-access bacterial population
+                    genomics: BIGSdb, the PubMLST.org website and their applications.
+                    <em>Wellcome Open Res</em>. 2018;3:124.
+                    <a href="https://doi.org/10.12688/wellcomeopenres.14826.1" target="_blank">DOI</a></li>
+                <li>Thrane SW, Taylor VL, Lund O, Lam JS, Jelsbak L.
+                    <strong>Application of Whole-Genome Sequencing Data for
+                    O-Antigen Serotyping of <em>Pseudomonas aeruginosa</em></strong>.
+                    <em>J Clin Microbiol</em>. 2016;54(9):2377-2380.
+                    <a href="https://doi.org/10.1128/JCM.00894-16" target="_blank">DOI</a></li>
+                <li>Feldgarden M, et al. <strong>AMRFinderPlus</strong> and the Reference
+                    Gene Catalog. <em>Sci Rep</em>. 2021;11:12728.
+                    <a href="https://doi.org/10.1038/s41598-021-91456-0" target="_blank">DOI</a></li>
+                <li>Seemann T. <strong>ABRicate</strong>: mass screening of contigs for
+                    antibiotic resistance genes. GitHub. 2024.
+                    <a href="https://github.com/tseemann/abricate" target="_blank">GitHub</a></li>
+                <li>Alcock BP, et al. <strong>CARD 2023</strong>: expanded curation, support
+                    for machine learning, and resistome prediction. <em>Nucleic Acids Res</em>.
+                    2023;51(D1):D690-D699.
+                    <a href="https://doi.org/10.1093/nar/gkac920" target="_blank">DOI</a></li>
+                <li>Bortolaia V, et al. <strong>ResFinder 4.0</strong> for predictions of
+                    phenotypes from genotypes. <em>J Antimicrob Chemother</em>.
+                    2020;75(12):3491-3500.
+                    <a href="https://doi.org/10.1093/jac/dkaa345" target="_blank">DOI</a></li>
+                <li>Chen L, Zheng D, Liu B, Yang J, Jin Q. <strong>VFDB 2016</strong>:
+                    hierarchical and refined dataset for big data analysis.
+                    <em>Nucleic Acids Res</em>. 2016;44(D1):D694-D697.
+                    <a href="https://doi.org/10.1093/nar/gkv1239" target="_blank">DOI</a></li>
+                <li>Bonin N, et al. <strong>MEGARes 3.0</strong>: a curated and updated
+                    database for AMR, biocide, and metal resistance gene detection.
+                    <em>Nucleic Acids Res</em>. 2023;51(D1):D677-D684.
+                    <a href="https://doi.org/10.1093/nar/gkac1047" target="_blank">DOI</a></li>
+                <li>Gupta SK, et al. <strong>ARG-ANNOT</strong>: a new bioinformatic tool
+                    to discover antibiotic resistance genes. <em>Antimicrob Agents
+                    Chemother</em>. 2014;58(1):212-220.
+                    <a href="https://doi.org/10.1128/AAC.01310-13" target="_blank">DOI</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ═══════════ ACKNOWLEDGEMENTS ═══════════ -->
+    <section class="about-section" style="padding:0;border:none;box-shadow:none;background:transparent;">
+        <div class="ack-block">
+            <h3>🙏 Acknowledgements</h3>
+            <p>
+                PSEUDA would not be possible without the open-source community.
+                We are deeply grateful to the developers, curators, and
+                maintainers whose work is wrapped inside PseudoScope and PSEUDA:
+            </p>
+            <ul>
+                <li><strong>Torsten Seemann</strong> for <code>mlst</code> and <code>ABRicate</code></li>
+                <li><strong> Robert Petit III & CGE</strong> for the O-antigen serotyping reference</li>
+                <li><strong>NCBI</strong> for the <code>datasets</code> CLI,
+                    <code>AMRFinderPlus</code>, and the Assembly and BioSample databases</li>
+                <li><strong>PubMLST &amp; the Pasteur MLST team</strong> for allele and ST reference databases</li>
+                <li><strong>The CARD, ResFinder, VFDB, MEGARes, ARG-ANNOT, and NCBI AMR teams</strong>
+                    for their reference databases</li>
+                <li>The <strong>open-source community</strong>: Python, pandas, Biopython,
+                    Chart.js, and every library we rely on</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ═══════════ CONTACT ═══════════ -->
+    <section class="about-section">
+        <h2>📬 Contact &amp; contribute</h2>
+        <p>
+            Found a bug? Have a feature suggestion? Want to collaborate?
+            We'd love to hear from you.
+        </p>
+        <div class="contact-row">
+            <a class="contact-btn primary" href="mailto:brownbeckley94@gmail.com">
+                ✉️ brownbeckley94@gmail.com
+            </a>
+            <a class="contact-btn secondary" href="https://github.com/bbeckley-hub/pseuda" target="_blank">
+                🐙 GitHub · Star the repo
+            </a>
+            <a class="contact-btn secondary" href="https://github.com/bbeckley-hub/pseuda/issues" target="_blank">
+                🐛 Report an issue
+            </a>
+        </div>
+        <p style="margin-top:20px;font-size:0.92em;color:#64748b;">
+            PSEUDA is released under the <strong>MIT License</strong>. You are
+            free to use, modify, and redistribute it. Attribution is appreciated.
+        </p>
+    </section>
+
+</main>
+
+<footer class="argus-footer">
+    <div class="footer-line full-name">
+        <strong>PSEUDA</strong> — Pseudomonas Unified Database for Analysis
+    </div>
+    <div class="footer-line">
+        Part of the <strong style="color:#d4af37;">ARGUS</strong> family ·
+        University of Ghana Medical School · MIT License
+    </div>
+    <div class="footer-line">
+        <a href="https://github.com/bbeckley-hub/pseuda">GitHub</a> ·
+        <a href="mailto:brownbeckley94@gmail.com">Contact</a> ·
+        Updated 2026-11-20
+    </div>
+</footer>
+
+<script>
+(function() {
+    const QUOTES = [{"text": "Nothing in life is to be feared, it is only to be understood.", "author": "Marie Curie"}, {"text": "Somewhere, something incredible is waiting to be known.", "author": "Carl Sagan"}, {"text": "Extraordinary claims require extraordinary evidence.", "author": "Carl Sagan"}, {"text": "The first principle is that you must not fool yourself, and you are the easiest person to fool.", "author": "Richard Feynman"}, {"text": "If I have seen further, it is by standing on the shoulders of giants.", "author": "Isaac Newton"}, {"text": "Science and everyday life cannot and should not be separated.", "author": "Rosalind Franklin"}, {"text": "Chance favors the prepared mind.", "author": "Louis Pasteur"}, {"text": "The microbe is nothing; the terrain is everything.", "author": "Louis Pasteur"}, {"text": "The pure culture is the foundation for all research on infectious disease.", "author": "Robert Koch"}, {"text": "One sometimes finds what one is not looking for.", "author": "Alexander Fleming"}, {"text": "The very first requirement in a hospital is that it should do the sick no harm.", "author": "Florence Nightingale"}, {"text": "It is not the strongest of the species that survives, but the one most responsive to change.", "author": "Charles Darwin"}, {"text": "Better is possible. It does not take genius. It takes diligence, moral clarity, and ingenuity.", "author": "Atul Gawande"}, {"text": "Argus Panoptes never slept. Neither should surveillance.", "author": "Brown Beckley"}, {"text": "The pigment that paints a colony cyan is the same signature we use to find it. The pathogen colours itself into view.", "author": "Brown Beckley"}, {"text": "Surveillance is not the same as looking. Looking is what we do at ICU rounds. Surveillance is what we do when nobody is watching.", "author": "Brown Beckley"}, {"text": "Open data saves lives. Surveillance belongs to everyone.", "author": "Brown Beckley"}, {"text": "One pathogen at a time is how surveillance fails. Seven at once is how it works.", "author": "Brown Beckley"}];
+    const ROTATE_MS = 10000;
+
+    const banner   = document.getElementById('quote-banner');
+    const textEl   = document.getElementById('quote-text');
+    const authorEl = document.getElementById('quote-author');
+    const dotsEl   = document.getElementById('quote-dots');
+
+    let idx = Math.floor(Math.random() * QUOTES.length);
+    dotsEl.innerHTML = QUOTES.map(() => '<span class="quote-dot"></span>').join('');
+    const dots = dotsEl.querySelectorAll('.quote-dot');
+
+    function show(i) {
+        const q = QUOTES[i];
+        textEl.textContent = q.text;
+        authorEl.textContent = '— ' + q.author;
+        dots.forEach((d, k) => d.classList.toggle('active', k === i));
+    }
+    function rotate() {
+        banner.classList.add('fading');
+        setTimeout(() => {
+            idx = (idx + 1) % QUOTES.length;
+            show(idx);
+            banner.classList.remove('fading');
+        }, 600);
+    }
+    show(idx);
+    setInterval(rotate, ROTATE_MS);
+})();
+</script>
+
+</body>
+</html>
