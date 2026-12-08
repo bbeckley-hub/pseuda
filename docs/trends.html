@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trends — PSEUDA</title>
+<style>
+:root{--navy:#0a1628;--accent:#06b6d4;--accent-dark:#0e7490;--bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;}
+
+/* ── Nav (canonical, matches the ARGUS family) ── */
+.argus-nav{background:var(--navy);color:#fff;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 2px 12px rgba(0,0,0,.15);position:sticky;top:0;z-index:100;border-bottom:2px solid #06b6d444;}
+.argus-nav .brand{display:flex;align-items:center;gap:20px;text-decoration:none;flex-shrink:0;}
+.argus-nav .brand-emoji{font-size:5.6em;line-height:1;filter:drop-shadow(0 0 14px #06b6d4aa);flex-shrink:0;}
+.argus-nav .brand-text{display:flex;flex-direction:column;gap:3px;}
+.argus-nav .brand-name{font-weight:900;font-size:3.45em;letter-spacing:2px;color:var(--accent);line-height:1;}
+.argus-nav .brand-tagline{font-size:1em;font-weight:400;color:#94a3b8;line-height:1.15;max-width:520px;}
+.argus-nav .links{display:flex;gap:3px;align-items:center;flex-wrap:wrap;}
+.argus-nav .links a{color:#cbd5e1;text-decoration:none;padding:7px 12px;border-radius:6px;font-size:.84em;font-weight:500;transition:all .15s;white-space:nowrap;}
+.argus-nav .links a:hover{background:rgba(255,255,255,.08);color:#fff;}
+.argus-nav .links a.active{background:var(--accent);color:#fff;font-weight:700;box-shadow:0 3px 10px #06b6d466;}
+
+.page-header{background:radial-gradient(circle at 20% 25%,#06b6d426 0%,transparent 55%),radial-gradient(circle at 80% 75%,rgba(14,116,144,.12) 0%,transparent 50%),linear-gradient(135deg,var(--navy) 0%,#0c4a6e 55%,#155e75 100%);color:#fff;padding:44px 32px 36px;position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.08) 1px,transparent 1px);background-size:36px 36px;opacity:.6;pointer-events:none;}
+.page-header .inner{position:relative;z-index:1;max-width:1400px;}
+.page-header .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78em;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#67e8f9;padding:5px 14px;border-radius:20px;background:#06b6d422;border:1px solid #06b6d444;margin-bottom:12px;}
+.page-header h1{font-size:2.6em;margin-bottom:6px;font-weight:900;letter-spacing:-.5px;line-height:1.1;}
+.page-header .subtitle{color:#cbd5e1;font-size:1.05em;margin-bottom:26px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;max-width:1400px;}
+.stat-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 16px;backdrop-filter:blur(8px);transition:all .2s;}
+.stat-card:hover{background:rgba(255,255,255,.09);border-color:#06b6d466;transform:translateY(-2px);}
+.stat-card.highlight{background:#06b6d433;border-color:#06b6d488;}
+.stat-card .value{font-size:1.65em;font-weight:900;color:#67e8f9;line-height:1.1;letter-spacing:-.5px;}
+.stat-card.highlight .value{color:#f0fdff;}
+.stat-card .label{font-size:.74em;color:#cbd5e1;text-transform:uppercase;letter-spacing:.6px;margin-top:4px;font-weight:600;}
+
+main{max-width:1400px;margin:0 auto;padding:28px 32px 60px;}
+
+/* ── How-to (first-timer panel) ── */
+.howto{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.04);overflow:hidden;}
+.howto summary{cursor:pointer;padding:13px 20px;font-weight:700;font-size:.95em;color:var(--text);user-select:none;list-style:none;display:flex;align-items:center;gap:8px;}
+.howto summary::-webkit-details-marker{display:none;}
+.howto summary::after{content:'▸';margin-left:auto;color:var(--muted);transition:transform .15s;font-size:1.1em;}
+.howto[open] summary::after{transform:rotate(90deg);}
+.howto summary:hover{color:var(--accent);}
+.howto-body{padding:6px 20px 16px;font-size:.9em;color:#334155;border-top:1px solid var(--border);}
+.howto-body ul{margin:10px 0 4px;padding-left:20px;}
+.howto-body li{margin-bottom:7px;font-weight:500;}
+.howto-body strong{color:var(--accent-dark);}
+.howto-body code{background:#ecfeff;color:#0e7490;font-weight:800;padding:1px 6px;border-radius:4px;font-size:.92em;border:1px solid #a5f3fc;font-family:'SF Mono',Monaco,monospace;}
+
+/* ── Controls ── */
+/* v2: search tips are BIG and BOLD (ARGUS family standard) */
+
+/* ── Loading banner (chunked loading) ── */
+
+/* ── Export bar ── */
+
+/* ── Column panel ── */
+
+/* ── Table ── */
+.stat-card.warn{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.45);}
+.stat-card.warn .value{color:#fcd34d;}
+
+/* ── Pagination ── */
+
+/* ── Note ── */
+.note-block{background:#f0fdfa;border:1px solid #a5f3fc;border-radius:12px;padding:18px 22px;margin-top:24px;font-size:.9em;color:#155e75;}
+.note-block h3{font-size:1em;margin-bottom:8px;color:#0e7490;}
+.note-block p{margin:6px 0;}
+.note-block code{background:#cffafe;padding:1px 6px;border-radius:4px;font-family:'SF Mono',Monaco,monospace;font-size:.88em;}
+.note-block .cite{margin-top:10px;padding-top:10px;border-top:1px dashed #a5f3fc;}
+.note-block .warn{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:8px;padding:10px 14px;margin-top:10px;}
+/* ── Tabs (Master Table / ST × O-Antigen) ── */
+
+/* ── ST × O matrix ── */
+@media (max-width:700px){.tabs{width:100%;flex-direction:column;}}
+
+/* ---- comprehensive footer (cyan reskin; gold ONLY for the ARGUS mention) ---- */
+.argus-footer{background:var(--navy);color:#94a3b8;margin-top:40px;padding:0;text-align:left;font-size:0.88em;line-height:1.6;border-top:2px solid #06b6d433;}
+.sf-wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+.sf-grid{display:grid;grid-template-columns:1.35fr 1fr 1.1fr 1fr;gap:32px;padding:46px 0 38px;}
+.sf-logo{font-size:1.55em;font-weight:900;color:var(--accent);letter-spacing:1.5px;margin-bottom:10px;}
+.sf-fullname{color:#cbd5e1;font-weight:600;line-height:1.5;margin-bottom:12px;}
+.sf-mission{color:#94a3b8;margin-bottom:12px;}
+.sf-affil{color:#64748b;font-size:0.92em;margin-bottom:14px;}
+.sf-star{display:inline-block;background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.35);color:#67e8f9;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.9em;transition:background 0.15s;}
+.sf-star:hover{background:rgba(6,182,212,0.25);}
+.sf-argus{margin-top:12px;color:#d4af37;font-weight:700;font-size:0.92em;}
+.sf-head{color:#67e8f9;font-weight:800;font-size:0.78em;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:13px;padding-bottom:8px;border-bottom:1px solid rgba(6,182,212,0.2);}
+.sf-col ul{list-style:none;margin:0;padding:0;}
+.sf-col li{margin-bottom:9px;}
+.sf-col a{color:#cbd5e1;text-decoration:none;font-weight:500;border-bottom:1px dotted rgba(203,213,225,0.3);transition:color 0.15s;}
+.sf-col a:hover{color:#67e8f9;border-bottom-color:#67e8f9;}
+.sf-emoji{display:inline-block;width:1.6em;text-align:center;}
+.sf-note{color:#64748b;font-size:0.88em;margin-top:10px;}
+.sf-band{background:rgba(255,255,255,0.03);border-top:1px solid rgba(6,182,212,0.12);padding:15px 0;}
+.sf-band strong{color:#67e8f9;font-weight:800;}
+.sf-band a{color:#67e8f9;text-decoration:none;font-weight:600;}
+.sf-band a:hover{text-decoration:underline;}
+.sf-bottom{border-top:1px solid rgba(6,182,212,0.15);margin-top:2px;padding:18px 0 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;align-items:baseline;}
+.sf-legal{color:#64748b;font-size:0.9em;}
+.sf-legal a{color:#94a3b8;text-decoration:none;}
+.sf-legal a:hover{color:#67e8f9;}
+@media (max-width:900px){.sf-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:600px){.sf-grid{grid-template-columns:1fr;}.sf-bottom{flex-direction:column;text-align:center;}}
+/* ── Gene picker (v2 gene-page additions) ── */
+.mode-toggle{display:flex;gap:2px;background:#f1f5f9;padding:4px;border-radius:8px;margin-left:auto;}
+.mode-btn{padding:6px 16px;border:none;border-radius:6px;background:transparent;cursor:pointer;font-size:.85em;font-weight:700;color:var(--muted);font-family:inherit;transition:all .15s;}
+.mode-btn.active{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.08);}
+
+/* ── Controls (year range + metric toggle) ── */
+.controls{background:var(--card);border-radius:12px;padding:16px 20px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);margin-bottom:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
+.range-wrap{display:flex;align-items:center;gap:10px;font-size:.88em;color:var(--muted);font-weight:600;}
+.range-wrap input[type=range]{width:220px;accent-color:var(--accent);}
+.range-wrap .year-label{font-family:'SF Mono',Monaco,monospace;font-weight:700;color:var(--text);font-size:.95em;min-width:110px;}
+.reset-btn{padding:9px 16px;border:none;border-radius:8px;background:#64748b;color:#fff;font-weight:600;cursor:pointer;font-family:inherit;margin-left:auto;}
+.reset-btn:hover{background:#475569;}
+
+/* ── Chart grid ── */
+.chart-grid{display:grid;gap:22px;margin-bottom:22px;}
+.chart-grid.two{grid-template-columns:repeat(auto-fit,minmax(440px,1fr));}
+.chart-grid.full{grid-template-columns:1fr;}
+.chart-card{background:var(--card);border-radius:14px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);padding:20px 22px;}
+.chart-card h3{font-size:1.05em;color:var(--navy);font-weight:800;margin-bottom:4px;}
+.chart-sub{font-size:.82em;color:var(--muted);margin-bottom:16px;}
+.chart-canvas-wrap{position:relative;height:340px;}
+.chart-canvas-wrap.tall{height:460px;}
+.chart-fallback{display:none;background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:10px;padding:14px 18px;margin-bottom:22px;font-size:.9em;font-weight:600;}
+.chart-fallback code{background:#fef3c7;padding:1px 6px;border-radius:4px;font-family:'SF Mono',Monaco,monospace;}
+
+@media (max-width:700px){.range-wrap input[type=range]{width:140px;}.chart-grid.two{grid-template-columns:1fr;}.reset-btn{margin-left:0;}}
+</style>
+</head>
+<body>
+
+<nav class="argus-nav">
+    <a class="brand" href="index.html">
+        <span class="brand-emoji">💧</span>
+        <span class="brand-text">
+            <span class="brand-name">PSEUDA</span>
+            <span class="brand-tagline">Pseudomonas aeruginosa Surveillance, Epidemiology &amp; Unified Data Atlas</span>
+        </span>
+    </a>
+    <div class="links">
+        <a href="index.html">Home</a>
+        <a href="pages/mlst.html">MLST</a>
+        <a href="pages/past.html">PAST</a>
+        <a href="pages/master.html">MASTER</a>
+        <a href="pages/amr.html">AMR</a>
+        <a href="pages/vir.html">Virulence</a>
+        <a href="pages/plasmid.html">Plasmids</a>
+        <a href="trends.html" class="active">Trends</a>
+        <a href="compare.html">Compare</a>
+        <a href="geography.html">Geography</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="lineages.html">Lineages</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="manual.html">CLI Manual</a>
+        <a href="about.html">About</a>
+    </div>
+</nav>
+
+<header class="page-header">
+    <div class="inner">
+        <div class="eyebrow">📈 PSEUDA TRENDS VIEW</div>
+        <h1>📈 Temporal Trends</h1>
+        <div class="subtitle">How the collection, clones, and resistance change over time</div>
+    </div>
+    <div class="stat-row" id="stat-row"></div>
+</header>
+
+<main>
+    <details class="howto">
+        <summary>📖 How to read this page</summary>
+        <div class="howto-body">
+            <ul>
+                <li><strong>Drag the year sliders</strong> — every chart re-renders to the selected
+                    range, and the URL updates so you can share an exact view
+                    (<code>?from=2015&amp;to=2020</code>).</li>
+                <li><strong>Counts / % toggle</strong> switches the ST, O-antigen and AMR-family
+                    charts between raw genome counts and percent of that year's genomes
+                    (ST and O use that year's <em>typed</em> genomes as the denominator).</li>
+                <li><strong>Click legend items</strong> to hide or show individual series; the ST
+                    chart draws the high-risk MDR clones (ST235, ST111, ST175, ST244, ST357)
+                    with thicker lines.</li>
+                <li><strong>Ubiquitous core genes</strong> (present in ≥90% of genomes, e.g.
+                    chromosomal <code>blaPDC</code>, <code>blaOXA-50</code>) are excluded from the
+                    AMR-family trend so acquired resistance stands out.</li>
+            </ul>
+        </div>
+    </details>
+
+    <div class="controls">
+        <div class="range-wrap">
+            <label for="year-min">Year range</label>
+            <input type="range" id="year-min" min="2000" max="2026" value="2000">
+            <input type="range" id="year-max" min="2000" max="2026" value="2026">
+            <span class="year-label" id="year-label">2000 – 2026</span>
+        </div>
+        <div class="mode-toggle" id="metric-toggle">
+            <button class="mode-btn active" data-metric="counts">Counts</button>
+            <button class="mode-btn" data-metric="pct">%</button>
+        </div>
+        <button class="reset-btn" id="reset-filters">↺ Reset range</button>
+    </div>
+
+    <div class="chart-fallback" id="chart-fallback">⚠️ Chart.js not found — copy
+        <code>chart.min.js</code> into <code>docs/assets/</code> and refresh.
+        The stat cards above still work.</div>
+
+    <div class="chart-grid two">
+        <div class="chart-card">
+            <h3>📈 Submissions per year</h3>
+            <div class="chart-sub">Genomes deposited (bars) · cumulative total (line)</div>
+            <div class="chart-canvas-wrap"><canvas id="chartSubmissions"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>🌍 Continent share of sequencing output</h3>
+            <div class="chart-sub">Percent of genomes deposited per year, by continent</div>
+            <div class="chart-canvas-wrap"><canvas id="chartContinent"></canvas></div>
+        </div>
+    </div>
+
+    <div class="chart-grid full">
+        <div class="chart-card">
+            <h3>🧬 Top 10 sequence types over time</h3>
+            <div class="chart-sub">Pasteur MLST · thick lines = high-risk MDR clones · toggle Counts/% above</div>
+            <div class="chart-canvas-wrap tall"><canvas id="chartSts"></canvas></div>
+        </div>
+    </div>
+
+    <div class="chart-grid two">
+        <div class="chart-card">
+            <h3>🦫 O-antigen composition over time</h3>
+            <div class="chart-sub">PAST serotypes — top 8 plus Other · toggle Counts/%</div>
+            <div class="chart-canvas-wrap tall"><canvas id="chartOs"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>💊 AMR gene families over time</h3>
+            <div class="chart-sub">Top 8 acquired families (core anchors excluded) · toggle Counts/%</div>
+            <div class="chart-canvas-wrap tall"><canvas id="chartFams"></canvas></div>
+        </div>
+    </div>
+
+    <div class="chart-grid two">
+        <div class="chart-card">
+            <h3>🚨 Acquired carbapenemases over time</h3>
+            <div class="chart-sub">Percent of that year's genomes carrying each marker</div>
+            <div class="chart-canvas-wrap"><canvas id="chartCarba"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>💉 Source composition over time</h3>
+            <div class="chart-sub">Stacked area — top 8 source categories plus Other</div>
+            <div class="chart-canvas-wrap tall"><canvas id="chartSource"></canvas></div>
+        </div>
+    </div>
+
+    <div class="note-block">
+        <strong>📊 Reading these trends</strong>
+        <p>Charts use the collection year from NCBI BioSample; only genomes with a plausible year
+        (2000–2026) are charted. Sequencing output reflects real epidemiology plus
+        deposition behaviour — a spike can mean a large study was published, not that infections
+        surged. ST calls use the Pasteur scheme and O-antigen calls the PAST caller, matching the
+        <a href="pages/mlst.html">MLST</a> and <a href="pages/past.html">PAST</a> pages. Core
+        chromosomal β-lactamase anchors are filtered out of the AMR-family panel; carbapenemase
+        percentages are relative to all genomes deposited that year.</p>
+    </div>
+
+</main>
+
+<footer class="argus-footer">
+  <div class="sf-wrap">
+    <div class="sf-grid">
+      <div class="sf-col">
+        <div class="sf-logo">PSEUDA</div>
+        <div class="sf-fullname">Pseudomonas aeruginosa Surveillance, Epidemiology &amp; Unified Data Atlas</div>
+        <p class="sf-mission">Publicly sequenced <em>Pseudomonas aeruginosa</em> genomes — MLST, AMR, virulence and plasmid typing layers, queryable from your browser or terminal.</p>
+        <p class="sf-affil">Brown Beckley · University of Ghana Medical School<br>Department of Medical Biochemistry, Accra, Ghana</p>
+        <a class="sf-star" href="https://github.com/bbeckley-hub/pseuda">⭐ Star the PSEUDA repo</a>
+        <div class="sf-argus">Part of the ARGUS family of bacterial surveillance databases</div>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Tools &amp; Pipelines</div>
+        <ul>
+          <li><a href="https://github.com/bbeckley-hub/pseudoscope">PseudoScope</a> — HPC typing pipeline</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-cli">ARGUS-CLI</a> — ESKAPEE-wide accessions</li>
+          <li><a href="https://github.com/bbeckley-hub/acinetoscope">AcinetoScope</a> — <em>A. baumannii</em> typing</li>
+          <li><a href="https://github.com/bbeckley-hub/staphscope-typing-tool">StaphScope</a> — <em>S. aureus</em> typing</li>
+          <li><a href="https://github.com/bbeckley-hub/EcoliTyper">EcoliTyper</a> — <em>E. coli</em> typing</li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Data Sources &amp; Schema</div>
+        <ul>
+          <li><a href="https://pubmlst.org/organisms/pseudomonas-aeruginosa">PubMLST</a> — Pasteur MLST scheme</li>
+          <li><a href="https://www.ncbi.nlm.nih.gov/genbank/">NCBI GenBank/RefSeq</a> — assemblies &amp; metadata</li>
+          <li>PseudoScope — ST calls &amp; confidence</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-data">argus-data</a> — data bundle</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-code">argus-code</a> — pipeline &amp; site generators</li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Cite &amp; Contact</div>
+        <ul>
+          <li><a href="mailto:brownbeckley94@gmail.com">brownbeckley94@gmail.com</a></li>
+          <li><a href="https://github.com/bbeckley-hub/pseuda/issues">Report an issue</a></li>
+          <li><a href="manual.html">CLI manual</a> · <a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sf-band"><strong>Acknowledgements</strong> — The authors wish to acknowledge the University of Ghana for providing the computing resource for this work. Typing was performed on the <a href="https://www.waccbip.org/research/scientific-technology-systems/high-performance-computing">WACCBIP High-Performance Computing facility (cluster Zuputo)</a>. Genome assemblies and metadata were retrieved from NCBI (GenBank/RefSeq).</div>
+    <div class="sf-band"><strong>Funding</strong> — PSEUDA is an independent, unfunded project, developed and maintained by a single author.</div>
+    <div class="sf-bottom">
+      <span class="sf-legal">© 2026 Brown Beckley · <a href="https://github.com/bbeckley-hub/pseuda/blob/main/LICENSE">MIT License</a></span>
+      <span class="sf-legal">Updated <span id="generated-at"></span></span>
+      <span class="sf-legal">Web figures may differ slightly from the shipped data bundle.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/chart.min.js"></script>
+<script>
+
+// =========================================================================
+// PSEUDA trends — 2026-12-08 14:52
+// =========================================================================
+const DATA = {"total_with_year": 48408, "total_all": 59404, "year_min": 2000, "year_max": 2026, "years": [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "total": [71, 64, 73, 134, 160, 541, 430, 423, 498, 419, 547, 657, 842, 1119, 1063, 1488, 1314, 2308, 5111, 5556, 4044, 4237, 4621, 5044, 4426, 2514, 704], "cumulative": [71, 135, 208, 342, 502, 1043, 1473, 1896, 2394, 2813, 3360, 4017, 4859, 5978, 7041, 8529, 9843, 12151, 17262, 22818, 26862, 31099, 35720, 40764, 45190, 47704, 48408], "st_typed": [68, 61, 68, 130, 144, 462, 402, 408, 459, 388, 464, 589, 784, 1039, 871, 1368, 1110, 1875, 3594, 4040, 3177, 2894, 3558, 3215, 2117, 271, 17], "o_typed": [61, 53, 61, 126, 139, 431, 410, 390, 445, 391, 454, 623, 789, 1066, 850, 1367, 1097, 1820, 3431, 3871, 3065, 2787, 3404, 3087, 2038, 258, 16], "continents": ["Africa", "Asia", "Europe", "North America", "South America", "Oceania", "Other", "Unknown"], "cont_share": {"Africa": [1.41, 3.12, 0.0, 0.0, 0.0, 0.0, 0.47, 0.0, 0.6, 0.0, 0.0, 0.0, 1.19, 0.09, 1.79, 1.81, 3.27, 1.82, 2.29, 3.78, 1.81, 3.87, 2.45, 2.6, 1.17, 0.44, 0.14], "Asia": [0.0, 0.0, 4.11, 8.21, 19.38, 0.74, 4.88, 4.73, 6.43, 8.59, 23.58, 5.33, 13.42, 18.59, 24.74, 22.51, 27.7, 26.56, 15.93, 20.95, 43.15, 36.84, 24.95, 35.84, 45.37, 33.29, 1.28], "Europe": [67.61, 21.88, 34.25, 52.24, 42.5, 5.73, 13.95, 16.08, 47.99, 59.9, 42.78, 31.66, 45.84, 31.28, 32.74, 26.81, 27.09, 19.5, 31.66, 21.22, 17.71, 19.31, 29.17, 15.13, 11.5, 5.81, 4.12], "North America": [30.99, 73.44, 42.47, 23.13, 13.75, 85.77, 72.79, 54.61, 24.9, 13.37, 25.96, 55.1, 25.89, 41.91, 37.16, 45.3, 32.12, 36.09, 44.71, 41.4, 19.58, 24.1, 33.72, 40.5, 38.48, 55.25, 91.48], "South America": [0.0, 1.56, 9.59, 7.46, 8.75, 2.59, 2.33, 5.2, 3.61, 3.1, 1.83, 2.59, 6.53, 1.07, 1.79, 2.49, 2.44, 2.25, 0.9, 5.47, 3.66, 5.29, 3.77, 4.18, 0.56, 0.12, 0.0], "Oceania": [0.0, 0.0, 6.85, 4.48, 13.12, 5.18, 5.58, 15.37, 15.66, 15.04, 4.57, 4.72, 6.77, 2.77, 1.51, 1.01, 6.47, 13.0, 3.5, 6.71, 13.38, 10.31, 4.46, 1.53, 2.82, 5.09, 2.84], "Other": [0.0, 0.0, 0.0, 4.48, 2.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.09, 0.0, 0.0, 0.08, 0.04, 0.0, 0.0, 0.05, 0.0, 0.0, 0.0, 0.07, 0.0, 0.0], "Unknown": [0.0, 0.0, 2.74, 0.0, 0.0, 0.0, 0.0, 4.02, 0.8, 0.0, 1.28, 0.61, 0.36, 4.2, 0.28, 0.07, 0.84, 0.74, 1.02, 0.47, 0.67, 0.28, 1.49, 0.22, 0.02, 0.0, 0.14]}, "top_sts": ["ST235", "ST111", "ST244", "ST253", "ST308", "ST274", "ST357", "ST395", "ST463", "ST155"], "st_series": {"ST235": [10, 4, 4, 4, 8, 38, 21, 19, 36, 21, 62, 22, 70, 127, 111, 116, 123, 139, 169, 261, 242, 221, 247, 239, 164, 25, 0], "ST111": [3, 5, 1, 6, 9, 32, 21, 8, 15, 9, 22, 8, 30, 19, 44, 36, 43, 51, 133, 221, 91, 75, 184, 117, 174, 12, 0], "ST244": [8, 3, 0, 2, 1, 19, 6, 19, 15, 3, 13, 17, 29, 21, 24, 45, 70, 71, 130, 165, 75, 117, 94, 106, 62, 6, 1], "ST253": [2, 1, 0, 4, 3, 5, 10, 2, 14, 12, 19, 15, 36, 19, 27, 27, 21, 77, 140, 192, 84, 56, 71, 102, 54, 10, 0], "ST308": [1, 0, 0, 1, 3, 12, 3, 7, 8, 2, 9, 4, 4, 9, 13, 49, 20, 44, 82, 239, 137, 73, 59, 57, 49, 12, 0], "ST274": [2, 1, 0, 3, 2, 7, 1, 7, 13, 6, 13, 185, 12, 8, 10, 13, 19, 28, 55, 82, 78, 58, 57, 62, 25, 4, 0], "ST357": [0, 0, 0, 0, 2, 0, 1, 4, 5, 3, 4, 1, 3, 10, 24, 89, 26, 42, 55, 77, 68, 61, 153, 70, 41, 10, 0], "ST395": [5, 8, 8, 13, 10, 19, 21, 7, 12, 63, 8, 4, 16, 9, 4, 17, 24, 27, 54, 144, 51, 28, 50, 42, 29, 6, 0], "ST463": [1, 0, 0, 0, 0, 1, 2, 0, 1, 0, 14, 11, 8, 9, 3, 19, 19, 56, 142, 76, 34, 49, 54, 108, 49, 10, 0], "ST155": [3, 0, 0, 6, 3, 5, 15, 6, 9, 4, 5, 4, 15, 82, 12, 4, 16, 27, 34, 29, 126, 14, 104, 33, 34, 7, 0]}, "top_os": ["O11", "O6", "O1", "O4", "O5", "O3", "O12", "O10", "Other"], "o_series": {"O11": [16, 9, 7, 21, 26, 85, 66, 63, 87, 49, 128, 88, 172, 275, 299, 357, 294, 422, 706, 1087, 966, 773, 920, 798, 496, 79, 3], "O6": [16, 19, 21, 46, 49, 122, 134, 118, 121, 211, 97, 86, 216, 393, 149, 192, 266, 453, 828, 787, 750, 595, 757, 648, 472, 59, 2], "O1": [9, 3, 10, 7, 17, 56, 50, 64, 41, 38, 55, 61, 68, 45, 76, 367, 95, 180, 462, 387, 333, 350, 388, 334, 228, 21, 2], "O4": [5, 5, 8, 6, 4, 26, 35, 36, 49, 21, 47, 66, 102, 143, 110, 165, 135, 217, 470, 344, 241, 214, 279, 267, 175, 25, 1], "O5": [6, 8, 7, 12, 18, 54, 52, 40, 45, 11, 26, 22, 70, 63, 54, 77, 115, 197, 324, 410, 223, 295, 368, 377, 211, 24, 1], "O3": [2, 2, 1, 14, 5, 34, 15, 31, 41, 20, 41, 249, 44, 39, 37, 58, 68, 103, 198, 242, 180, 181, 159, 166, 89, 13, 3], "O12": [3, 3, 1, 7, 9, 32, 6, 8, 18, 13, 24, 15, 28, 18, 46, 51, 58, 71, 139, 224, 89, 97, 185, 128, 179, 13, 0], "O10": [2, 1, 1, 4, 5, 7, 13, 7, 15, 14, 20, 17, 38, 68, 28, 53, 28, 81, 142, 196, 133, 113, 110, 132, 65, 10, 2], "Other": [2, 3, 5, 9, 6, 15, 39, 23, 28, 14, 16, 19, 51, 22, 51, 47, 38, 96, 162, 194, 150, 169, 238, 237, 123, 14, 2]}, "top_fams": ["blaPDC", "aph(3')-IIb", "fosA", "catB7", "blaOXA-50", "blaOXA-48", "sul1", "aadA"], "fam_series": {"blaPDC": [42, 62, 68, 128, 140, 411, 400, 400, 364, 378, 435, 607, 771, 1065, 790, 1321, 981, 1708, 2697, 3387, 1952, 1188, 1134, 947, 45, 2, 11], "aph(3')-IIb": [42, 62, 68, 127, 140, 411, 400, 402, 364, 379, 433, 610, 777, 1066, 792, 1317, 979, 1692, 2715, 3381, 1950, 1187, 1134, 945, 45, 2, 11], "fosA": [42, 62, 68, 127, 138, 409, 401, 401, 360, 379, 434, 609, 774, 1064, 786, 1312, 973, 1693, 2725, 3375, 1949, 1186, 1133, 946, 45, 2, 11], "catB7": [40, 59, 68, 127, 139, 408, 395, 398, 359, 375, 420, 599, 769, 1061, 780, 1314, 967, 1701, 2687, 3301, 1933, 1180, 1127, 929, 44, 2, 11], "blaOXA-50": [21, 24, 29, 63, 70, 232, 207, 206, 194, 173, 162, 190, 420, 553, 352, 763, 488, 861, 1402, 1424, 799, 545, 538, 390, 17, 0, 4], "blaOXA-48": [14, 23, 34, 38, 52, 122, 155, 139, 128, 157, 215, 327, 243, 340, 308, 412, 379, 662, 974, 1400, 724, 450, 375, 332, 17, 1, 4], "sul1": [8, 20, 24, 23, 37, 84, 48, 59, 51, 63, 111, 96, 230, 284, 322, 405, 354, 367, 532, 785, 424, 319, 543, 553, 26, 0, 2], "aadA": [2, 8, 16, 11, 26, 59, 36, 42, 39, 42, 101, 79, 179, 240, 234, 277, 229, 293, 372, 637, 371, 224, 374, 392, 15, 0, 1], "Other": [12, 31, 57, 32, 92, 201, 143, 186, 153, 207, 483, 306, 768, 994, 1301, 1744, 1322, 1676, 2278, 3648, 2297, 1296, 2455, 2442, 114, 0, 19]}, "core_fams": [], "carbas": ["blaOXA-48", "blaVIM", "blaGES", "blaIMP", "blaKPC", "blaNDM", "blaOXA-24/40", "blaSPM"], "carba_series": {"blaOXA-48": [14, 23, 34, 38, 52, 122, 155, 139, 128, 157, 215, 327, 243, 340, 308, 412, 379, 662, 974, 1400, 724, 450, 375, 332, 17, 1, 4], "blaVIM": [1, 3, 6, 4, 4, 8, 14, 6, 10, 25, 24, 24, 64, 101, 110, 99, 122, 97, 176, 218, 112, 104, 259, 288, 11, 0, 1], "blaGES": [0, 0, 0, 0, 1, 5, 5, 6, 3, 9, 14, 2, 7, 48, 36, 32, 58, 43, 62, 69, 45, 56, 138, 116, 2, 0, 0], "blaIMP": [0, 0, 0, 0, 8, 9, 4, 4, 4, 12, 14, 11, 21, 49, 48, 111, 40, 35, 56, 87, 51, 45, 61, 52, 4, 0, 1], "blaKPC": [0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 19, 15, 13, 11, 24, 21, 35, 96, 165, 144, 36, 60, 34, 25, 0, 0, 2], "blaNDM": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 16, 43, 20, 42, 40, 198, 133, 44, 59, 67, 8, 0, 0], "blaOXA-24/40": [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 15, 0, 0, 2, 3, 4, 3, 5, 15, 9, 1, 9, 2, 1, 0, 0, 0], "blaSPM": [0, 0, 2, 1, 4, 1, 1, 5, 4, 0, 2, 2, 7, 1, 1, 3, 1, 0, 0, 3, 2, 0, 0, 26, 1, 0, 0]}, "carba_genomes": 10272, "top_sources": ["respiratory", "healthcare setting", "Unknown", "urinary", "skin/wound", "blood", "clinical (unspecified)", "environmental", "Other"], "src_series": {"respiratory": [10, 2, 14, 53, 53, 328, 355, 247, 150, 186, 209, 413, 282, 532, 247, 646, 329, 730, 1442, 1539, 894, 1207, 986, 1113, 1114, 576, 91], "healthcare setting": [3, 3, 2, 7, 8, 160, 4, 5, 5, 61, 13, 2, 30, 93, 87, 163, 129, 329, 1344, 1318, 233, 169, 281, 609, 658, 549, 35], "Unknown": [1, 5, 9, 8, 16, 15, 10, 16, 17, 23, 71, 52, 193, 167, 215, 130, 135, 282, 805, 606, 473, 372, 593, 767, 650, 385, 228], "urinary": [10, 1, 1, 4, 19, 6, 10, 19, 79, 30, 42, 45, 75, 51, 46, 107, 108, 231, 245, 441, 332, 302, 483, 507, 451, 276, 127], "skin/wound": [13, 0, 0, 0, 6, 5, 1, 7, 41, 10, 27, 34, 53, 32, 45, 82, 60, 170, 200, 362, 254, 348, 376, 433, 269, 181, 57], "blood": [17, 44, 22, 7, 7, 6, 8, 72, 97, 18, 69, 24, 55, 84, 131, 99, 142, 236, 230, 261, 257, 436, 303, 167, 130, 77, 16], "clinical (unspecified)": [0, 0, 0, 0, 14, 6, 10, 23, 44, 23, 36, 32, 54, 1, 17, 1, 126, 20, 67, 108, 257, 463, 321, 197, 494, 107, 21], "environmental": [2, 2, 7, 39, 20, 0, 7, 7, 15, 43, 10, 23, 47, 21, 76, 45, 98, 70, 297, 335, 211, 75, 242, 294, 76, 73, 40], "Other": [15, 7, 18, 16, 17, 15, 25, 27, 50, 25, 70, 32, 53, 138, 199, 215, 187, 240, 481, 586, 1133, 865, 1036, 957, 584, 290, 89]}, "top_st": "ST235", "top_st_n": 2503, "top_o": "O11", "top_o_n": 8292};
+const GENERATED_AT = '2026-12-08 14:52';
+const HIGH_RISK = new Set(["ST235", "ST111", "ST175", "ST244", "ST357"]);
+
+const PALETTE = ['#06b6d4','#3b82f6','#10b981','#f59e0b','#dc2626','#8b5cf6',
+                 '#14b8a6','#ec4899','#6366f1','#f97316','#84cc16','#a855f7'];
+const CONT_COLORS = {
+    'Africa':'#f59e0b','Asia':'#dc2626','Europe':'#3b82f6',
+    'North America':'#10b981','South America':'#8b5cf6',
+    'Oceania':'#14b8a6','Other':'#94a3b8','Unknown':'#cbd5e1',
+};
+
+let yearMin = DATA.year_min;
+let yearMax = DATA.year_max;
+let metric = 'counts';
+const charts = {};
+
+function esc(s) {
+    return String(s ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// indices of DATA.years inside the selected range
+function idxs() {
+    const out = [];
+    for (let i = 0; i < DATA.years.length; i++) {
+        const y = DATA.years[i];
+        if (y >= yearMin && y <= yearMax) out.push(i);
+    }
+    return out;
+}
+function col(series, idxList) {
+    return idxList.map(i => (series && series[i] !== undefined) ? series[i] : 0);
+}
+function shortLabel(s, n) {
+    n = n || 22; s = String(s);
+    return s.length <= n ? s : s.slice(0, n - 1) + '…';
+}
+function round1(v) { return Math.round(v * 10) / 10; }
+function ySuffix() { return metric === 'pct' ? '%' : ''; }
+function toPct(raw, idxList, denom) {
+    return raw.map((v, k) => denom[idxList[k]] ? round1(v / denom[idxList[k]] * 100) : 0);
+}
+
+// ---------- stat cards ----------
+function renderStats() {
+    const row = document.getElementById('stat-row');
+    const withYear = DATA.total_with_year.toLocaleString();
+    const pct = DATA.total_all
+        ? (DATA.total_with_year / DATA.total_all * 100).toFixed(0) + '%' : '—';
+    const cards = [
+        { v: withYear, l: 'Genomes with year' },
+        { v: pct, l: 'Year coverage' },
+        { v: DATA.year_min + '–' + DATA.year_max, l: 'Year range' },
+        { v: DATA.top_st ? DATA.top_st + ' (' + DATA.top_st_n.toLocaleString() + ')' : '—', l: 'Top ST' },
+        { v: DATA.top_o ? DATA.top_o + ' (' + DATA.top_o_n.toLocaleString() + ')' : '—', l: 'Top O-antigen' },
+        { v: DATA.carba_genomes.toLocaleString(), l: 'Carbapenemase genomes' },
+    ];
+    row.innerHTML = cards.map(c =>
+        '<div class="stat-card"><div class="value">' + esc(c.v) + '</div>' +
+        '<div class="label">' + esc(c.l) + '</div></div>'
+    ).join('');
+}
+
+// ---------- 1. submissions + cumulative ----------
+function renderSubmissions() {
+    const idx = idxs();
+    const labels = idx.map(i => DATA.years[i]);
+    charts.sub?.destroy();
+    charts.sub = new Chart(document.getElementById('chartSubmissions'), {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [
+                { type: 'bar', label: 'Genomes deposited',
+                  data: col(DATA.total, idx),
+                  backgroundColor: 'rgba(6,182,212,0.75)', borderWidth: 0,
+                  yAxisID: 'y' },
+                { type: 'line', label: 'Cumulative',
+                  data: col(DATA.cumulative, idx),
+                  borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.12)',
+                  borderWidth: 2.5, tension: 0.3, pointRadius: 3,
+                  pointHoverRadius: 6, fill: true, yAxisID: 'y1' },
+            ],
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'top' } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, position: 'left', grid: { color: '#f1f5f9' },
+                     title: { display: true, text: 'per year' } },
+                y1: { beginAtZero: true, position: 'right',
+                      grid: { drawOnChartArea: false },
+                      title: { display: true, text: 'cumulative' } },
+            },
+        },
+    });
+}
+
+// ---------- 2. continent share (always %) ----------
+function renderContinent() {
+    const idx = idxs();
+    const labels = idx.map(i => DATA.years[i]);
+    const datasets = DATA.continents.map(c => ({
+        label: c,
+        data: col(DATA.cont_share[c], idx),
+        backgroundColor: CONT_COLORS[c] || '#94a3b8',
+        stack: 'cont', fill: true, borderWidth: 1, borderColor: '#fff',
+    }));
+    charts.cont?.destroy();
+    charts.cont = new Chart(document.getElementById('chartContinent'), {
+        type: 'line',
+        data: { labels, datasets },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                legend: { position: 'top' },
+                tooltip: { callbacks: {
+                    label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1) + '%',
+                } },
+            },
+            scales: {
+                x: { grid: { display: false } },
+                y: { stacked: true, beginAtZero: true, max: 100,
+                     ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } },
+            },
+            elements: { point: { radius: 0, hoverRadius: 5 } },
+        },
+    });
+}
+
+// ---------- 3. top STs (Counts/% aware, high-risk emphasis) ----------
+function renderSts() {
+    const idx = idxs();
+    const labels = idx.map(i => DATA.years[i]);
+    const denom = DATA.st_typed;
+    const datasets = DATA.top_sts.map((st, i) => {
+        const raw = col(DATA.st_series[st], idx);
+        const data = metric === 'pct' ? toPct(raw, idx, denom) : raw;
+        const hr = HIGH_RISK.has(st);
+        return {
+            label: st, data,
+            borderColor: PALETTE[i % PALETTE.length],
+            backgroundColor: 'transparent',
+            borderWidth: hr ? 3.5 : 2, tension: 0.3,
+            pointRadius: hr ? 3 : 2, pointHoverRadius: 6,
+        };
+    });
+    charts.sts?.destroy();
+    charts.sts = new Chart(document.getElementById('chartSts'), {
+        type: 'line', data: { labels, datasets },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'top' } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, grid: { color: '#f1f5f9' },
+                     ticks: { callback: v => v.toLocaleString() + ySuffix() } },
+            },
+        },
+    });
+}
+
+// ---------- 4. O-antigen composition (stacked, Counts/% aware) ----------
+function renderOs() {
+    const idx = idxs();
+    const labels = idx.map(i => DATA.years[i]);
+    const denom = DATA.o_typed;
+    const datasets = DATA.top_os.map((o, i) => {
+        const raw = col(DATA.o_series[o], idx);
+        const data = metric === 'pct' ? toPct(raw, idx, denom) : raw;
+        return {
+            label: o, data,
+            backgroundColor: o === 'Other' ? '#cbd5e1' : PALETTE[i % PALETTE.length],
+            stack: 'o', fill: true, borderWidth: 1, borderColor: '#fff',
+        };
+    });
+    charts.os?.destroy();
+    charts.os = new Chart(document.getElementById('chartOs'), {
+        type: 'line', data: { labels, datasets },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'top' } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { stacked: true, beginAtZero: true, grid: { color: '#f1f5f9' },
+                     ticks: { callback: v => v.toLocaleString() + ySuffix() } },
+            },
+            elements: { point: { radius: 0, hoverRadius: 5 } },
+        },
+    });
+}
+
+// ---------- 5. AMR families (Counts/% aware) ----------
+function renderFams() {
+    const idx = idxs();
+    const labels = idx.map(i => DATA.years[i]);
+    const denom = DATA.total;
+    const datasets = DATA.top_fams.map((fam, i) => {
+        const raw = col(DATA.fam_series[fam], idx);
+        const data = metric === 'pct' ? toPct(raw, idx, denom) : raw;
+        return {
+            label: shortLabel(fam, 18), data,
+            borderColor: PALETTE[i % PALETTE.length],
+            backgroundColor: 'transparent',
+            borderWidth: 2, tension: 0.3, pointRadius: 2, pointHoverRadius: 5,
+        };
+    });
+    charts.fams?.destroy();
+    charts.fams = new Chart(document.getElementById('chartFams'), {
+        type: 'line', data: { labels, datasets },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'top' } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, grid: { color: '#f1f5f9' },
+                     ticks: { callback: v => v.toLocaleString() + ySuffix() } },
+            },
+        },
+    });
+}
+
+// ---------- 6. carbapenemases (always % of that year's genomes) ----------
+function renderCarba() {
+    const idx = idxs();
+    const labels = idx.map(i => DATA.years[i]);
+    const denom = DATA.total;
+    const datasets = DATA.carbas.map((cb, i) => ({
+        label: cb,
+        data: toPct(col(DATA.carba_series[cb], idx), idx, denom),
+        borderColor: PALETTE[i % PALETTE.length],
+        backgroundColor: 'transparent',
+        borderWidth: 2, tension: 0.3, pointRadius: 2, pointHoverRadius: 5,
+    }));
+    charts.carba?.destroy();
+    charts.carba = new Chart(document.getElementById('chartCarba'), {
+        type: 'line', data: { labels, datasets },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                legend: { position: 'top' },
+                tooltip: { callbacks: {
+                    label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1) + '%',
+                } },
+            },
+            scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, grid: { color: '#f1f5f9' },
+                     ticks: { callback: v => v + '%' } },
+            },
+        },
+    });
+}
+
+// ---------- 7. source composition (stacked counts) ----------
+function renderSource() {
+    const idx = idxs();
+    const labels = idx.map(i => DATA.years[i]);
+    const datasets = DATA.top_sources.map((s, i) => {
+        return {
+            label: shortLabel(s, 18),
+            data: col(DATA.src_series[s], idx),
+            backgroundColor: s === 'Other' ? '#cbd5e1' : PALETTE[i % PALETTE.length],
+            stack: 'src', fill: true, borderWidth: 1, borderColor: '#fff',
+        };
+    });
+    charts.src?.destroy();
+    charts.src = new Chart(document.getElementById('chartSource'), {
+        type: 'line', data: { labels, datasets },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'top' } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { stacked: true, beginAtZero: true, grid: { color: '#f1f5f9' },
+                     ticks: { callback: v => v.toLocaleString() } },
+            },
+            elements: { point: { radius: 0, hoverRadius: 5 } },
+        },
+    });
+}
+
+function renderAll() {
+    renderSubmissions();
+    renderContinent();
+    renderSts();
+    renderOs();
+    renderFams();
+    renderCarba();
+    renderSource();
+}
+
+// ---------- year controls ----------
+const yMinEl = document.getElementById('year-min');
+const yMaxEl = document.getElementById('year-max');
+const yLabel = document.getElementById('year-label');
+
+function updateLabel() { yLabel.textContent = yearMin + ' – ' + yearMax; }
+
+function onSlider() {
+    let a = parseInt(yMinEl.value, 10);
+    let b = parseInt(yMaxEl.value, 10);
+    if (a > b) { const t = a; a = b; b = t; }
+    yearMin = a; yearMax = b;
+    updateLabel();
+    renderAll();
+    pushUrl();
+}
+
+yMinEl.addEventListener('input', onSlider);
+yMaxEl.addEventListener('input', onSlider);
+
+// ---------- metric toggle (Counts / %) ----------
+document.querySelectorAll('#metric-toggle .mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        metric = btn.dataset.metric;
+        document.querySelectorAll('#metric-toggle .mode-btn')
+            .forEach(b => b.classList.toggle('active', b === btn));
+        renderAll();
+        pushUrl();
+    });
+});
+
+// ---------- URL sync ----------
+function pushUrl() {
+    const p = new URLSearchParams();
+    if (yearMin !== DATA.year_min) p.set('from', yearMin);
+    if (yearMax !== DATA.year_max) p.set('to', yearMax);
+    if (metric !== 'counts') p.set('m', metric);
+    const qs = p.toString();
+    history.replaceState(null, '', qs ? '?' + qs : location.pathname);
+}
+
+function readUrl() {
+    const p = new URLSearchParams(location.search);
+    const f = parseInt(p.get('from') || '', 10);
+    const t = parseInt(p.get('to') || '', 10);
+    if (!isNaN(f)) yMinEl.value = f;
+    if (!isNaN(t)) yMaxEl.value = t;
+    if (!isNaN(f) && !isNaN(t) && f <= t) { yearMin = f; yearMax = t; }
+    const m = p.get('m');
+    if (m === 'pct' || m === 'counts') {
+        metric = m;
+        document.querySelectorAll('#metric-toggle .mode-btn')
+            .forEach(b => b.classList.toggle('active', b.dataset.metric === m));
+    }
+}
+
+document.getElementById('reset-filters').addEventListener('click', () => {
+    yMinEl.value = DATA.year_min;
+    yMaxEl.value = DATA.year_max;
+    yearMin = DATA.year_min;
+    yearMax = DATA.year_max;
+    metric = 'counts';
+    document.querySelectorAll('#metric-toggle .mode-btn')
+        .forEach(b => b.classList.toggle('active', b.dataset.metric === 'counts'));
+    updateLabel();
+    renderAll();
+    pushUrl();
+});
+
+// ---------- init ----------
+renderStats();
+readUrl();
+updateLabel();
+
+if (typeof Chart === 'undefined') {
+    const fb = document.getElementById('chart-fallback');
+    if (fb) fb.style.display = 'block';
+} else {
+    Chart.defaults.font.family = "'Inter', -apple-system, sans-serif";
+    Chart.defaults.color = '#475569';
+    Chart.defaults.plugins.legend.labels.boxWidth = 12;
+    Chart.defaults.plugins.legend.labels.padding = 10;
+    renderAll();
+}
+
+// generated-at (null-guarded)
+const gaEl = document.getElementById('generated-at');
+if (gaEl) gaEl.textContent = GENERATED_AT;
+
+</script>
+</body>
+</html>

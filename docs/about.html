@@ -7,596 +7,604 @@
 <meta name="description" content="About PSEUDA — an integrated genomic resource for Pseudomonas aeruginosa surveillance, with dual MLST and O-antigen serotyping, assembly QC, and full metadata.">
 <style>
 
-:root {
-    --gold: #d4af37;
-    --navy: #0a1628;
-    --cyan: #06b6d4;
-    --cyan-dark: #0891b2;
-    --cyan-deep: #155e75;
-    --cyan-light: #cffafe;
-    --cyan-bg: #ecfeff;
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #e2e8f0;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-}
+:root{--navy:#0a1628;--accent:#06b6d4;--accent-dark:#0e7490;--bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;}
 
-/* Nav */
-.argus-nav {
-    background: var(--navy); color: white; padding: 20px 32px;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.15);
-    position: sticky; top: 0; z-index: 100;
-    border-bottom: 2px solid rgba(6,182,212,0.3);
-}
-.argus-nav .brand { display: flex; align-items: center; gap: 20px;
-    text-decoration: none; flex-shrink: 0; }
-.argus-nav .brand-emoji { font-size: 5.6em; line-height: 1;
-    filter: drop-shadow(0 0 14px #06b6d4aa); flex-shrink: 0; }
-.argus-nav .brand-text { display: flex; flex-direction: column; gap: 3px; }
-.argus-nav .brand-name { font-weight: 900; font-size: 3.45em;
-    letter-spacing: 2px; color: var(--gold); line-height: 1; }
-.argus-nav .brand-tagline { font-size: 1.0em; font-weight: 400;
-    color: #94a3b8; line-height: 1.15; max-width: 520px; }
-.argus-nav .links { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
-.argus-nav .links a { color: #cbd5e1; text-decoration: none;
-    padding: 7px 12px; border-radius: 6px; font-size: 0.84em;
-    font-weight: 500; transition: all 0.15s; white-space: nowrap; }
-.argus-nav .links a:hover { background: rgba(255,255,255,0.08); color: white; }
-.argus-nav .links a.active { background:#dc2626; color:#0a1628;
-    font-weight:700; box-shadow:0 3px 10px rgba(220,38,38,0.5); }
+/* ── Nav (canonical, matches the ARGUS family) ── */
+.argus-nav{background:var(--navy);color:#fff;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 2px 12px rgba(0,0,0,.15);position:sticky;top:0;z-index:100;border-bottom:2px solid #06b6d444;}
+.argus-nav .brand{display:flex;align-items:center;gap:20px;text-decoration:none;flex-shrink:0;}
+.argus-nav .brand-emoji{font-size:5.6em;line-height:1;filter:drop-shadow(0 0 14px #06b6d4aa);flex-shrink:0;}
+.argus-nav .brand-text{display:flex;flex-direction:column;gap:3px;}
+.argus-nav .brand-name{font-weight:900;font-size:3.45em;letter-spacing:2px;color:var(--accent);line-height:1;}
+.argus-nav .brand-tagline{font-size:1em;font-weight:400;color:#94a3b8;line-height:1.15;max-width:520px;}
+.argus-nav .links{display:flex;gap:3px;align-items:center;flex-wrap:wrap;}
+.argus-nav .links a{color:#cbd5e1;text-decoration:none;padding:7px 12px;border-radius:6px;font-size:.84em;font-weight:500;transition:all .15s;white-space:nowrap;}
+.argus-nav .links a:hover{background:rgba(255,255,255,.08);color:#fff;}
+.argus-nav .links a.active{background:var(--accent);color:#fff;font-weight:700;box-shadow:0 3px 10px #06b6d466;}
+
+.page-header{background:radial-gradient(circle at 20% 25%,#06b6d426 0%,transparent 55%),radial-gradient(circle at 80% 75%,rgba(14,116,144,.12) 0%,transparent 50%),linear-gradient(135deg,var(--navy) 0%,#0c4a6e 55%,#155e75 100%);color:#fff;padding:44px 32px 36px;position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.08) 1px,transparent 1px);background-size:36px 36px;opacity:.6;pointer-events:none;}
+.page-header .inner{position:relative;z-index:1;max-width:1400px;}
+.page-header .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78em;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#67e8f9;padding:5px 14px;border-radius:20px;background:#06b6d422;border:1px solid #06b6d444;margin-bottom:12px;}
+.page-header h1{font-size:2.6em;margin-bottom:6px;font-weight:900;letter-spacing:-.5px;line-height:1.1;}
+.page-header .subtitle{color:#cbd5e1;font-size:1.05em;margin-bottom:26px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;max-width:1400px;}
+.stat-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 16px;backdrop-filter:blur(8px);transition:all .2s;}
+.stat-card:hover{background:rgba(255,255,255,.09);border-color:#06b6d466;transform:translateY(-2px);}
+.stat-card.highlight{background:#06b6d433;border-color:#06b6d488;}
+.stat-card .value{font-size:1.65em;font-weight:900;color:#67e8f9;line-height:1.1;letter-spacing:-.5px;}
+.stat-card.highlight .value{color:#f0fdff;}
+.stat-card .label{font-size:.74em;color:#cbd5e1;text-transform:uppercase;letter-spacing:.6px;margin-top:4px;font-weight:600;}
+
+main{max-width:1400px;margin:0 auto;padding:28px 32px 60px;}
+
+/* ── How-to (first-timer panel) ── */
+.howto{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.04);overflow:hidden;}
+.howto summary{cursor:pointer;padding:13px 20px;font-weight:700;font-size:.95em;color:var(--text);user-select:none;list-style:none;display:flex;align-items:center;gap:8px;}
+.howto summary::-webkit-details-marker{display:none;}
+.howto summary::after{content:'▸';margin-left:auto;color:var(--muted);transition:transform .15s;font-size:1.1em;}
+.howto[open] summary::after{transform:rotate(90deg);}
+.howto summary:hover{color:var(--accent);}
+.howto-body{padding:6px 20px 16px;font-size:.9em;color:#334155;border-top:1px solid var(--border);}
+.howto-body ul{margin:10px 0 4px;padding-left:20px;}
+.howto-body li{margin-bottom:7px;font-weight:500;}
+.howto-body strong{color:var(--accent-dark);}
+.howto-body code{background:#ecfeff;color:#0e7490;font-weight:800;padding:1px 6px;border-radius:4px;font-size:.92em;border:1px solid #a5f3fc;font-family:'SF Mono',Monaco,monospace;}
+
+/* ── Controls ── */
+/* v2: search tips are BIG and BOLD (ARGUS family standard) */
+
+/* ── Loading banner (chunked loading) ── */
+
+/* ── Export bar ── */
+
+/* ── Column panel ── */
+
+/* ── Table ── */
+.stat-card.warn{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.45);}
+.stat-card.warn .value{color:#fcd34d;}
+
+/* ── Pagination ── */
+
+/* ── Note ── */
+.note-block{background:#f0fdfa;border:1px solid #a5f3fc;border-radius:12px;padding:18px 22px;margin-top:24px;font-size:.9em;color:#155e75;}
+.note-block h3{font-size:1em;margin-bottom:8px;color:#0e7490;}
+.note-block p{margin:6px 0;}
+.note-block code{background:#cffafe;padding:1px 6px;border-radius:4px;font-family:'SF Mono',Monaco,monospace;font-size:.88em;}
+.note-block .cite{margin-top:10px;padding-top:10px;border-top:1px dashed #a5f3fc;}
+.note-block .warn{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:8px;padding:10px 14px;margin-top:10px;}
+/* ── Tabs (Master Table / ST × O-Antigen) ── */
+
+/* ── ST × O matrix ── */
+@media (max-width:700px){.tabs{width:100%;flex-direction:column;}}
+
+/* ---- comprehensive footer (cyan reskin; gold ONLY for the ARGUS mention) ---- */
+.argus-footer{background:var(--navy);color:#94a3b8;margin-top:40px;padding:0;text-align:left;font-size:0.88em;line-height:1.6;border-top:2px solid #06b6d433;}
+.sf-wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+.sf-grid{display:grid;grid-template-columns:1.35fr 1fr 1.1fr 1fr;gap:32px;padding:46px 0 38px;}
+.sf-logo{font-size:1.55em;font-weight:900;color:var(--accent);letter-spacing:1.5px;margin-bottom:10px;}
+.sf-fullname{color:#cbd5e1;font-weight:600;line-height:1.5;margin-bottom:12px;}
+.sf-mission{color:#94a3b8;margin-bottom:12px;}
+.sf-affil{color:#64748b;font-size:0.92em;margin-bottom:14px;}
+.sf-star{display:inline-block;background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.35);color:#67e8f9;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.9em;transition:background 0.15s;}
+.sf-star:hover{background:rgba(6,182,212,0.25);}
+.sf-argus{margin-top:12px;color:#d4af37;font-weight:700;font-size:0.92em;}
+.sf-head{color:#67e8f9;font-weight:800;font-size:0.78em;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:13px;padding-bottom:8px;border-bottom:1px solid rgba(6,182,212,0.2);}
+.sf-col ul{list-style:none;margin:0;padding:0;}
+.sf-col li{margin-bottom:9px;}
+.sf-col a{color:#cbd5e1;text-decoration:none;font-weight:500;border-bottom:1px dotted rgba(203,213,225,0.3);transition:color 0.15s;}
+.sf-col a:hover{color:#67e8f9;border-bottom-color:#67e8f9;}
+.sf-emoji{display:inline-block;width:1.6em;text-align:center;}
+.sf-note{color:#64748b;font-size:0.88em;margin-top:10px;}
+.sf-band{background:rgba(255,255,255,0.03);border-top:1px solid rgba(6,182,212,0.12);padding:15px 0;}
+.sf-band strong{color:#67e8f9;font-weight:800;}
+.sf-band a{color:#67e8f9;text-decoration:none;font-weight:600;}
+.sf-band a:hover{text-decoration:underline;}
+.sf-bottom{border-top:1px solid rgba(6,182,212,0.15);margin-top:2px;padding:18px 0 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;align-items:baseline;}
+.sf-legal{color:#64748b;font-size:0.9em;}
+.sf-legal a{color:#94a3b8;text-decoration:none;}
+.sf-legal a:hover{color:#67e8f9;}
+@media (max-width:900px){.sf-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:600px){.sf-grid{grid-template-columns:1fr;}.sf-bottom{flex-direction:column;text-align:center;}}
+/* ── Gene picker (v2 gene-page additions) ── */
+.mode-toggle{display:flex;gap:2px;background:#f1f5f9;padding:4px;border-radius:8px;margin-left:auto;}
+.mode-btn{padding:6px 16px;border:none;border-radius:6px;background:transparent;cursor:pointer;font-size:.85em;font-weight:700;color:var(--muted);font-family:inherit;transition:all .15s;}
+.mode-btn.active{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.08);}
+
+:root{--cyan:#06b6d4;--cyan-dark:#0891b2;--cyan-deep:#155e75;--cyan-light:#cffafe;--cyan-bg:#ecfeff;}
+html{scroll-behavior:smooth;}
 
 /* Hero */
-.about-hero {
+.about-hero{
     background:
         radial-gradient(circle at 25% 30%, rgba(6,182,212,0.25) 0%, transparent 55%),
         radial-gradient(circle at 75% 70%, rgba(6,182,212,0.15) 0%, transparent 50%),
         linear-gradient(135deg, var(--navy) 0%, #0c4a6e 60%, #155e75 100%);
-    color: white; padding: 70px 32px 55px;
-    text-align: center; position: relative; overflow: hidden;
+    color:white;padding:70px 32px 55px;
+    text-align:center;position:relative;overflow:hidden;
 }
-.about-hero::before {
-    content: ''; position: absolute; inset: 0;
-    background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
-    background-size: 40px 40px; opacity: 0.3; pointer-events: none;
+.about-hero::before{
+    content:'';position:absolute;inset:0;
+    background-image:radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size:40px 40px;opacity:0.3;pointer-events:none;
 }
-.about-hero-inner { position: relative; max-width: 900px; margin: 0 auto; z-index: 1; }
-.about-hero h1 {
-    font-size: 2.8em; font-weight: 900; color: #67e8f9;
-    letter-spacing: 2px; margin-bottom: 12px;
-    text-shadow: 0 4px 24px rgba(6,182,212,0.5);
+.about-hero-inner{position:relative;max-width:900px;margin:0 auto;z-index:1;}
+.about-hero h1{
+    font-size:2.8em;font-weight:900;color:#67e8f9;
+    letter-spacing:2px;margin-bottom:12px;
+    text-shadow:0 4px 24px rgba(6,182,212,0.5);
 }
-.about-hero .hero-sub { font-size: 1.15em; color: #cbd5e1;
-    margin-bottom: 8px; font-weight: 500; }
-.about-hero .hero-tag {
-    display: inline-block; background: rgba(6,182,212,0.18); color: #67e8f9;
-    padding: 6px 18px; border-radius: 20px; font-size: 0.85em;
-    font-weight: 700; letter-spacing: 0.5px; margin-top: 10px;
-    border: 1px solid rgba(6,182,212,0.4);
+.about-hero .hero-sub{font-size:1.15em;color:#cbd5e1;margin-bottom:8px;font-weight:500;}
+.about-hero .hero-tag{
+    display:inline-block;background:rgba(6,182,212,0.18);color:#67e8f9;
+    padding:6px 18px;border-radius:20px;font-size:0.85em;
+    font-weight:700;letter-spacing:0.5px;margin-top:10px;
+    border:1px solid rgba(6,182,212,0.4);
 }
 
 /* Quote banner */
-.quote-banner {
+.quote-banner{
     background:
         radial-gradient(circle at 30% 40%, rgba(6,182,212,0.15) 0%, transparent 55%),
         radial-gradient(circle at 70% 60%, rgba(59,130,246,0.1) 0%, transparent 50%),
         linear-gradient(135deg, #0a1628 0%, #1e293b 100%);
-    color: white; padding: 56px 32px 44px;
-    text-align: center; position: relative; overflow: hidden;
-    border-top: 1px solid rgba(6,182,212,0.2);
-    border-bottom: 1px solid rgba(6,182,212,0.2);
+    color:white;padding:56px 32px 44px;
+    text-align:center;position:relative;overflow:hidden;
+    border-top:1px solid rgba(6,182,212,0.2);
+    border-bottom:1px solid rgba(6,182,212,0.2);
 }
-.quote-banner::before {
-    content: ''; position: absolute; inset: 0;
-    background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
-    background-size: 40px 40px; opacity: 0.25; pointer-events: none;
+.quote-banner::before{
+    content:'';position:absolute;inset:0;
+    background-image:radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size:40px 40px;opacity:0.25;pointer-events:none;
 }
-.quote-banner .quote-inner {
-    position: relative; max-width: 900px; margin: 0 auto; z-index: 1;
-    min-height: 150px; display: flex; flex-direction: column;
-    justify-content: center; align-items: center;
+.quote-banner .quote-inner{
+    position:relative;max-width:900px;margin:0 auto;z-index:1;
+    min-height:150px;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
 }
-.quote-banner .quote-mark { font-size: 3.2em; line-height: 1;
-    color: rgba(103,232,249,0.4); font-family: Georgia, serif;
-    display: block; margin-bottom: -10px; }
-.quote-banner .quote-text {
-    font-size: 1.35em; font-style: italic; color: #f8fafc;
-    line-height: 1.55; font-weight: 300;
-    transition: opacity 0.6s ease, transform 0.6s ease;
-    max-width: 780px; margin-bottom: 18px;
+.quote-banner .quote-mark{font-size:3.2em;line-height:1;
+    color:rgba(103,232,249,0.4);font-family:Georgia,serif;
+    display:block;margin-bottom:-10px;}
+.quote-banner .quote-text{
+    font-size:1.35em;font-style:italic;color:#f8fafc;
+    line-height:1.55;font-weight:300;
+    transition:opacity 0.6s ease, transform 0.6s ease;
+    max-width:780px;margin-bottom:18px;
 }
-.quote-banner .quote-author {
-    font-size: 0.92em; color: #67e8f9; font-weight: 700;
-    letter-spacing: 1px; text-transform: uppercase;
-    transition: opacity 0.6s ease, transform 0.6s ease;
+.quote-banner .quote-author{
+    font-size:0.92em;color:#67e8f9;font-weight:700;
+    letter-spacing:1px;text-transform:uppercase;
+    transition:opacity 0.6s ease, transform 0.6s ease;
 }
-.quote-banner .quote-dots {
-    position: relative; z-index: 1; display: flex;
-    justify-content: center; gap: 6px; margin-top: 22px;
-    flex-wrap: wrap; max-width: 600px; margin-left: auto; margin-right: auto;
+.quote-banner .quote-dots{
+    position:relative;z-index:1;display:flex;
+    justify-content:center;gap:6px;margin-top:22px;
+    flex-wrap:wrap;max-width:600px;margin-left:auto;margin-right:auto;
 }
-.quote-banner .quote-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: rgba(255,255,255,0.15); transition: all 0.3s ease;
+.quote-banner .quote-dot{
+    width:6px;height:6px;border-radius:50%;
+    background:rgba(255,255,255,0.15);transition:all 0.3s ease;
 }
-.quote-banner .quote-dot.active { background: #67e8f9;
-    width: 20px; border-radius: 3px; }
+.quote-banner .quote-dot.active{background:#67e8f9;width:20px;border-radius:3px;}
 .quote-banner.fading .quote-text,
-.quote-banner.fading .quote-author { opacity: 0; transform: translateY(-6px); }
+.quote-banner.fading .quote-author{opacity:0;transform:translateY(-6px);}
 
 /* Main content */
-main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
-
-.about-section {
-    background: var(--card); border-radius: 14px;
-    padding: 34px 40px; margin-bottom: 24px;
-    border: 1px solid var(--border);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+main{max-width:980px;margin:0 auto;padding:50px 32px 60px;}
+.about-section{
+    background:var(--card);border-radius:14px;
+    padding:34px 40px;margin-bottom:24px;
+    border:1px solid var(--border);
+    box-shadow:0 2px 8px rgba(0,0,0,0.04);
 }
-.about-section h2 {
-    font-size: 1.55em; color: var(--navy); margin-bottom: 18px;
-    display: flex; align-items: center; gap: 12px;
-    padding-bottom: 12px; border-bottom: 3px solid var(--cyan);
-    font-weight: 800;
+.about-section h2{
+    font-size:1.55em;color:var(--navy);margin-bottom:18px;
+    display:flex;align-items:center;gap:12px;
+    padding-bottom:12px;border-bottom:3px solid var(--cyan);
+    font-weight:800;
 }
-.about-section h3 {
-    font-size: 1.1em; color: #334155;
-    margin: 22px 0 10px; font-weight: 700;
+.about-section h3{font-size:1.1em;color:#334155;margin:22px 0 10px;font-weight:700;}
+.about-section p{color:#475569;margin-bottom:14px;font-size:1.0em;}
+.about-section ul,.about-section ol{margin:8px 0 16px 24px;color:#475569;}
+.about-section li{margin-bottom:8px;line-height:1.65;}
+.about-section code{
+    background:#f1f5f9;padding:2px 7px;border-radius:5px;
+    font-family:'SF Mono',Monaco,monospace;font-size:0.88em;
+    color:#334155;border:1px solid #e2e8f0;
 }
-.about-section p { color: #475569; margin-bottom: 14px; font-size: 1.0em; }
-.about-section ul, .about-section ol {
-    margin: 8px 0 16px 24px; color: #475569;
+.about-section a{
+    color:var(--cyan-dark);text-decoration:none;
+    font-weight:600;border-bottom:1px dotted var(--cyan-dark);
 }
-.about-section li { margin-bottom: 8px; line-height: 1.65; }
-.about-section code {
-    background: #f1f5f9; padding: 2px 7px; border-radius: 5px;
-    font-family: 'SF Mono', Monaco, monospace; font-size: 0.88em;
-    color: #334155; border: 1px solid #e2e8f0;
-}
-.about-section a {
-    color: var(--cyan-dark); text-decoration: none;
-    font-weight: 600; border-bottom: 1px dotted var(--cyan-dark);
-}
-.about-section a:hover { color: #0e7490; border-bottom-color: #0e7490; }
-
-.lead { font-size: 1.08em; color: #334155;
-    line-height: 1.75; margin-bottom: 18px; }
+.about-section a:hover{color:#0e7490;border-bottom-color:#0e7490;}
+.lead{font-size:1.08em;color:#334155;line-height:1.75;margin-bottom:18px;}
 
 /* Colour metaphor panel */
-.metaphor-panel {
+.metaphor-panel{
     background:
         radial-gradient(circle at 20% 30%, rgba(6,182,212,0.15) 0%, transparent 60%),
         linear-gradient(135deg, #0c4a6e 0%, #0a1628 50%, #155e75 100%);
-    color: white; border-radius: 16px; padding: 40px 44px;
-    margin-bottom: 24px; position: relative; overflow: hidden;
-    border: 1px solid rgba(103,232,249,0.25);
-    box-shadow: 0 20px 60px rgba(12,74,110,0.35);
+    color:white;border-radius:16px;padding:40px 44px;
+    margin-bottom:24px;position:relative;overflow:hidden;
+    border:1px solid rgba(103,232,249,0.25);
+    box-shadow:0 20px 60px rgba(12,74,110,0.35);
 }
-.metaphor-panel::before {
-    content: ''; position: absolute; inset: 0;
-    background-image: radial-gradient(circle, rgba(103,232,249,0.12) 1px, transparent 1px);
-    background-size: 30px 30px; opacity: 0.5; pointer-events: none;
+.metaphor-panel::before{
+    content:'';position:absolute;inset:0;
+    background-image:radial-gradient(circle, rgba(103,232,249,0.12) 1px, transparent 1px);
+    background-size:30px 30px;opacity:0.5;pointer-events:none;
 }
-.metaphor-panel .mp-eyebrow {
-    position: relative; z-index: 1;
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 0.78em; font-weight: 800; letter-spacing: 1.5px;
-    text-transform: uppercase; color: #67e8f9;
-    padding: 5px 14px; border-radius: 20px;
-    background: rgba(6,182,212,0.2);
-    border: 1px solid rgba(103,232,249,0.4);
-    margin-bottom: 16px;
+.metaphor-panel .mp-eyebrow{
+    position:relative;z-index:1;
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:0.78em;font-weight:800;letter-spacing:1.5px;
+    text-transform:uppercase;color:#67e8f9;
+    padding:5px 14px;border-radius:20px;
+    background:rgba(6,182,212,0.2);
+    border:1px solid rgba(103,232,249,0.4);
+    margin-bottom:16px;
 }
-.metaphor-panel .mp-quote {
-    position: relative; z-index: 1;
-    font-size: 1.5em; font-weight: 300; font-style: italic;
-    color: #f0f9ff; line-height: 1.5;
-    margin-bottom: 20px; max-width: 800px;
-    letter-spacing: 0.2px;
+.metaphor-panel .mp-quote{
+    position:relative;z-index:1;
+    font-size:1.5em;font-weight:300;font-style:italic;
+    color:#f0f9ff;line-height:1.5;
+    margin-bottom:20px;max-width:800px;letter-spacing:0.2px;
 }
-.metaphor-panel .mp-quote strong { font-weight: 700; color: #67e8f9; }
-.metaphor-panel .mp-body {
-    position: relative; z-index: 1;
-    color: #cbd5e1; font-size: 1.0em; line-height: 1.75;
-    max-width: 800px;
+.metaphor-panel .mp-quote strong{font-weight:700;color:#67e8f9;}
+.metaphor-panel .mp-body{
+    position:relative;z-index:1;
+    color:#cbd5e1;font-size:1.0em;line-height:1.75;max-width:800px;
 }
-.metaphor-panel .mp-body strong { color: #f8fafc; }
-.metaphor-panel .mp-body em { color: #67e8f9; font-style: normal; font-weight: 600; }
-.metaphor-panel .mp-credit {
-    position: relative; z-index: 1;
-    margin-top: 20px; padding-top: 18px;
-    border-top: 1px solid rgba(103,232,249,0.2);
-    color: #94a3b8; font-size: 0.86em;
-    font-weight: 600; letter-spacing: 0.3px;
+.metaphor-panel .mp-body strong{color:#f8fafc;}
+.metaphor-panel .mp-body em{color:#67e8f9;font-style:normal;font-weight:600;}
+.metaphor-panel .mp-credit{
+    position:relative;z-index:1;
+    margin-top:20px;padding-top:18px;
+    border-top:1px solid rgba(103,232,249,0.2);
+    color:#94a3b8;font-size:0.86em;font-weight:600;letter-spacing:0.3px;
 }
 
 /* Feature grid */
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 18px; margin-top: 20px;
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:20px;}
+.feature-card{
+    background:#f8fafc;border-radius:12px;
+    padding:22px 20px;border:1px solid var(--border);
+    transition:all 0.2s;
 }
-.feature-card {
-    background: #f8fafc; border-radius: 12px;
-    padding: 22px 20px; border: 1px solid var(--border);
-    transition: all 0.2s;
+.feature-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 24px rgba(0,0,0,0.08);
+    border-color:var(--cyan);
 }
-.feature-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(0,0,0,0.08);
-    border-color: var(--cyan);
+.feature-card .f-icon{font-size:1.9em;display:block;margin-bottom:10px;line-height:1;}
+.feature-card h4{color:var(--navy);font-size:1.05em;margin-bottom:6px;font-weight:700;}
+.feature-card p{color:var(--muted);font-size:0.9em;margin:0;line-height:1.55;}
+
+/* Downstream tools */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:18px;}
+.tool-card{
+    background:#f8fafc;border:1px solid var(--border);
+    border-left:4px solid var(--cyan);
+    border-radius:12px;padding:20px 22px;transition:all 0.2s;
 }
-.feature-card .f-icon { font-size: 1.9em;
-    display: block; margin-bottom: 10px; line-height: 1; }
-.feature-card h4 { color: var(--navy);
-    font-size: 1.05em; margin-bottom: 6px; font-weight: 700; }
-.feature-card p { color: var(--muted);
-    font-size: 0.9em; margin: 0; line-height: 1.55; }
+.tool-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,0.08);border-color:var(--cyan);}
+.tool-card .tl-icon{font-size:1.8em;line-height:1;display:block;margin-bottom:8px;}
+.tool-card h4{color:var(--navy);font-size:1em;font-weight:700;margin-bottom:6px;}
+.tool-card p{color:var(--muted);font-size:0.88em;line-height:1.55;margin-bottom:10px;}
+.tool-card .tool-cmd{
+    background:var(--navy);color:#67e8f9;
+    font-family:'SF Mono',Monaco,monospace;font-size:0.82em;
+    padding:8px 11px;border-radius:6px;display:block;
+    overflow-x:auto;white-space:pre-wrap;word-break:break-word;border:none;
+}
+.tool-card .tool-link{
+    display:inline-block;margin-top:8px;font-size:0.88em;
+    color:var(--cyan-dark);text-decoration:none;font-weight:700;border:none;
+}
+.tool-card .tool-link:hover{color:#0e7490;}
 
 /* Stat callout */
-.stat-callout {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 14px; margin: 20px 0 10px;
+.stat-callout{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:20px 0 10px;}
+.stat-callout .s{
+    background:linear-gradient(135deg, var(--navy) 0%, #155e75 100%);
+    color:white;padding:18px 14px;border-radius:10px;text-align:center;
 }
-.stat-callout .s {
-    background: linear-gradient(135deg, var(--navy) 0%, #155e75 100%);
-    color: white; padding: 18px 14px; border-radius: 10px; text-align: center;
+.stat-callout .s .s-num{
+    font-size:1.9em;font-weight:800;color:#67e8f9;
+    display:block;line-height:1.1;margin-bottom:4px;
 }
-.stat-callout .s .s-num {
-    font-size: 1.9em; font-weight: 800; color: #67e8f9;
-    display: block; line-height: 1.1; margin-bottom: 4px;
-}
-.stat-callout .s .s-lbl {
-    font-size: 0.78em; color: #94a3b8;
-    text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;
+.stat-callout .s .s-lbl{
+    font-size:0.78em;color:#94a3b8;
+    text-transform:uppercase;letter-spacing:0.5px;font-weight:600;
 }
 
-/* ARGUS panel */
-.argus-panel {
-    background: linear-gradient(135deg, #0a1628 0%, #1e1b4b 60%, #2e1065 100%);
-    color: white; border-radius: 16px; padding: 34px 40px;
-    margin-bottom: 24px; border: 1px solid rgba(212,175,55,0.3);
-    position: relative; overflow: hidden;
-    box-shadow: 0 12px 40px rgba(10,22,40,0.25);
+/* ARGUS panel (cyan frame; the ONLY gold on this page is the footer line) */
+.argus-panel{
+    background:
+        radial-gradient(circle at 20% 30%, rgba(6,182,212,0.14) 0%, transparent 55%),
+        linear-gradient(135deg, #0a1628 0%, #0c4a6e 60%, #155e75 100%);
+    color:white;border-radius:16px;padding:34px 40px;
+    margin-bottom:24px;border:1px solid rgba(103,232,249,0.3);
+    position:relative;overflow:hidden;
+    box-shadow:0 12px 40px rgba(10,22,40,0.25);
 }
-.argus-panel::before {
-    content: ''; position: absolute; inset: 0;
-    background-image: radial-gradient(circle, rgba(212,175,55,0.12) 1px, transparent 1px);
-    background-size: 32px 32px; opacity: 0.5; pointer-events: none;
+.argus-panel::before{
+    content:'';position:absolute;inset:0;
+    background-image:radial-gradient(circle, rgba(103,232,249,0.1) 1px, transparent 1px);
+    background-size:32px 32px;opacity:0.5;pointer-events:none;
 }
-.argus-panel .argus-header {
-    position: relative; z-index: 1;
-    display: flex; align-items: center; gap: 20px;
-    margin-bottom: 20px; padding-bottom: 18px;
-    border-bottom: 2px solid rgba(212,175,55,0.3);
+.argus-panel .argus-header{
+    position:relative;z-index:1;
+    display:flex;align-items:center;gap:20px;
+    margin-bottom:20px;padding-bottom:18px;
+    border-bottom:2px solid rgba(103,232,249,0.3);
 }
-.argus-panel .argus-eye { font-size: 3.2em; line-height: 1;
-    filter: drop-shadow(0 0 16px rgba(212,175,55,0.6)); flex-shrink: 0; }
-.argus-panel .argus-title-block h2 {
-    font-size: 1.8em; font-weight: 900; color: #d4af37;
-    letter-spacing: 2px; margin-bottom: 2px;
-    border: none; padding: 0; display: block;
+.argus-panel .argus-eye{font-size:3.2em;line-height:1;
+    filter:drop-shadow(0 0 16px rgba(6,182,212,0.6));flex-shrink:0;}
+.argus-panel .argus-title-block h2{
+    font-size:1.8em;font-weight:900;color:#67e8f9;
+    letter-spacing:2px;margin-bottom:2px;
+    border:none;padding:0;display:block;
 }
-.argus-panel .argus-title-block .argus-tagline {
-    font-size: 0.92em; color: #cbd5e1;
-    font-weight: 500; letter-spacing: 0.3px;
+.argus-panel .argus-title-block .argus-tagline{
+    font-size:0.92em;color:#cbd5e1;font-weight:500;letter-spacing:0.3px;
 }
-.argus-panel > p {
-    position: relative; z-index: 1;
-    color: #cbd5e1; font-size: 0.98em;
-    line-height: 1.7; margin-bottom: 14px;
+.argus-panel > p{
+    position:relative;z-index:1;
+    color:#cbd5e1;font-size:0.98em;line-height:1.7;margin-bottom:14px;
 }
-.argus-panel > p strong { color: #f8fafc; }
-.argus-grid {
-    position: relative; z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px; margin-top: 22px;
+.argus-panel > p strong{color:#f8fafc;}
+.argus-panel > p em{color:#67e8f9;font-style:normal;font-weight:600;}
+.argus-grid{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:12px;margin-top:22px;
 }
-.pathogen-card {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 12px; padding: 16px 18px;
-    text-decoration: none; color: inherit;
-    transition: all 0.2s; display: flex;
-    flex-direction: column; gap: 8px; position: relative;
+.pathogen-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px;padding:16px 18px;
+    text-decoration:none;color:inherit;
+    transition:all 0.2s;display:flex;
+    flex-direction:column;gap:8px;position:relative;
 }
-.pathogen-card:hover {
-    background: rgba(255,255,255,0.09);
-    border-color: var(--pc, #d4af37);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+.pathogen-card:hover{
+    background:rgba(255,255,255,0.09);
+    border-color:var(--pc,#67e8f9);
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
 }
-.pathogen-card.current {
-    background: rgba(6,182,212,0.18);
-    border-color: rgba(6,182,212,0.6);
-    box-shadow: 0 0 0 1px rgba(6,182,212,0.3) inset;
+.pathogen-card.current{
+    background:rgba(6,182,212,0.18);
+    border-color:rgba(6,182,212,0.6);
+    box-shadow:0 0 0 1px rgba(6,182,212,0.3) inset;
 }
-.pathogen-card .pc-top { display: flex; align-items: center; gap: 10px; }
-.pathogen-card .pc-emoji { font-size: 1.6em; line-height: 1; }
-.pathogen-card .pc-name {
-    font-weight: 900; font-size: 1.05em;
-    letter-spacing: 1px; color: var(--pc, #d4af37);
+.pathogen-card .pc-top{display:flex;align-items:center;gap:10px;}
+.pathogen-card .pc-emoji{font-size:1.6em;line-height:1;}
+.pathogen-card .pc-name{
+    font-weight:900;font-size:1.05em;
+    letter-spacing:1px;color:var(--pc,#67e8f9);
 }
-.pathogen-card .pc-pathogen {
-    font-size: 0.8em; color: #94a3b8;
-    font-style: italic; line-height: 1.3;
+.pathogen-card .pc-pathogen{font-size:0.8em;color:#94a3b8;font-style:italic;line-height:1.3;}
+.pathogen-card .pc-status{
+    display:inline-block;padding:3px 10px;border-radius:12px;
+    font-size:0.68em;font-weight:800;
+    letter-spacing:0.6px;text-transform:uppercase;
+    align-self:flex-start;margin-top:4px;
 }
-.pathogen-card .pc-status {
-    display: inline-block; padding: 3px 10px; border-radius: 12px;
-    font-size: 0.68em; font-weight: 800;
-    letter-spacing: 0.6px; text-transform: uppercase;
-    align-self: flex-start; margin-top: 4px;
-}
-.pc-status.live      { background: #10b981; color: #052e16; }
-.pc-status.progress  { background: #14b8a6; color: #042f2e; }
-.pc-status.planned   { background: rgba(148,163,184,0.25); color: #cbd5e1; }
-
-.argus-footnote {
-    position: relative; z-index: 1;
-    margin-top: 20px; padding-top: 16px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    color: #94a3b8; font-size: 0.88em;
-    font-style: italic; line-height: 1.6;
+.pc-status.live{background:#10b981;color:#052e16;}
+.pc-status.progress{background:#14b8a6;color:#042f2e;}
+.pc-status.planned{background:rgba(148,163,184,0.25);color:#cbd5e1;}
+.argus-footnote{
+    position:relative;z-index:1;
+    margin-top:20px;padding-top:16px;
+    border-top:1px solid rgba(255,255,255,0.1);
+    color:#94a3b8;font-size:0.88em;
+    font-style:italic;line-height:1.6;
 }
 
 /* Roadmap */
-.roadmap-list { list-style: none; margin-left: 0; padding-left: 0; }
-.roadmap-list li {
-    padding: 12px 16px 12px 42px;
-    background: #f8fafc; border-radius: 8px;
-    margin-bottom: 8px; border-left: 4px solid var(--border);
-    font-size: 0.95em; position: relative; color: #475569;
+.roadmap-list{list-style:none;margin-left:0;padding-left:0;}
+.roadmap-list li{
+    padding:12px 16px 12px 42px;
+    background:#f8fafc;border-radius:8px;
+    margin-bottom:8px;border-left:4px solid var(--border);
+    font-size:0.95em;position:relative;color:#475569;
 }
-.roadmap-list li::before {
-    content: '○'; position: absolute; left: 16px; top: 50%;
-    transform: translateY(-50%); color: #cbd5e1;
-    font-weight: 700; font-size: 1.1em;
+.roadmap-list li::before{
+    content:'○';position:absolute;left:16px;top:50%;
+    transform:translateY(-50%);color:#cbd5e1;
+    font-weight:700;font-size:1.1em;
 }
-.roadmap-list li.done { border-left-color: #10b981;
-    background: #f0fdf4; color: #065f46; }
-.roadmap-list li.done::before { content: '✓'; color: #10b981; }
-.roadmap-list li.current { border-left-color: var(--cyan);
-    background: var(--cyan-light); color: var(--cyan-deep); }
-.roadmap-list li.current::before { content: '▶'; color: var(--cyan); }
-.roadmap-list li strong { color: inherit; }
-.roadmap-list li .badge {
-    display: inline-block; padding: 2px 10px; border-radius: 10px;
-    font-size: 0.75em; font-weight: 700;
-    background: rgba(0,0,0,0.06); margin-left: 6px;
+.roadmap-list li.done{border-left-color:#10b981;background:#f0fdf4;color:#065f46;}
+.roadmap-list li.done::before{content:'✓';color:#10b981;}
+.roadmap-list li.current{border-left-color:var(--cyan);background:var(--cyan-light);color:var(--cyan-deep);}
+.roadmap-list li.current::before{content:'▶';color:var(--cyan);}
+.roadmap-list li strong{color:inherit;}
+.roadmap-list li .badge{
+    display:inline-block;padding:2px 10px;border-radius:10px;
+    font-size:0.75em;font-weight:700;
+    background:rgba(0,0,0,0.06);margin-left:6px;
 }
-.roadmap-list li.done .badge { background: #d1fae5; color: #065f46; }
-.roadmap-list li.current .badge { background: #cffafe; color: var(--cyan-deep); }
+.roadmap-list li.done .badge{background:#d1fae5;color:#065f46;}
+.roadmap-list li.current .badge{background:#cffafe;color:var(--cyan-deep);}
 
 /* Methods list */
-.method-list { list-style: none; margin-left: 0; padding-left: 0; }
-.method-list li {
-    padding: 12px 16px; background: #f8fafc;
-    border-radius: 8px; margin-bottom: 8px;
-    border-left: 4px solid var(--cyan); font-size: 0.95em;
+.method-list{list-style:none;margin-left:0;padding-left:0;}
+.method-list li{
+    padding:12px 16px;background:#f8fafc;
+    border-radius:8px;margin-bottom:8px;
+    border-left:4px solid var(--cyan);font-size:0.95em;
 }
-.method-list li strong { color: var(--navy); }
-.method-list li .tool {
-    color: #64748b; font-family: 'SF Mono', Monaco, monospace;
-    font-size: 0.88em; background: white; padding: 1px 6px;
-    border-radius: 4px; border: 1px solid #e2e8f0; margin-left: 6px;
+.method-list li strong{color:var(--navy);}
+.method-list li .tool{
+    color:#64748b;font-family:'SF Mono',Monaco,monospace;
+    font-size:0.88em;background:white;padding:1px 6px;
+    border-radius:4px;border:1px solid #e2e8f0;margin-left:6px;
 }
 
 /* Team */
-.team-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px; margin-top: 14px;
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:14px;}
+.team-card{
+    background:linear-gradient(135deg,#f8fafc 0%,#ffffff 100%);
+    border-radius:12px;padding:24px 22px;
+    border:1px solid var(--border);
+    border-left:5px solid var(--cyan);
 }
-.team-card {
-    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
-    border-radius: 12px; padding: 24px 22px;
-    border: 1px solid var(--border);
-    border-left: 5px solid var(--cyan);
-}
-.team-card .t-name { font-size: 1.15em; font-weight: 800;
-    color: var(--navy); margin-bottom: 4px; }
-.team-card .t-role { font-size: 0.82em; font-weight: 700;
-    color: var(--cyan-dark); text-transform: uppercase;
-    letter-spacing: 0.5px; margin-bottom: 10px; }
-.team-card .t-aff { font-size: 0.9em; color: #475569;
-    line-height: 1.55; margin-bottom: 10px; }
-.team-card .t-links { font-size: 0.88em; }
-.team-card .t-links a { color: var(--cyan-dark);
-    text-decoration: none; font-weight: 600;
-    margin-right: 10px; border: none; }
-.team-card .t-links a:hover { color: #0e7490; }
+.team-card .t-name{font-size:1.15em;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.team-card .t-role{font-size:0.82em;font-weight:700;
+    color:var(--cyan-dark);text-transform:uppercase;
+    letter-spacing:0.5px;margin-bottom:10px;}
+.team-card .t-aff{font-size:0.9em;color:#475569;line-height:1.55;margin-bottom:10px;}
+.team-card .t-links{font-size:0.88em;}
+.team-card .t-links a{color:var(--cyan-dark);
+    text-decoration:none;font-weight:600;
+    margin-right:10px;border:none;}
+.team-card .t-links a:hover{color:#0e7490;}
 
 /* Citation blocks */
-.cite-primary {
-    background: linear-gradient(135deg, #cffafe 0%, #ecfeff 100%);
-    border-left: 6px solid var(--cyan);
-    border-radius: 12px; padding: 22px 26px;
-    margin-bottom: 18px; color: var(--cyan-deep);
+.cite-primary{
+    background:linear-gradient(135deg,#cffafe 0%,#ecfeff 100%);
+    border-left:6px solid var(--cyan);
+    border-radius:12px;padding:22px 26px;
+    margin-bottom:18px;color:var(--cyan-deep);
 }
-.cite-primary .cp-label {
-    font-size: 0.78em; font-weight: 900;
-    color: var(--cyan-dark);
-    text-transform: uppercase; letter-spacing: 1px;
-    margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+.cite-primary .cp-label{
+    font-size:0.78em;font-weight:900;
+    color:var(--cyan-dark);
+    text-transform:uppercase;letter-spacing:1px;
+    margin-bottom:8px;display:flex;align-items:center;gap:8px;
 }
-.cite-primary .cp-text {
-    font-size: 1.0em; color: var(--cyan-deep);
-    line-height: 1.7; margin-bottom: 12px; font-weight: 500;
+.cite-primary .cp-text{
+    font-size:1.0em;color:var(--cyan-deep);
+    line-height:1.7;margin-bottom:12px;font-weight:500;
 }
-.cite-primary .cp-links a {
-    display: inline-block; padding: 8px 16px;
-    background: var(--cyan); color: var(--navy);
-    border-radius: 8px; text-decoration: none;
-    font-weight: 800; font-size: 0.88em;
-    margin-right: 10px; border: none;
+.cite-primary .cp-links a{
+    display:inline-block;padding:8px 16px;
+    background:var(--cyan);color:var(--navy);
+    border-radius:8px;text-decoration:none;
+    font-weight:800;font-size:0.88em;
+    margin-right:10px;border:none;
 }
-.cite-primary .cp-links a.ghost {
-    background: white; color: var(--cyan-dark);
-    border: 2px solid var(--cyan);
+.cite-primary .cp-links a.ghost{
+    background:white;color:var(--cyan-dark);
+    border:2px solid var(--cyan);
 }
-.cite-primary .cp-links a:hover { transform: translateY(-1px); }
-
-.cite-primary.cite-data {
-    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-    border-left-color: #0ea5e9;
-    color: #0c4a6e;
+.cite-primary .cp-links a:hover{transform:translateY(-1px);}
+.cite-primary.cite-data{
+    background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);
+    border-left-color:#0ea5e9;
+    color:#0c4a6e;
 }
-.cite-primary.cite-data .cp-label { color: #0369a1; }
-.cite-primary.cite-data .cp-text  { color: #0c4a6e; }
-.cite-primary.cite-data .cp-links a { background: #0ea5e9; color: white; }
-.cite-primary.cite-data .cp-links a.ghost { color: #0369a1; border-color: #0ea5e9; background: white; }
-
-.cite-note {
-    background: #f8fafc; border-radius: 10px;
-    padding: 18px 22px; border-left: 4px solid #cbd5e1;
-    color: #475569; font-size: 0.94em; line-height: 1.7;
+.cite-primary.cite-data .cp-label{color:#0369a1;}
+.cite-primary.cite-data .cp-text{color:#0c4a6e;}
+.cite-primary.cite-data .cp-links a{background:#0ea5e9;color:white;}
+.cite-primary.cite-data .cp-links a.ghost{color:#0369a1;border-color:#0ea5e9;background:white;}
+.cite-note{
+    background:#f8fafc;border-radius:10px;
+    padding:18px 22px;border-left:4px solid #cbd5e1;
+    color:#475569;font-size:0.94em;line-height:1.7;
 }
-.cite-note strong { color: var(--navy); }
-.cite-note code {
-    background: white; padding: 2px 7px; border-radius: 4px;
-    font-family: 'SF Mono', Monaco, monospace;
-    font-size: 0.85em; border: 1px solid #e2e8f0;
+.cite-note strong{color:var(--navy);}
+.cite-note code{
+    background:white;padding:2px 7px;border-radius:4px;
+    font-family:'SF Mono',Monaco,monospace;
+    font-size:0.85em;border:1px solid #e2e8f0;
 }
-.cite-note a {
-    color: var(--cyan-dark); text-decoration: none;
-    font-weight: 700; border-bottom: 1px dotted var(--cyan-dark);
+.cite-note a{
+    color:var(--cyan-dark);text-decoration:none;
+    font-weight:700;border-bottom:1px dotted var(--cyan-dark);
 }
 
 /* Acknowledgement */
-.ack-block {
-    background: linear-gradient(135deg, #cffafe 0%, #ecfeff 100%);
-    border-left: 6px solid var(--cyan);
-    border-radius: 12px; padding: 22px 26px; color: var(--cyan-deep);
+.ack-block{
+    background:linear-gradient(135deg,#cffafe 0%,#ecfeff 100%);
+    border-left:6px solid var(--cyan);
+    border-radius:12px;padding:22px 26px;color:var(--cyan-deep);
 }
-.ack-block h3 { color: var(--cyan-dark);
-    margin: 0 0 12px; font-size: 1.1em; }
-.ack-block p { color: #155e75; font-size: 0.94em;
-    margin-bottom: 10px; line-height: 1.7; }
-.ack-block ul { color: #155e75; margin: 8px 0 4px 22px; }
-.ack-block li { margin-bottom: 6px; font-size: 0.94em; }
-.ack-block code { background: rgba(255,255,255,0.7); border: none; }
+.ack-block h3{color:var(--cyan-dark);margin:0 0 12px;font-size:1.1em;}
+.ack-block p{color:#155e75;font-size:0.94em;margin-bottom:10px;line-height:1.7;}
+.ack-block ul{color:#155e75;margin:8px 0 4px 22px;}
+.ack-block li{margin-bottom:6px;font-size:0.94em;}
+.ack-block code{background:rgba(255,255,255,0.7);border:none;}
 
 /* Contact */
-.contact-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
-.contact-btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 22px; border-radius: 10px;
-    text-decoration: none; font-size: 0.94em;
-    font-weight: 700; transition: all 0.15s; border: none;
+.contact-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;}
+.contact-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:10px;
+    text-decoration:none;font-size:0.94em;
+    font-weight:700;transition:all 0.15s;border:none;
 }
-.contact-btn.primary { background: var(--navy); color: #67e8f9; }
-.contact-btn.primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(10,22,40,0.3);
-}
-.contact-btn.secondary {
-    background: white; color: var(--navy);
-    border: 2px solid var(--border);
-}
-.contact-btn.secondary:hover {
-    border-color: var(--cyan); color: var(--cyan-dark);
-}
+.contact-btn.primary{background:var(--navy);color:#67e8f9;}
+.contact-btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(10,22,40,0.3);}
+.contact-btn.secondary{background:white;color:var(--navy);border:2px solid var(--border);}
+.contact-btn.secondary:hover{border-color:var(--cyan);color:var(--cyan-dark);}
 
 /* Support */
-.support-section {
-    background: linear-gradient(135deg, #0a1628 0%, #0c4a6e 100%);
-    color: white; border-radius: 14px; padding: 32px 36px;
-    margin-bottom: 24px;
-    border: 1px solid rgba(103,232,249,0.25);
-    position: relative; overflow: hidden;
+.support-section{
+    background:linear-gradient(135deg,#0a1628 0%,#0c4a6e 100%);
+    color:white;border-radius:14px;padding:32px 36px;
+    margin-bottom:24px;
+    border:1px solid rgba(103,232,249,0.25);
+    position:relative;overflow:hidden;
 }
-.support-section::before {
-    content: ''; position: absolute; inset: 0;
-    background-image: radial-gradient(circle, rgba(103,232,249,0.1) 1px, transparent 1px);
-    background-size: 30px 30px; opacity: 0.4; pointer-events: none;
+.support-section::before{
+    content:'';position:absolute;inset:0;
+    background-image:radial-gradient(circle, rgba(103,232,249,0.1) 1px, transparent 1px);
+    background-size:30px 30px;opacity:0.4;pointer-events:none;
 }
-.support-section h2 {
-    color: #67e8f9;
-    border-bottom-color: rgba(103,232,249,0.3);
-    position: relative; z-index: 1;
+.support-section h2{
+    color:#67e8f9;
+    border-bottom-color:rgba(103,232,249,0.3);
+    position:relative;z-index:1;
 }
-.support-section > p {
-    color: #cbd5e1; font-size: 1.05em;
-    line-height: 1.75; position: relative; z-index: 1;
+.support-section > p{
+    color:#cbd5e1;font-size:1.05em;
+    line-height:1.75;position:relative;z-index:1;
 }
-.support-section strong { color: #f8fafc; }
-.support-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px; margin-top: 22px;
-    position: relative; z-index: 1;
+.support-section strong{color:#f8fafc;}
+.support-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px;margin-top:22px;position:relative;z-index:1;
 }
-.support-card {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 12px; padding: 20px 22px;
+.support-card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px;padding:20px 22px;
 }
-.support-card .icon { font-size: 2em; margin-bottom: 8px; }
-.support-card .title {
-    font-weight: 800; font-size: 1.05em;
-    margin-bottom: 6px; color: #67e8f9;
+.support-card .icon{font-size:2em;margin-bottom:8px;}
+.support-card .title{font-weight:800;font-size:1.05em;margin-bottom:6px;color:#67e8f9;}
+.support-card p{font-size:0.9em;color:#cbd5e1;line-height:1.55;margin-bottom:14px;}
+.support-card a{
+    display:inline-block;padding:8px 16px;
+    background:var(--cyan);color:var(--navy);
+    border-radius:8px;text-decoration:none;
+    font-weight:800;font-size:0.88em;border:none;
 }
-.support-card p {
-    font-size: 0.9em; color: #cbd5e1;
-    line-height: 1.55; margin-bottom: 14px;
-}
-.support-card a {
-    display: inline-block; padding: 8px 16px;
-    background: var(--cyan); color: var(--navy);
-    border-radius: 8px; text-decoration: none;
-    font-weight: 800; font-size: 0.88em; border: none;
-}
-.support-card a.ghost {
-    background: rgba(255,255,255,0.08); color: white;
-    border: 1px solid rgba(255,255,255,0.2);
+.support-card a.ghost{
+    background:rgba(255,255,255,0.08);color:white;
+    border:1px solid rgba(255,255,255,0.2);
 }
 
-/* Footer */
-.argus-footer {
-    background: var(--navy); color: #94a3b8;
-    padding: 40px 32px; text-align: center;
-    font-size: 0.88em; margin-top: 40px;
-    border-top: 2px solid #06b6d433;
+@media (max-width:900px){
+    main{padding:30px 20px 40px;}
+    .about-section{padding:26px 22px;}
+    .support-section{padding:24px 22px;}
+    .argus-panel{padding:26px 22px;}
+    .argus-panel .argus-header{flex-direction:column;align-items:flex-start;gap:12px;}
+    .metaphor-panel{padding:28px 24px;}
+    .metaphor-panel .mp-quote{font-size:1.2em;}
 }
-.argus-footer .footer-line { margin: 8px 0; }
-.argus-footer a { color: var(--gold); text-decoration: none; font-weight: 600; }
-.argus-footer a:hover { text-decoration: underline; }
-.argus-footer .full-name {
-    color: #cbd5e1; font-size: 1em;
-    letter-spacing: 0.2px; margin-bottom: 14px;
-}
-.argus-footer .full-name strong { color: var(--gold); }
-
-@media (max-width: 900px) {
-    .argus-nav { flex-direction: column; align-items: flex-start; gap: 12px; }
-    .argus-nav .brand-tagline { max-width: 100%; }
-    .argus-nav .brand-emoji { font-size: 3.6em; }
-    .argus-nav .brand-name { font-size: 2.2em; }
-    .about-hero { padding: 50px 20px 40px; }
-    .about-hero h1 { font-size: 2.2em; }
-    main { padding: 30px 20px 40px; }
-    .about-section { padding: 26px 22px; }
-    .support-section { padding: 24px 22px; }
-    .argus-panel { padding: 26px 22px; }
-    .argus-panel .argus-header { flex-direction: column; align-items: flex-start; gap: 12px; }
-    .metaphor-panel { padding: 28px 24px; }
-    .metaphor-panel .mp-quote { font-size: 1.2em; }
-}
-@media (max-width: 700px) {
-    .argus-nav { padding: 14px 16px; }
-    .about-section h2 { font-size: 1.3em; }
-    .quote-banner { padding: 40px 20px 32px; }
-    .quote-banner .quote-text { font-size: 1.05em; }
-    .quote-banner .quote-inner { min-height: 130px; }
+@media (max-width:700px){
+    .about-hero{padding:50px 20px 40px;}
+    .about-hero h1{font-size:2.2em;}
+    .about-section h2{font-size:1.3em;}
+    .quote-banner{padding:40px 20px 32px;}
+    .quote-banner .quote-text{font-size:1.05em;}
+    .quote-banner .quote-inner{min-height:130px;}
 }
 
 </style>
@@ -608,10 +616,26 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
         <span class="brand-emoji">💧</span>
         <span class="brand-text">
             <span class="brand-name">PSEUDA</span>
-            <span class="brand-tagline">Pseudomonas Unified Database for Analysis</span>
+            <span class="brand-tagline">Pseudomonas aeruginosa Surveillance, Epidemiology &amp; Unified Data Atlas</span>
         </span>
     </a>
-    <div class="links"><a href="index.html">Home</a><a href="pages/mlst.html">MLST</a><a href="pages/past.html">PAST</a><a href="pages/master.html">MASTER</a><a href="pages/amr.html">AMR</a><a href="pages/vir.html">Virulence</a><a href="geography.html">Geography</a><a href="statistics.html">Statistics</a><a href="downloads.html">Downloads</a><a href="manual.html">CLI Manual</a><a href="about.html" class="active">About</a></div>
+    <div class="links">
+        <a href="index.html">Home</a>
+        <a href="pages/mlst.html">MLST</a>
+        <a href="pages/past.html">PAST</a>
+        <a href="pages/master.html">MASTER</a>
+        <a href="pages/amr.html">AMR</a>
+        <a href="pages/vir.html">Virulence</a>
+        <a href="pages/plasmid.html">Plasmids</a>
+        <a href="trends.html">Trends</a>
+        <a href="compare.html">Compare</a>
+        <a href="geography.html">Geography</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="lineages.html">Lineages</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="manual.html">CLI Manual</a>
+        <a href="about.html" class="active">About</a>
+    </div>
 </nav>
 
 <header class="about-hero">
@@ -632,7 +656,7 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
     </div>
 </header>
 
-<!-- ═══════════ ROTATING QUOTE ═══════════ -->
+<!-- ============ ROTATING QUOTE ============ -->
 <section class="quote-banner" id="quote-banner">
     <div class="quote-inner">
         <span class="quote-mark">"</span>
@@ -644,11 +668,11 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
 
 <main>
 
-    <!-- ═══════════ WHAT ═══════════ -->
+    <!-- ============ WHAT ============ -->
     <section class="about-section">
         <h2>💧 What is PSEUDA?</h2>
         <p class="lead">
-            <strong>PSEUDA</strong> (Pseudomonas Unified Database for Analysis)
+            <strong>PSEUDA</strong> (Pseudomonas aeruginosa Surveillance, Epidemiology &amp; Unified Data Atlas)
             is a comprehensive genomic resource that integrates typing, serotype,
             resistance, virulence, and epidemiological metadata for publicly
             available <em>Pseudomonas aeruginosa</em> genomes into a single,
@@ -675,7 +699,7 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
         </div>
     </section>
 
-    <!-- ═══════════ THE COLOUR METAPHOR ═══════════ -->
+    <!-- ============ THE COLOUR METAPHOR ============ -->
     <div class="metaphor-panel">
         <div class="mp-eyebrow">💧 The name</div>
         <div class="mp-quote">
@@ -707,7 +731,7 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
         <div class="mp-credit">— Cyan, from pyocyanin, from the pus of 1860s wound dressings, from the pathogen itself.</div>
     </div>
 
-    <!-- ═══════════ WHY ═══════════ -->
+    <!-- ============ WHY ============ -->
     <section class="about-section">
         <h2>🎯 Why PSEUDA?</h2>
         <p>
@@ -815,7 +839,25 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
         </p>
     </section>
 
-    <!-- ═══════════ ARGUS FAMILY ═══════════ -->
+    <!-- ============ DOWNSTREAM TOOLS ============ -->
+    <section class="about-section" id="downstream">
+        <h2>🧰 Downstream tools</h2>
+        <p class="lead">
+            PSEUDA's output is a plain accession list — the one file every
+            downstream tool consumes. Here is how that list plugs into the rest
+            of the workflow, from raw reads to your analysis environment.
+        </p>
+        <div class="tool-grid"><div class="tool-card"><span class="tl-icon">💾</span><h4>NCBI Datasets CLI</h4><p>Turn the accession list into genome files on disk — assemblies straight from NCBI.</p><code class="tool-cmd">datasets download genome accession --inputfile st235_blood.txt --filename st235_blood.zip</code></div><div class="tool-card"><span class="tl-icon">🌊</span><h4>fastq-dl</h4><p>Pull the raw sequencing reads behind each accession from the SRA, ready for typing or qc.</p><code class="tool-cmd">fastq-dl --accession-list st235_blood.txt --outdir reads/</code></div><div class="tool-card"><span class="tl-icon">⚡</span><h4>SRA Toolkit</h4><p>The classic route to FASTQs: prefetch the runs, then extract with fasterq-dump.</p><code class="tool-cmd">prefetch --option-file st235_blood.txt</code></div><div class="tool-card"><span class="tl-icon">🧬</span><h4>PseudoScope</h4><p>Re-type the downloaded assemblies with the same pipeline that built PSEUDA — MLST, PAST serotyping, AMR and virulence.</p><a class="tool-link" href="https://github.com/bbeckley-hub/pseudoscope" target="_blank">PseudoScope on GitHub →</a></div><div class="tool-card"><span class="tl-icon">🖥️</span><h4>pseuda CLI</h4><p>Run the exact same queries from your terminal — see the CLI Manual for the full flag reference.</p><code class="tool-cmd">pseuda --st 235 --source blood -o st235_blood.txt</code></div><div class="tool-card"><span class="tl-icon">🐍</span><h4>pandas / R</h4><p>The TSV exports load straight into your analysis environment — no scraping, no cleaning.</p><code class="tool-cmd">pd.read_csv("st235_results.tsv", sep="\t")</code></div></div>
+        <p style="margin-top:18px;">
+            Going cross-species? <a href="https://github.com/bbeckley-hub/argus-cli" target="_blank">ARGUS-CLI</a>
+            queries accessions across the whole ESKAPEE panel with the same
+            accession-first philosophy, and the
+            <a href="manual.html">CLI Manual</a> documents every
+            <code>pseuda</code> flag in depth.
+        </p>
+    </section>
+
+    <!-- ============ ARGUS FAMILY ============ -->
     <div class="argus-panel">
         <div class="argus-header">
             <span class="argus-eye">👁️</span>
@@ -840,13 +882,13 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
         <div class="argus-grid"><a class="pathogen-card" style="--pc: #3b82f6;" href="https://saurus-db.org/"><div class="pc-top"><span class="pc-emoji">🦖</span><span class="pc-name">SAURUS</span></div><div class="pc-pathogen">S. aureus</div><span class="pc-status live">LIVE</span></a>
 <a class="pathogen-card" style="--pc: #7c3aed;" href="https://bbeckley-hub.github.io/eclipse/"><div class="pc-top"><span class="pc-emoji">🌑</span><span class="pc-name">ECLIPSE</span></div><div class="pc-pathogen">E. coli</div><span class="pc-status live">LIVE</span></a>
 <a class="pathogen-card" style="--pc: #0d9488;" href="https://bbeckley-hub.github.io/abyss/"><div class="pc-top"><span class="pc-emoji">🌊</span><span class="pc-name">ABYSS</span></div><div class="pc-pathogen">A. baumannii</div><span class="pc-status live">LIVE</span></a>
-<div class="pathogen-card" style="--pc: #dc2626;"><div class="pc-top"><span class="pc-emoji">🏆</span><span class="pc-name">KLEOS</span></div><div class="pc-pathogen">K. pneumoniae</div><span class="pc-status planned">PLANNED</span></div>
+<div class="pathogen-card" style="--pc: #ef4444;"><div class="pc-top"><span class="pc-emoji">🏆</span><span class="pc-name">KLEOS</span></div><div class="pc-pathogen">K. pneumoniae</div><span class="pc-status planned">PLANNED</span></div>
 <a class="pathogen-card current" style="--pc: #06b6d4;" href="index.html"><div class="pc-top"><span class="pc-emoji">💧</span><span class="pc-name">PSEUDA</span></div><div class="pc-pathogen">P. aeruginosa</div><span class="pc-status live">LIVE</span></a>
 <div class="pathogen-card" style="--pc: #f59e0b;"><div class="pc-top"><span class="pc-emoji">👑</span><span class="pc-name">EMPIRE</span></div><div class="pc-pathogen">E. faecium</div><span class="pc-status planned">PLANNED</span></div>
 <div class="pathogen-card" style="--pc: #475569;"><div class="pc-top"><span class="pc-emoji">🌀</span><span class="pc-name">ENTROPY</span></div><div class="pc-pathogen">Enterobacter</div><span class="pc-status planned">PLANNED</span></div>
         </div>
         <p class="argus-footnote">
-            Status as of 2026-11-20. SAURUS, ECLIPSE, ABYSS, and PSEUDA are all
+            Status as of the current release. SAURUS, ECLIPSE, ABYSS, and PSEUDA are all
             live. PSEUDA is the first resource to use a dual-typing model
             (MLST + O-antigen serotype) as the primary axis of analysis. The
             remaining pathogens are on the roadmap and will ship as their
@@ -854,7 +896,7 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
         </p>
     </div>
 
-    <!-- ═══════════ ROADMAP ═══════════ -->
+    <!-- ============ ROADMAP ============ -->
     <section class="about-section">
         <h2>🗺️ Roadmap</h2>
         <p>
@@ -870,23 +912,26 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
                 59,404 accessions indexed with country, source, host, year, CheckM,
                 BUSCO, GC%, N50, sequencing platform, and dual GCA/GCF accessions
                 from NCBI BioSample. Pilot batch of 999 genomes typed for MLST and
-                PAST serotyping. Five core pages live: MLST, PAST, Geography,
-                Statistics, Downloads. PseudoScope v1.3.0 pipeline wraps Pasteur
-                MLST, PAST O-serotyping, AMRFinderPlus, and ABRicate.
+                PAST serotyping. Twelve core pages live — MLST, PAST, MASTER, AMR,
+                Virulence, Plasmids, Trends, Compare, Geography, Statistics,
+                Lineages and Downloads — plus the CLI Manual.
+                PseudoScope v1.3.0 pipeline wraps Pasteur MLST, PAST O-serotyping,
+                AMRFinderPlus, and ABRicate.
             </li>
             <li class="current">
                 <strong>v0.2 — Full typing layer</strong>
                 <span class="badge">IN PROGRESS</span><br>
                 Extend MLST, PAST, AMR, and Virulence annotations from the pilot
-                batch to the full 59,404-genome catalogue. Batch PseudoScope runs
-                via PBS array on the ZUPUTO cluster, then re-merge and regenerate.
+                batch to the full 59,404-genome catalogue. The AMR, virulence and
+                plasmid modules already cover roughly 29,800 genomes each; batch
+                PseudoScope runs via PBS array on the ZUPUTO cluster close the
+                gap, then re-merge and regenerate.
             </li>
             <li>
                 <strong>v0.3 — Lineages and gene pages</strong><br>
                 Dedicated lineage catalogue page (MDR clone deep-dives: ST235,
-                ST111, ST175, ST244, ST253). Dedicated manual page with per-module
-                worked examples. Additional AMR gene families (AAC, ANT, APH
-                aminoglycoside variants tracked individually).
+                ST111, ST175, ST244, ST253). Additional AMR gene families (AAC,
+                ANT, APH aminoglycoside variants tracked individually).
             </li>
             <li>
                 <strong>v1.0 — Full resource</strong><br>
@@ -896,7 +941,7 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
         </ul>
     </section>
 
-    <!-- ═══════════ DATA SOURCES ═══════════ -->
+    <!-- ============ DATA SOURCES ============ -->
     <section class="about-section">
         <h2>📦 Data sources</h2>
         <p>PSEUDA combines three publicly available resources into a single integrated view:</p>
@@ -937,7 +982,7 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
         </p>
     </section>
 
-    <!-- ═══════════ METHODS ═══════════ -->
+    <!-- ============ METHODS ============ -->
     <section class="about-section">
         <h2>⚙️ Methods &amp; tools</h2>
         <p>
@@ -985,7 +1030,7 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
         </p>
     </section>
 
-    <!-- ═══════════ TEAM ═══════════ -->
+    <!-- ============ TEAM ============ -->
     <section class="about-section">
         <h2>👥 The team</h2>
         <div class="team-grid">
@@ -1022,7 +1067,7 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
         </p>
     </section>
 
-    <!-- ═══════════ SUPPORT ═══════════ -->
+    <!-- ============ SUPPORT ============ -->
     <section class="support-section">
         <h2 style="display:flex;align-items:center;gap:12px;border-bottom:3px solid rgba(103,232,249,0.3);padding-bottom:12px;margin-bottom:18px;font-size:1.55em;font-weight:800;">⭐ Support PSEUDA</h2>
         <p>
@@ -1055,7 +1100,7 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
         </div>
     </section>
 
-    <!-- ═══════════ CITATION ═══════════ -->
+    <!-- ============ CITATION ============ -->
     <section class="about-section" id="citation">
         <h2>📚 Citation</h2>
 
@@ -1140,7 +1185,7 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
         </div>
     </section>
 
-    <!-- ═══════════ ACKNOWLEDGEMENTS ═══════════ -->
+    <!-- ============ ACKNOWLEDGEMENTS ============ -->
     <section class="about-section" style="padding:0;border:none;box-shadow:none;background:transparent;">
         <div class="ack-block">
             <h3>🙏 Acknowledgements</h3>
@@ -1151,7 +1196,7 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
             </p>
             <ul>
                 <li><strong>Torsten Seemann</strong> for <code>mlst</code> and <code>ABRicate</code></li>
-                <li><strong> Robert Petit III & CGE</strong> for the O-antigen serotyping reference</li>
+                <li><strong>Robert Petit III &amp; CGE</strong> for the O-antigen serotyping reference</li>
                 <li><strong>NCBI</strong> for the <code>datasets</code> CLI,
                     <code>AMRFinderPlus</code>, and the Assembly and BioSample databases</li>
                 <li><strong>PubMLST &amp; the Pasteur MLST team</strong> for allele and ST reference databases</li>
@@ -1163,7 +1208,7 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
         </div>
     </section>
 
-    <!-- ═══════════ CONTACT ═══════════ -->
+    <!-- ============ CONTACT ============ -->
     <section class="about-section">
         <h2>📬 Contact &amp; contribute</h2>
         <p>
@@ -1190,18 +1235,53 @@ main { max-width: 980px; margin: 0 auto; padding: 50px 32px 60px; }
 </main>
 
 <footer class="argus-footer">
-    <div class="footer-line full-name">
-        <strong>PSEUDA</strong> — Pseudomonas Unified Database for Analysis
+  <div class="sf-wrap">
+    <div class="sf-grid">
+      <div class="sf-col">
+        <div class="sf-logo">PSEUDA</div>
+        <div class="sf-fullname">Pseudomonas aeruginosa Surveillance, Epidemiology &amp; Unified Data Atlas</div>
+        <p class="sf-mission">Publicly sequenced <em>Pseudomonas aeruginosa</em> genomes — MLST, AMR, virulence and plasmid typing layers, queryable from your browser or terminal.</p>
+        <p class="sf-affil">Brown Beckley · University of Ghana Medical School<br>Department of Medical Biochemistry, Accra, Ghana</p>
+        <a class="sf-star" href="https://github.com/bbeckley-hub/pseuda">⭐ Star the PSEUDA repo</a>
+        <div class="sf-argus">Part of the ARGUS family of bacterial surveillance databases</div>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Tools &amp; Pipelines</div>
+        <ul>
+          <li><a href="https://github.com/bbeckley-hub/pseudoscope">PseudoScope</a> — HPC typing pipeline</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-cli">ARGUS-CLI</a> — ESKAPEE-wide accessions</li>
+          <li><a href="https://github.com/bbeckley-hub/acinetoscope">AcinetoScope</a> — <em>A. baumannii</em> typing</li>
+          <li><a href="https://github.com/bbeckley-hub/staphscope-typing-tool">StaphScope</a> — <em>S. aureus</em> typing</li>
+          <li><a href="https://github.com/bbeckley-hub/EcoliTyper">EcoliTyper</a> — <em>E. coli</em> typing</li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Data Sources &amp; Schema</div>
+        <ul>
+          <li><a href="https://pubmlst.org/organisms/pseudomonas-aeruginosa">PubMLST</a> — Pasteur MLST scheme</li>
+          <li><a href="https://www.ncbi.nlm.nih.gov/genbank/">NCBI GenBank/RefSeq</a> — assemblies &amp; metadata</li>
+          <li>PseudoScope — ST calls &amp; confidence</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-data">argus-data</a> — data bundle</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-code">argus-code</a> — pipeline &amp; site generators</li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Cite &amp; Contact</div>
+        <ul>
+          <li><a href="mailto:brownbeckley94@gmail.com">brownbeckley94@gmail.com</a></li>
+          <li><a href="https://github.com/bbeckley-hub/pseuda/issues">Report an issue</a></li>
+          <li><a href="manual.html">CLI manual</a> · <a href="about.html">About</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-line">
-        Part of the <strong style="color:#d4af37;">ARGUS</strong> family ·
-        University of Ghana Medical School · MIT License
+    <div class="sf-band"><strong>Acknowledgements</strong> — The authors wish to acknowledge the University of Ghana for providing the computing resource for this work. Typing was performed on the <a href="https://www.waccbip.org/research/scientific-technology-systems/high-performance-computing">WACCBIP High-Performance Computing facility (cluster Zuputo)</a>. Genome assemblies and metadata were retrieved from NCBI (GenBank/RefSeq).</div>
+    <div class="sf-band"><strong>Funding</strong> — PSEUDA is an independent, unfunded project, developed and maintained by a single author.</div>
+    <div class="sf-bottom">
+      <span class="sf-legal">© 2026 Brown Beckley · <a href="https://github.com/bbeckley-hub/pseuda/blob/main/LICENSE">MIT License</a></span>
+      <span class="sf-legal">Updated <span id="generated-at"></span></span>
+      <span class="sf-legal">Web figures may differ slightly from the shipped data bundle.</span>
     </div>
-    <div class="footer-line">
-        <a href="https://github.com/bbeckley-hub/pseuda">GitHub</a> ·
-        <a href="mailto:brownbeckley94@gmail.com">Contact</a> ·
-        Updated 2026-11-20
-    </div>
+  </div>
 </footer>
 
 <script>

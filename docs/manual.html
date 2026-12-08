@@ -3,51 +3,312 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manual — PSEUDA</title>
+<title>CLI Manual — PSEUDA</title>
+<meta name="description" content="Complete user manual for the PSEUDA command-line interface — query Pseudomonas aeruginosa genomes from your terminal.">
 <style>
-:root{--gold:#d4af37;--navy:#0a1628;--cyan:#06b6d4;--cyan-dark:#0891b2;--cyan-deep:#155e75;--cyan-light:#cffafe;--cyan-bg:#ecfeff;--bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;}
+
+:root{--navy:#0a1628;--accent:#06b6d4;--accent-dark:#0e7490;--bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;}
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;}
-.argus-nav{background:var(--navy);color:#fff;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 2px 12px rgba(0,0,0,.15);position:sticky;top:0;z-index:100;border-bottom:2px solid rgba(6,182,212,.3);}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;}
+
+/* ── Nav (canonical, matches the ARGUS family) ── */
+.argus-nav{background:var(--navy);color:#fff;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 2px 12px rgba(0,0,0,.15);position:sticky;top:0;z-index:100;border-bottom:2px solid #06b6d444;}
 .argus-nav .brand{display:flex;align-items:center;gap:20px;text-decoration:none;flex-shrink:0;}
 .argus-nav .brand-emoji{font-size:5.6em;line-height:1;filter:drop-shadow(0 0 14px #06b6d4aa);flex-shrink:0;}
 .argus-nav .brand-text{display:flex;flex-direction:column;gap:3px;}
-.argus-nav .brand-name{font-weight:900;font-size:3.45em;letter-spacing:2px;color:var(--gold);line-height:1;}
+.argus-nav .brand-name{font-weight:900;font-size:3.45em;letter-spacing:2px;color:var(--accent);line-height:1;}
 .argus-nav .brand-tagline{font-size:1em;font-weight:400;color:#94a3b8;line-height:1.15;max-width:520px;}
 .argus-nav .links{display:flex;gap:3px;align-items:center;flex-wrap:wrap;}
 .argus-nav .links a{color:#cbd5e1;text-decoration:none;padding:7px 12px;border-radius:6px;font-size:.84em;font-weight:500;transition:all .15s;white-space:nowrap;}
 .argus-nav .links a:hover{background:rgba(255,255,255,.08);color:#fff;}
-.argus-nav .links a.active{background:#dc2626;color:#0a1628;font-weight:700;box-shadow:0 3px 10px rgba(220,38,38,.5);}
-/* fix_navs.py canonical nav (matches generate_about.py) */
-.argus-nav { background: #0a1628; color: white; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid rgba(6,182,212,0.3); }
-.argus-nav .brand { display: flex; align-items: center; gap: 20px; text-decoration: none; flex-shrink: 0; }
-.argus-nav .brand-emoji { font-size: 5.6em; line-height: 1; filter: drop-shadow(0 0 14px #06b6d4aa); flex-shrink: 0; }
-.argus-nav .brand-text { display: flex; flex-direction: column; gap: 3px; }
-.argus-nav .brand-name { font-weight: 900; font-size: 3.45em; letter-spacing: 2px; color: #d4af37; line-height: 1; }
-.argus-nav .brand-tagline { font-size: 1.0em; font-weight: 400; color: #94a3b8; line-height: 1.15; max-width: 520px; }
-.argus-nav .links { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
-.argus-nav .links a { color: #cbd5e1; text-decoration: none; padding: 7px 12px; border-radius: 6px; font-size: 0.84em; font-weight: 500; transition: all 0.15s; white-space: nowrap; }
-.argus-nav .links a:hover { background: rgba(255,255,255,0.08); color: white; }
-.argus-nav .links a.active { background: #dc2626; color: #0a1628; font-weight: 700; box-shadow: 0 3px 10px rgba(220,38,38,0.5); }
-@media (max-width: 900px) { .argus-nav { flex-direction: column; align-items: flex-start; gap: 12px; } .argus-nav .brand-tagline { max-width: 100%; } .argus-nav .brand-emoji { font-size: 3.6em; } .argus-nav .brand-name { font-size: 2.2em; } }
-@media (max-width: 700px) { .argus-nav { padding: 14px 16px; } }
+.argus-nav .links a.active{background:var(--accent);color:#fff;font-weight:700;box-shadow:0 3px 10px #06b6d466;}
 
-.page-header{background:radial-gradient(circle at 20% 25%,rgba(6,182,212,.15) 0%,transparent 55%),linear-gradient(135deg,var(--navy) 0%,#0c4a6e 55%,#155e75 100%);color:#fff;padding:40px 32px 32px;}
-.page-header h1{font-size:2.2em;margin-bottom:6px;font-weight:900;}
-.page-header .subtitle{color:#a5f3fc;font-size:1.05em;}
-main{max-width:900px;margin:0 auto;padding:60px 32px;}
-.coming-soon{background:var(--card);border-radius:14px;padding:60px 40px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);text-align:center;}
-.coming-soon .icon{font-size:5em;margin-bottom:20px;}
-.coming-soon h2{color:var(--navy);font-size:1.6em;margin-bottom:12px;border:none;padding:0;display:block;}
-.coming-soon p{color:#475569;font-size:1em;line-height:1.75;margin-bottom:14px;max-width:600px;margin-left:auto;margin-right:auto;}
-.coming-soon a{color:var(--cyan-dark);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--cyan-dark);}
-.argus-footer{background:var(--navy);color:#94a3b8;padding:32px;text-align:center;font-size:.88em;margin-top:60px;border-top:2px solid #06b6d433;}
-.argus-footer a{color:var(--gold);text-decoration:none;}
-.argus-footer .footer-line{margin:6px 0;}
-.argus-footer .full-name{color:#cbd5e1;font-size:.95em;}
-.argus-footer .full-name strong{color:var(--gold);}
-@media (max-width:900px){.argus-nav{flex-direction:column;align-items:flex-start;gap:12px;}.argus-nav .brand-emoji{font-size:3.6em;}.argus-nav .brand-name{font-size:2.2em;}}
-@media (max-width:700px){.page-header{padding:28px 20px 24px;}main{padding:30px 20px 40px;}.coming-soon{padding:40px 24px;}}
+.page-header{background:radial-gradient(circle at 20% 25%,#06b6d426 0%,transparent 55%),radial-gradient(circle at 80% 75%,rgba(14,116,144,.12) 0%,transparent 50%),linear-gradient(135deg,var(--navy) 0%,#0c4a6e 55%,#155e75 100%);color:#fff;padding:44px 32px 36px;position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.08) 1px,transparent 1px);background-size:36px 36px;opacity:.6;pointer-events:none;}
+.page-header .inner{position:relative;z-index:1;max-width:1400px;}
+.page-header .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78em;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#67e8f9;padding:5px 14px;border-radius:20px;background:#06b6d422;border:1px solid #06b6d444;margin-bottom:12px;}
+.page-header h1{font-size:2.6em;margin-bottom:6px;font-weight:900;letter-spacing:-.5px;line-height:1.1;}
+.page-header .subtitle{color:#cbd5e1;font-size:1.05em;margin-bottom:26px;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;max-width:1400px;}
+.stat-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 16px;backdrop-filter:blur(8px);transition:all .2s;}
+.stat-card:hover{background:rgba(255,255,255,.09);border-color:#06b6d466;transform:translateY(-2px);}
+.stat-card.highlight{background:#06b6d433;border-color:#06b6d488;}
+.stat-card .value{font-size:1.65em;font-weight:900;color:#67e8f9;line-height:1.1;letter-spacing:-.5px;}
+.stat-card.highlight .value{color:#f0fdff;}
+.stat-card .label{font-size:.74em;color:#cbd5e1;text-transform:uppercase;letter-spacing:.6px;margin-top:4px;font-weight:600;}
+
+main{max-width:1400px;margin:0 auto;padding:28px 32px 60px;}
+
+/* ── How-to (first-timer panel) ── */
+.howto{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.04);overflow:hidden;}
+.howto summary{cursor:pointer;padding:13px 20px;font-weight:700;font-size:.95em;color:var(--text);user-select:none;list-style:none;display:flex;align-items:center;gap:8px;}
+.howto summary::-webkit-details-marker{display:none;}
+.howto summary::after{content:'▸';margin-left:auto;color:var(--muted);transition:transform .15s;font-size:1.1em;}
+.howto[open] summary::after{transform:rotate(90deg);}
+.howto summary:hover{color:var(--accent);}
+.howto-body{padding:6px 20px 16px;font-size:.9em;color:#334155;border-top:1px solid var(--border);}
+.howto-body ul{margin:10px 0 4px;padding-left:20px;}
+.howto-body li{margin-bottom:7px;font-weight:500;}
+.howto-body strong{color:var(--accent-dark);}
+.howto-body code{background:#ecfeff;color:#0e7490;font-weight:800;padding:1px 6px;border-radius:4px;font-size:.92em;border:1px solid #a5f3fc;font-family:'SF Mono',Monaco,monospace;}
+
+/* ── Controls ── */
+/* v2: search tips are BIG and BOLD (ARGUS family standard) */
+
+/* ── Loading banner (chunked loading) ── */
+
+/* ── Export bar ── */
+
+/* ── Column panel ── */
+
+/* ── Table ── */
+.stat-card.warn{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.45);}
+.stat-card.warn .value{color:#fcd34d;}
+
+/* ── Pagination ── */
+
+/* ── Note ── */
+.note-block{background:#f0fdfa;border:1px solid #a5f3fc;border-radius:12px;padding:18px 22px;margin-top:24px;font-size:.9em;color:#155e75;}
+.note-block h3{font-size:1em;margin-bottom:8px;color:#0e7490;}
+.note-block p{margin:6px 0;}
+.note-block code{background:#cffafe;padding:1px 6px;border-radius:4px;font-family:'SF Mono',Monaco,monospace;font-size:.88em;}
+.note-block .cite{margin-top:10px;padding-top:10px;border-top:1px dashed #a5f3fc;}
+.note-block .warn{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:8px;padding:10px 14px;margin-top:10px;}
+/* ── Tabs (Master Table / ST × O-Antigen) ── */
+
+/* ── ST × O matrix ── */
+@media (max-width:700px){.tabs{width:100%;flex-direction:column;}}
+
+/* ---- comprehensive footer (cyan reskin; gold ONLY for the ARGUS mention) ---- */
+.argus-footer{background:var(--navy);color:#94a3b8;margin-top:40px;padding:0;text-align:left;font-size:0.88em;line-height:1.6;border-top:2px solid #06b6d433;}
+.sf-wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+.sf-grid{display:grid;grid-template-columns:1.35fr 1fr 1.1fr 1fr;gap:32px;padding:46px 0 38px;}
+.sf-logo{font-size:1.55em;font-weight:900;color:var(--accent);letter-spacing:1.5px;margin-bottom:10px;}
+.sf-fullname{color:#cbd5e1;font-weight:600;line-height:1.5;margin-bottom:12px;}
+.sf-mission{color:#94a3b8;margin-bottom:12px;}
+.sf-affil{color:#64748b;font-size:0.92em;margin-bottom:14px;}
+.sf-star{display:inline-block;background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.35);color:#67e8f9;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.9em;transition:background 0.15s;}
+.sf-star:hover{background:rgba(6,182,212,0.25);}
+.sf-argus{margin-top:12px;color:#d4af37;font-weight:700;font-size:0.92em;}
+.sf-head{color:#67e8f9;font-weight:800;font-size:0.78em;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:13px;padding-bottom:8px;border-bottom:1px solid rgba(6,182,212,0.2);}
+.sf-col ul{list-style:none;margin:0;padding:0;}
+.sf-col li{margin-bottom:9px;}
+.sf-col a{color:#cbd5e1;text-decoration:none;font-weight:500;border-bottom:1px dotted rgba(203,213,225,0.3);transition:color 0.15s;}
+.sf-col a:hover{color:#67e8f9;border-bottom-color:#67e8f9;}
+.sf-emoji{display:inline-block;width:1.6em;text-align:center;}
+.sf-note{color:#64748b;font-size:0.88em;margin-top:10px;}
+.sf-band{background:rgba(255,255,255,0.03);border-top:1px solid rgba(6,182,212,0.12);padding:15px 0;}
+.sf-band strong{color:#67e8f9;font-weight:800;}
+.sf-band a{color:#67e8f9;text-decoration:none;font-weight:600;}
+.sf-band a:hover{text-decoration:underline;}
+.sf-bottom{border-top:1px solid rgba(6,182,212,0.15);margin-top:2px;padding:18px 0 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;align-items:baseline;}
+.sf-legal{color:#64748b;font-size:0.9em;}
+.sf-legal a{color:#94a3b8;text-decoration:none;}
+.sf-legal a:hover{color:#67e8f9;}
+@media (max-width:900px){.sf-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:600px){.sf-grid{grid-template-columns:1fr;}.sf-bottom{flex-direction:column;text-align:center;}}
+/* ── Gene picker (v2 gene-page additions) ── */
+.mode-toggle{display:flex;gap:2px;background:#f1f5f9;padding:4px;border-radius:8px;margin-left:auto;}
+.mode-btn{padding:6px 16px;border:none;border-radius:6px;background:transparent;cursor:pointer;font-size:.85em;font-weight:700;color:var(--muted);font-family:inherit;transition:all .15s;}
+.mode-btn.active{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.08);}
+
+:root{--code-bg:#0f172a;--code-fg:#e2e8f0;--mc-light:#67e8f9;}
+html{scroll-behavior:smooth;}
+.manual-hero{
+    background:
+        radial-gradient(circle at 25% 30%, #06b6d41a 0%, transparent 55%),
+        radial-gradient(circle at 75% 70%, rgba(14,116,144,.14) 0%, transparent 50%),
+        linear-gradient(135deg, var(--navy) 0%, #0c4a6e 60%, #155e75 100%);
+    color:#fff;
+    padding:64px 32px 50px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+.manual-hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:radial-gradient(circle, #06b6d426 1px, transparent 1px);
+    background-size:40px 40px;
+    opacity:.35;
+    pointer-events:none;
+}
+.manual-hero-inner{position:relative;max-width:900px;margin:0 auto;z-index:1;}
+.manual-hero h1{
+    font-size:2.7em;font-weight:900;
+    color:var(--mc-light);
+    letter-spacing:2px;margin-bottom:12px;
+    text-shadow:0 4px 24px #06b6d440;
+}
+.manual-hero .hero-sub{font-size:1.12em;color:#cbd5e1;margin-bottom:14px;font-weight:500;}
+.manual-hero .hero-tag{
+    display:inline-block;
+    background:#06b6d422;
+    color:var(--mc-light);
+    padding:6px 18px;border-radius:20px;
+    font-size:.85em;font-weight:700;
+    letter-spacing:.5px;
+    border:1px solid #06b6d444;
+}
+.manual-hero .hero-cta{margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.manual-hero .hero-cta a{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:12px 24px;border-radius:10px;
+    text-decoration:none;font-weight:800;font-size:.95em;
+    transition:all .18s;letter-spacing:.3px;
+}
+.manual-hero .hero-cta a.primary{background:var(--accent);color:#fff;}
+.manual-hero .hero-cta a.primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px #06b6d459;}
+.manual-hero .hero-cta a.secondary{background:#06b6d422;color:var(--mc-light);border:2px solid #06b6d444;}
+.manual-hero .hero-cta a.secondary:hover{background:#06b6d433;transform:translateY(-2px);}
+.manual-layout{
+    max-width:1400px;margin:0 auto;padding:40px 32px 60px;
+    display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:start;
+}
+.toc{
+    position:sticky;top:100px;
+    background:var(--card);border-radius:12px;padding:22px 20px;
+    border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);
+    max-height:calc(100vh - 130px);overflow-y:auto;
+}
+.toc .toc-title{
+    font-size:.78em;font-weight:800;color:var(--accent-dark);
+    text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;
+    padding-bottom:10px;border-bottom:2px solid var(--accent);
+}
+.toc ul{list-style:none;}
+.toc li{margin-bottom:4px;}
+.toc a{
+    display:block;padding:6px 10px;border-radius:6px;
+    text-decoration:none;color:#475569;font-size:.88em;font-weight:500;
+    transition:all .12s;
+}
+.toc a:hover{background:#f1f5f9;color:var(--navy);}
+.toc a.section-h{font-weight:700;color:var(--navy);margin-top:8px;}
+.toc a.section-h:hover{background:#06b6d41a;}
+.manual-content{min-width:0;}
+.manual-section{
+    background:var(--card);border-radius:14px;padding:34px 40px;
+    margin-bottom:26px;border:1px solid var(--border);
+    box-shadow:0 2px 8px rgba(0,0,0,.04);scroll-margin-top:100px;
+}
+.manual-section h2{
+    font-size:1.55em;color:var(--navy);margin-bottom:18px;
+    display:flex;align-items:center;gap:14px;padding-bottom:12px;
+    border-bottom:3px solid var(--accent);font-weight:800;
+}
+.manual-section h3{font-size:1.12em;color:#334155;margin:26px 0 12px;font-weight:700;}
+.manual-section p{color:#475569;margin-bottom:14px;font-size:1em;line-height:1.7;}
+.manual-section ul,.manual-section ol{margin:8px 0 16px 24px;color:#475569;}
+.manual-section li{margin-bottom:8px;line-height:1.65;}
+.manual-section code{
+    background:#f1f5f9;padding:2px 7px;border-radius:5px;
+    font-family:'SF Mono',Monaco,monospace;font-size:.88em;
+    color:#334155;border:1px solid #e2e8f0;
+}
+.manual-section a{color:#0e7490;text-decoration:none;font-weight:600;border-bottom:1px dotted #0e7490;}
+.manual-section a:hover{color:var(--accent);border-bottom-color:var(--accent);}
+.lead{font-size:1.06em;color:#334155;line-height:1.75;margin-bottom:20px;}
+.code-block{position:relative;margin:14px 0 10px;}
+.code-block pre{
+    background:var(--code-bg);color:var(--code-fg);
+    padding:18px 60px 18px 22px;border-radius:10px;overflow-x:auto;
+    font-family:'SF Mono',Monaco,'Cascadia Code',monospace;
+    font-size:.92em;line-height:1.6;margin:0;
+    border-left:4px solid var(--accent);
+}
+.code-block pre code{background:transparent;border:none;padding:0;color:inherit;font-size:inherit;}
+.code-block .prompt{color:#64748b;user-select:none;}
+.code-block .cmd{color:var(--mc-light);}
+.code-block .comment{color:#64748b;font-style:italic;}
+.copy-btn{
+    position:absolute;top:12px;right:12px;
+    background:rgba(255,255,255,.08);color:#e2e8f0;
+    border:1px solid rgba(255,255,255,.15);
+    padding:6px 12px;border-radius:6px;
+    font-size:.78em;font-weight:700;cursor:pointer;
+    font-family:inherit;transition:all .15s;
+}
+.copy-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.copy-btn.copied{background:#10b981;color:#fff;border-color:#10b981;}
+.example-list{display:flex;flex-direction:column;gap:22px;}
+.example-item{
+    background:#f8fafc;border-radius:12px;padding:22px 24px;
+    border:1px solid var(--border);border-left:4px solid var(--accent);
+}
+.example-item .ex-title{font-size:1.05em;font-weight:800;color:var(--navy);margin-bottom:6px;}
+.example-item .ex-desc{font-size:.92em;color:var(--muted);margin-bottom:12px;line-height:1.55;}
+.example-item .ex-note{
+    margin-top:8px;font-size:.85em;color:#155e75;background:#ecfeff;
+    padding:6px 12px;border-radius:6px;display:inline-block;
+    border-left:3px solid var(--accent);
+}
+.flag-table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.92em;}
+.flag-table th{
+    background:var(--navy);color:var(--mc-light);
+    padding:12px 16px;text-align:left;font-weight:700;
+    font-size:.82em;text-transform:uppercase;letter-spacing:.5px;border:none;
+}
+.flag-table td{padding:10px 16px;border-bottom:1px solid var(--border);vertical-align:top;}
+.flag-table tr:hover td{background:#f8fafc;}
+.flag-table td code{
+    background:var(--navy);color:var(--mc-light);
+    padding:3px 10px;border-radius:5px;font-weight:700;font-size:.88em;border:none;
+}
+.flag-table td.flag-ex code{background:#f1f5f9;color:#475569;font-weight:500;}
+.flag-group-title{
+    font-size:.78em;font-weight:800;color:var(--accent-dark);
+    text-transform:uppercase;letter-spacing:1px;margin:22px 0 8px;
+    padding-bottom:6px;border-bottom:1px solid var(--border);
+}
+.sig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px;}
+.sig-card{
+    background:#f8fafc;border-radius:10px;padding:16px 18px;
+    border-left:5px solid var(--sc,var(--accent));
+    border-top:1px solid var(--border);border-right:1px solid var(--border);
+    border-bottom:1px solid var(--border);transition:all .15s;
+}
+.sig-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08);}
+.sig-card .sc-name{font-size:1.05em;font-weight:900;color:var(--sc,var(--accent-dark));margin-bottom:4px;letter-spacing:.3px;}
+.sig-card .sc-cmd{margin-bottom:8px;}
+.sig-card .sc-cmd code{
+    background:var(--navy);color:var(--mc-light);
+    padding:3px 10px;border-radius:5px;font-weight:700;font-size:.85em;border:none;
+}
+.sig-card .sc-sig{font-size:.82em;color:#475569;line-height:1.55;}
+.callout{padding:16px 20px;border-radius:10px;margin:16px 0;font-size:.95em;line-height:1.65;}
+.callout.info{background:#ecfeff;border-left:4px solid var(--accent);color:#155e75;}
+.callout.success{background:#f0fdf4;border-left:4px solid #10b981;color:#065f46;}
+.callout.warn{background:#fffbeb;border-left:4px solid #f59e0b;color:#78350f;}
+.callout strong{font-weight:800;}
+.to-top{
+    position:fixed;bottom:28px;right:28px;
+    width:48px;height:48px;border-radius:50%;
+    border:none;background:var(--accent);color:#fff;
+    font-size:1.3em;font-weight:900;line-height:1;cursor:pointer;
+    box-shadow:0 6px 20px rgba(0,0,0,.25);
+    opacity:0;visibility:hidden;transform:translateY(12px);
+    transition:all .25s ease;z-index:9999;
+}
+.to-top.visible{opacity:1;visibility:visible;transform:translateY(0);}
+.to-top:hover{background:var(--mc-light);transform:translateY(-3px);}
+@media (max-width:600px){
+    .to-top{bottom:18px;right:18px;width:42px;height:42px;}
+}
+@media (max-width:1000px){
+    .manual-layout{grid-template-columns:1fr;padding:24px 20px 50px;}
+    .toc{position:static;max-height:none;}
+    .manual-hero{padding:48px 20px 40px;}
+    .manual-hero h1{font-size:2em;}
+    .manual-section{padding:26px 22px;}
+    .manual-section h2{font-size:1.3em;}
+}
+@media (max-width:600px){
+    .manual-hero .hero-cta{flex-direction:column;align-items:stretch;}
+    .manual-hero .hero-cta a{justify-content:center;}
+}
+
 </style>
 </head>
 <body>
@@ -57,42 +318,514 @@ main{max-width:900px;margin:0 auto;padding:60px 32px;}
         <span class="brand-emoji">💧</span>
         <span class="brand-text">
             <span class="brand-name">PSEUDA</span>
-            <span class="brand-tagline">Pseudomonas Unified Database for Analysis</span>
+            <span class="brand-tagline">Pseudomonas aeruginosa Surveillance, Epidemiology &amp; Unified Data Atlas</span>
         </span>
     </a>
-    <div class="links"><a href="index.html">Home</a><a href="pages/mlst.html">MLST</a><a href="pages/past.html">PAST</a>
-<a href="pages/master.html">MASTER</a><a href="pages/amr.html">AMR</a><a href="pages/vir.html">Virulence</a><a href="geography.html">Geography</a><a href="statistics.html">Statistics</a><a href="downloads.html">Downloads</a><a href="manual.html" class="active">CLI Manual</a><a href="about.html">About</a></div>
+    <div class="links">
+        <a href="index.html">Home</a>
+        <a href="pages/mlst.html">MLST</a>
+        <a href="pages/past.html">PAST</a>
+        <a href="pages/master.html">MASTER</a>
+        <a href="pages/amr.html">AMR</a>
+        <a href="pages/vir.html">Virulence</a>
+        <a href="pages/plasmid.html">Plasmids</a>
+        <a href="trends.html">Trends</a>
+        <a href="compare.html">Compare</a>
+        <a href="geography.html">Geography</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="lineages.html">Lineages</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="manual.html" class="active">CLI Manual</a>
+        <a href="about.html">About</a>
+    </div>
 </nav>
 
-<header class="page-header">
-    <h1>📖 Manual</h1>
-    <div class="subtitle">Per-module user guide and worked examples</div>
+<header class="manual-hero">
+    <div class="manual-hero-inner">
+        <h1>PSEUDA CLI Manual</h1>
+        <p class="hero-sub">Query <em>P. aeruginosa</em> genomes from your terminal — typing, serotype, resistance, geography and quality in one command.</p>
+        <span class="hero-tag">v0.1.0  ·  data bundle v0.1.0  ·  ARGUS initiative  ·  MIT License</span>
+        <div class="hero-cta">
+            <a class="primary" href="#quickstart">🚀 Get Started</a>
+            <a class="secondary" href="#examples">📚 Browse examples</a>
+        </div>
+    </div>
 </header>
 
-<main>
-    <div class="coming-soon">
-        <div class="icon">🚧</div>
-        <h2>The manual is being written</h2>
-        <p>
-            This will be the complete per-module user guide: how to query each page,
-            how to combine filters, how to export accessions, and worked
-            epidemiological examples (ST235 with O11, MDR clone tracking,
-            vaccine-serotype surveillance).
-        </p>
-        <p>
-            In the meantime, every module already has an <strong>About</strong> tab
-            on its own page explaining its data source and how to use it.
-            Start with the <a href="index.html">landing page</a> or the
-            <a href="statistics.html">statistics dashboard</a>.
-        </p>
+<div class="manual-layout">
+    <nav class="toc"><div class="toc-title">On This Page</div><ul><li><a class="section-h" href="#quickstart">🚀  Quick Start</a></li><li><a class="section-h" href="#install">📦  Installation</a></li><li><a class="section-h" href="#first-query">🎯  Your First Query</a></li><li><a class="section-h" href="#flags">🧾  Core Flags</a></li><li><a class="section-h" href="#signatures">⭐  Signature Queries</a></li><li><a class="section-h" href="#examples">📚  Example Queries</a></li><li><a class="section-h" href="#multi-format">📤  Multi-Format Output</a></li><li><a class="section-h" href="#config">🔁  Reproducible Configs</a></li><li><a class="section-h" href="#pipeline">⚙️  Pipeline Integration</a></li><li><a class="section-h" href="#exploring">🔍  Exploring the Data</a></li><li><a class="section-h" href="#diagnostics">🐞  Troubleshooting</a></li><li><a class="section-h" href="#cli-commands">💻  CLI Commands</a></li></ul></nav>
+    <div class="manual-content">
+
+        <!-- ============ QUICK START ============ -->
+        <section class="manual-section" id="quickstart">
+            <h2>🚀 Quick Start</h2>
+            <p class="lead">
+                The most common workflow is <strong>filter → verify → export</strong>. Here is the
+                whole thing in four commands:
+            </p>
+
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --count</span>
+<span class="comment"># Step 1: how many ST235 genomes are in the bundle?</span></code></pre></div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --source blood --count</span>
+<span class="comment"># Step 2: narrow to bloodstream isolates</span></code></pre></div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --source blood -o st235_blood.txt</span>
+<span class="comment"># Step 3: export the accession list</span></code></pre></div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">datasets download genome accession --inputfile st235_blood.txt --filename st235_blood.zip</span>
+<span class="comment"># Step 4: download the genomes from NCBI</span></code></pre></div>
+
+            <div class="callout success">
+                <strong>That's it.</strong> Four commands — from "I want ST235 bloodstream isolates"
+                to "I have the genome files on my laptop." No scripting, no intermediate files, no pipeline.
+            </div>
+
+            <div class="callout info">
+                <strong>Data versions:</strong> the CLI ships its own bundled dataset (v0.1.0).
+                Every count shown on this page comes from that bundle. The web resource may show
+                slightly different numbers because its merged dataset is newer — the counts here
+                always describe what your installed CLI will return.
+            </div>
+        </section>
+
+        <!-- ============ INSTALL ============ -->
+        <section class="manual-section" id="install">
+            <h2>📦 Installation</h2>
+            <p>
+                PSEUDA CLI is a lightweight Python package. It requires <strong>Python 3.8+</strong>
+                and <code>pandas</code>. No other dependencies. No root access. The data bundle ships
+                with the CLI, so queries run locally with no API keys and no network access after install.
+            </p>
+
+            <h3>Install from source</h3>
+            <p>Clone the repository and install the CLI in editable mode:</p>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">git clone https://github.com/bbeckley-hub/pseuda.git</span>
+<span class="prompt">$ </span><span class="cmd">cd pseuda</span>
+<span class="prompt">$ </span><span class="cmd">pip install -e pseuda-cli/</span></code></pre></div>
+
+            <div class="callout info">
+                <strong>Coming later:</strong> <code>pip install pseuda-cli</code> (PyPI),
+                a Bioconda recipe, and a Docker image are planned for the first public release.
+                Until then, install from source.
+            </div>
+
+            <h3>Verify the install</h3>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --version</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --count</span></code></pre></div>
+            <p>You should see <code>884</code> — the number of ST235 genomes in the bundled data.</p>
+
+            <h3>Point it at your data</h3>
+            <p>
+                The CLI auto-detects its data directory. If the master table lives somewhere unusual,
+                pass the path explicitly:
+            </p>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --count --data-dir /path/to/pseuda/data</span></code></pre></div>
+        </section>
+
+        <!-- ============ FIRST QUERY ============ -->
+        <section class="manual-section" id="first-query">
+            <h2>🎯 Your First Query</h2>
+            <p>
+                The CLI documents itself. Start with the example gallery and the author page:
+            </p>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --examples</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --about</span></code></pre></div>
+            <p>Now try your first real query — count ST235 genomes:</p>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --count</span></code></pre></div>
+            <p>You should see <code>884</code>. That is the number of ST235 genomes in the PSEUDA
+            data bundle on your machine right now.</p>
+        </section>
+
+        <!-- ============ CORE FLAGS ============ -->
+        <section class="manual-section" id="flags">
+            <h2>🧾 Core Flags</h2>
+            <p class="lead">
+                Every flag can be combined with every other flag. The CLI applies them
+                sequentially — each filter narrows the result set further.
+            </p>
+            <div class="flag-group-title">Typing filters</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--st</code></td><td>MLST Pasteur sequence type</td><td class="flag-ex"><code>--st 235 or --st ST253</code></td></tr><tr><td><code>--serotype</code></td><td>PAst O serotype</td><td class="flag-ex"><code>--serotype O11</code></td></tr><tr><td><code>--has-st</code></td><td>Only genomes with a Pasteur ST assigned</td><td class="flag-ex"><code>--has-st</code></td></tr><tr><td><code>--has-serotype</code></td><td>Only genomes with a PAst O serotype assigned</td><td class="flag-ex"><code>--has-serotype</code></td></tr></tbody></table><div class="flag-group-title">Epidemiological metadata</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--country</code></td><td>Country of origin</td><td class="flag-ex"><code>--country Brazil</code></td></tr><tr><td><code>--continent</code></td><td>Continent (Europe, Asia, Africa, ...)</td><td class="flag-ex"><code>--continent Europe</code></td></tr><tr><td><code>--region</code></td><td>Region or sub-country location</td><td class="flag-ex"><code>--region &quot;Hyogo prefecture&quot;</code></td></tr><tr><td><code>--source</code></td><td>Isolation source (e.g., blood, sputum)</td><td class="flag-ex"><code>--source blood</code></td></tr><tr><td><code>--host</code></td><td>Host species</td><td class="flag-ex"><code>--host &quot;Homo sapiens&quot;</code></td></tr><tr><td><code>--year</code></td><td>Collection year or range</td><td class="flag-ex"><code>--year 2019  or  2015-2023</code></td></tr><tr><td><code>--super-group</code></td><td>Super-group label (e.g., ICU, Environmental)</td><td class="flag-ex"><code>--super-group ICU</code></td></tr><tr><td><code>--platform</code></td><td>Sequencing platform (e.g., Illumina)</td><td class="flag-ex"><code>--platform Illumina</code></td></tr></tbody></table><div class="flag-group-title">Gene content and resistance</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--amr</code></td><td>AMR gene(s), comma-separated</td><td class="flag-ex"><code>--amr blaVIM</code></td></tr><tr><td><code>--vir</code></td><td>Virulence gene(s), comma-separated (VFDB)</td><td class="flag-ex"><code>--vir exoS</code></td></tr><tr><td><code>--plasmid</code></td><td>Plasmid replicon(s), comma-separated</td><td class="flag-ex"><code>--plasmid IncP1</code></td></tr><tr><td><code>--any</code></td><td>Match ANY of the given genes (default: ALL)</td><td class="flag-ex"><code>--amr blaVIM,blaIMP --any</code></td></tr><tr><td><code>--crab</code></td><td>Carbapenemase-producing: any acquired carbapenemase (IMP, VIM, NDM, KPC, GES, OXA-48-like). Intrinsic blaOXA-50 excluded</td><td class="flag-ex"><code>--crab</code></td></tr></tbody></table><div class="flag-group-title">Quality filters</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--complete-only</code></td><td>Only complete genomes (assembly_level == 'Complete Genome')</td><td class="flag-ex"><code>--complete-only</code></td></tr><tr><td><code>--min-completeness</code></td><td>Minimum CheckM completeness (genomes without CheckM are excluded)</td><td class="flag-ex"><code>--min-completeness 95</code></td></tr><tr><td><code>--max-contamination</code></td><td>Maximum CheckM contamination (genomes without CheckM are excluded)</td><td class="flag-ex"><code>--max-contamination 2</code></td></tr></tbody></table><div class="flag-group-title">Boolean exclusions</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--not-&lt;field&gt;</code></td><td>Exclude genomes matching ANY listed value (comma = OR). Available for st, serotype, country, continent, region, source, host, year, super-group, platform, amr, vir, plasmid</td><td class="flag-ex"><code>--not-amr blaNDM</code></td></tr><tr><td><code>--not-crab</code></td><td>Exclude genomes carrying any acquired carbapenemase</td><td class="flag-ex"><code>--not-crab</code></td></tr></tbody></table><div class="flag-group-title">Output options</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>--format, -f</code></td><td>Output format(s), comma-separated: accession, tsv, csv, json, biosample, bioproject (default: accession)</td><td class="flag-ex"><code>--format tsv,accession</code></td></tr><tr><td><code>--output, -o</code></td><td>Output base path (extension added per format)</td><td class="flag-ex"><code>-o st235_results</code></td></tr><tr><td><code>--count</code></td><td>Only print the number of matching genomes</td><td class="flag-ex"><code>--count</code></td></tr><tr><td><code>--quiet, -q</code></td><td>Suppress banner and footer (for scripts)</td><td class="flag-ex"><code>-q</code></td></tr><tr><td><code>--debug</code></td><td>Show row counts after each filter</td><td class="flag-ex"><code>--debug</code></td></tr></tbody></table><div class="flag-group-title">General options</div><table class="flag-table"><thead><tr><th>Flag</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td><code>-h, --help</code></td><td>Show the full help message</td><td class="flag-ex"><code>--help</code></td></tr><tr><td><code>--config, -c</code></td><td>JSON config file with query parameters</td><td class="flag-ex"><code>--config query.json</code></td></tr><tr><td><code>--data-dir</code></td><td>Path to the PSEUDA data directory (default: auto-detect)</td><td class="flag-ex"><code>--data-dir /path/to/data</code></td></tr><tr><td><code>--list FIELD</code></td><td>List unique values for a field and exit</td><td class="flag-ex"><code>--list st</code></td></tr><tr><td><code>--examples</code></td><td>Print the example gallery and exit</td><td class="flag-ex"><code>--examples</code></td></tr><tr><td><code>--about</code></td><td>Print author and citation info and exit</td><td class="flag-ex"><code>--about</code></td></tr><tr><td><code>--version</code></td><td>Show the CLI version and data version</td><td class="flag-ex"><code>--version</code></td></tr></tbody></table>
+        </section>
+
+        <!-- ============ SIGNATURE QUERIES ============ -->
+        <section class="manual-section" id="signatures">
+            <h2>⭐ Signature Queries</h2>
+            <p class="lead">
+                PSEUDA has no <code>--lineage</code> flag. Instead, these four one-flag queries
+                cover the headline <em>P. aeruginosa</em> profiles — carbapenemase production,
+                the dominant MDR clone, the key serotype, and reference-grade genomes.
+            </p>
+            <div class="sig-grid"><div class="sig-card" style="--sc: #06b6d4;"><div class="sc-name">CRPA</div><div class="sc-cmd"><code>pseuda --crab</code></div><div class="sc-sig">Carbapenemase-producing P. aeruginosa: any acquired IMP, VIM, NDM, KPC, GES or OXA-48-like carbapenemase. Intrinsic blaOXA-50 is excluded.</div></div><div class="sig-card" style="--sc: #0891b2;"><div class="sc-name">ST235</div><div class="sc-cmd"><code>pseuda --st 235</code></div><div class="sc-sig">The dominant MDR clone worldwide. Returns 884 genomes in the CLI data bundle v0.1.0.</div></div><div class="sig-card" style="--sc: #0e7490;"><div class="sc-name">Serotype O11</div><div class="sc-cmd"><code>pseuda --serotype O11</code></div><div class="sc-sig">PAst O11 -- strongly associated with invasive infection. Returns 2,795 genomes in the v0.1.0 bundle.</div></div><div class="sig-card" style="--sc: #155e75;"><div class="sc-name">Complete genomes</div><div class="sc-cmd"><code>pseuda --complete-only</code></div><div class="sc-sig">Only closed, complete genomes (assembly_level == 'Complete Genome') -- best for reference-grade work.</div></div></div>
+
+            <h3>Refine a signature query</h3>
+            <p>
+                Signature queries are ordinary filters — narrow them with any additional flag.
+                For example, restrict CRPA to Europe:
+            </p>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --crab --continent Europe --count</span></code></pre></div>
+            <p>
+                And exclude carbapenemase carriers from any query with <code>--not-crab</code>:
+            </p>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --not-crab --count</span></code></pre></div>
+        </section>
+
+        <!-- ============ EXAMPLES GALLERY ============ -->
+        <section class="manual-section" id="examples">
+            <h2>📚 Example Queries</h2>
+            <p class="lead">
+                Copy-paste any of these commands. Each is a real query against the bundled data.
+                The full list is also available in the terminal with <code>pseuda --examples</code>.
+            </p>
+            <h3 id="ex-counting">📊 Counting Genomes</h3><p>Get a number fast -- perfect for checking how much data exists before you commit to downloading.</p><div class="example-list"><div class="example-item"><div class="ex-title">ST235 globally</div><div class="ex-desc">The world's dominant MDR P. aeruginosa clone.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --count</span></code></pre></div><div class="ex-note">💡 Returns 884 genomes (CLI data bundle v0.1.0).</div></div><div class="example-item"><div class="ex-title">Serotype O11</div><div class="ex-desc">The PAst O serotype most associated with invasive infection.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --serotype O11 --count</span></code></pre></div><div class="ex-note">💡 Returns 2,795 genomes (CLI data bundle v0.1.0).</div></div><div class="example-item"><div class="ex-title">Carbapenemase-producing genomes</div><div class="ex-desc">Any acquired IMP, VIM, NDM, KPC, GES or OXA-48-like carbapenemase. Intrinsic blaOXA-50 is excluded.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --crab --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Virulence gene exoS</div><div class="ex-desc">Count genomes carrying a specific VFDB gene.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --vir exoS --count</span></code></pre></div></div></div><h3 id="ex-export">📤 Exporting Accessions</h3><p>Every query exports a clean accession list. Request metadata tables and other formats in the same command with --format.</p><div class="example-list"><div class="example-item"><div class="ex-title">Plain-text accession list</div><div class="ex-desc">The format most downstream pipelines consume.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 -o st235.txt</span></code></pre></div></div><div class="example-item"><div class="ex-title">Metadata table AND accession list together</div><div class="ex-desc">One command, two files: verify the rows, then feed the list downstream.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --crab --format tsv,accession -o crab_results</span></code></pre></div></div><div class="example-item"><div class="ex-title">Three formats at once</div><div class="ex-desc">CSV + JSON + accession list from a single run.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --amr blaVIM --format csv,json,accession -o vim</span></code></pre></div></div></div><h3 id="ex-typing">🧬 Typing Filters</h3><p>Species typing in PSEUDA is Pasteur ST + PAst O serotype. Combining --st and --serotype is an AND query.</p><div class="example-list"><div class="example-item"><div class="ex-title">Combined typing (ST + serotype)</div><div class="ex-desc">Genomes that are both ST235 and O11.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --serotype O11 --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Boolean: ST235 or ST253, excluding NDM carriers</div><div class="ex-desc">Commas mean OR inside one flag; --not-* drops genomes matching any listed value.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235,ST253 --not-amr blaNDM --count</span></code></pre></div></div></div><h3 id="ex-geo">🌍 Geography and Source</h3><p>Combine continent, country, region, source, host, super-group and year -- the core of surveillance queries.</p><div class="example-list"><div class="example-item"><div class="ex-title">All genomes from Europe</div><div class="ex-desc">The largest regional slice of the database.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --continent Europe --count</span></code></pre></div><div class="ex-note">💡 Returns 12,532 genomes (CLI data bundle v0.1.0).</div></div><div class="example-item"><div class="ex-title">Bloodstream isolates from Brazil</div><div class="ex-desc">Country + isolation source in one query.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --country Brazil --source blood --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">A specific region</div><div class="ex-desc">Region values can be sub-country locations; quote values with spaces.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --region &quot;Hyogo prefecture&quot; --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">ICU super-group</div><div class="ex-desc">Super-group labels such as ICU or Environmental.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --super-group ICU --count</span></code></pre></div></div></div><h3 id="ex-resistance">💊 Resistance and Gene Content</h3><p>Filter by gene content across the AMR, virulence and plasmid modules. Match ALL (default) or ANY with --any.</p><div class="example-list"><div class="example-item"><div class="ex-title">VIM producers</div><div class="ex-desc">Genomes carrying the blaVIM metallo-beta-lactamase.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --amr blaVIM --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Match ANY of several genes</div><div class="ex-desc">blaVIM OR blaIMP -- the union set.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --amr blaVIM,blaIMP --any --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Plasmid replicon filter</div><div class="ex-desc">Find genomes carrying a specific plasmid replicon.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --plasmid IncP1 --count</span></code></pre></div></div></div><h3 id="ex-quality">⚙️ Quality Filters</h3><p>Restrict to genomes that pass assembly and CheckM quality thresholds.</p><div class="example-list"><div class="example-item"><div class="ex-title">Only complete genomes</div><div class="ex-desc">assembly_level == 'Complete Genome' -- reference-grade only.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --complete-only --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Minimum CheckM completeness</div><div class="ex-desc">Genomes without a CheckM estimate are excluded.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --min-completeness 95 --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Complete and clean</div><div class="ex-desc">Quality filters combine freely with every other flag.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --complete-only --max-contamination 2 --count</span></code></pre></div></div></div><h3 id="ex-exploring">🔍 Exploring the Data</h3><p>Not sure which values exist? --list prints the unique values of any supported field. The fastest cure for a query that returns 0.</p><div class="example-list"><div class="example-item"><div class="ex-title">List all Pasteur STs</div><div class="ex-desc">Every sequence type present in the bundle.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --list st</span></code></pre></div><div class="ex-note">💡 Use these exact strings in --st and --not-st.</div></div><div class="example-item"><div class="ex-title">List countries</div><div class="ex-desc">The exact country strings --list prints are the ones --country matches.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --list country</span></code></pre></div></div></div>
+        </section>
+
+        <!-- ============ MULTI-FORMAT ============ -->
+        <section class="manual-section" id="multi-format">
+            <h2>📤 Multi-Format Output</h2>
+            <p class="lead">
+                Need both the metadata table <em>and</em> the accession list? Request both in one run
+                with <code>--format</code>.
+            </p>
+
+            <h3>Two files, one command</h3>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --format tsv,accession -o st235_results</span><span class="comment"># produces st235_results.tsv + st235_results.txt</span></code></pre></div>
+
+            <h3>Which format should I use?</h3>
+            <table class="flag-table">
+                <thead>
+                    <tr><th>Format</th><th>Best for</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>accession</code></td>
+                        <td>Downstream NCBI datasets downloads, pipeline integration (default)</td>
+                    </tr>
+                    <tr>
+                        <td><code>biosample</code></td>
+                        <td>Sample-level metadata</td>
+                    </tr>
+                    <tr>
+                        <td><code>bioproject</code></td>
+                        <td>Study-level bulk tracking</td>
+                    </tr>
+                    <tr>
+                        <td><code>tsv</code></td>
+                        <td>Excel, R, pandas — tab-separated for easy parsing</td>
+                    </tr>
+                    <tr>
+                        <td><code>csv</code></td>
+                        <td>Sharing with collaborators who prefer CSV</td>
+                    </tr>
+                    <tr>
+                        <td><code>json</code></td>
+                        <td>Web apps, jq, JavaScript, reproducible archival</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="callout info">
+                <strong>Tip:</strong> pass <code>-o</code> a base path without an extension — the CLI
+                appends the correct one for each format automatically.
+            </div>
+        </section>
+
+        <!-- ============ CONFIG FILES ============ -->
+        <section class="manual-section" id="config">
+            <h2>🔁 Reproducible Configs</h2>
+            <p class="lead">
+                For recurring surveillance tasks, save your query as a JSON config file and share it
+                with collaborators. Anyone with the same data bundle reproduces your exact result set.
+            </p>
+
+            <h3>Create <code>st235_blood.json</code></h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <pre><code>{
+  "st": "235",
+  "source": "blood",
+  "min-completeness": 95,
+  "format": "accession",
+  "output": "st235_blood"
+}</code></pre>
+            </div>
+
+            <h3>Run it</h3>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --config st235_blood.json</span></code></pre></div>
+
+            <div class="callout success">
+                <strong>Reproducibility guarantee:</strong> when you email that JSON file to a
+                collaborator, they run the same command and get identical results — assuming the same
+                PSEUDA data bundle. This is exactly the reproducibility model journals are asking for.
+            </div>
+
+            <h3>Override a config value from the command line</h3>
+            <p>Config values are defaults. Any command-line flag overrides the corresponding field:</p>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --config st235_blood.json --continent Europe</span><span class="comment"># same query, restricted to Europe</span></code></pre></div>
+        </section>
+
+        <!-- ============ PIPELINE ============ -->
+        <section class="manual-section" id="pipeline">
+            <h2>⚙️ Pipeline Integration</h2>
+            <p class="lead">
+                PSEUDA CLI is designed to fit into existing pipelines. It reads from its data bundle,
+                writes to files or stdout, and <code>--quiet</code> gives you clean stdout for scripting.
+            </p>
+
+            <h3>Pipe accessions directly into NCBI datasets</h3>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 -q | datasets download genome accession --inputfile /dev/stdin --filename st235.zip</span><span class="comment"># no intermediate file needed</span></code></pre></div>
+
+            <h3>Count with quiet mode</h3>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 -q | wc -l</span><span class="comment"># quiet mode: banner and footer suppressed</span></code></pre></div>
+
+            <h3>Use in a Snakemake rule</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                <pre><code><span class="comment"># Snakemake rule</span>
+rule st235_accessions:
+    output: "data/st235_accessions.txt"
+    shell:
+        "pseuda --st 235 -q -o data/st235_accessions"</code></pre>
+            </div>
+
+            <div class="callout warn">
+                <strong>Quiet mode matters:</strong> always pass <code>-q</code> when calling
+                <code>pseuda</code> from a pipeline or script. It suppresses the banner and footer —
+                so the only thing that reaches your stdout is the data.
+            </div>
+        </section>
+
+        <!-- ============ EXPLORING ============ -->
+        <section class="manual-section" id="exploring">
+            <h2>🔍 Exploring the Data</h2>
+            <p class="lead">
+                <code>--list FIELD</code> prints the unique values of a field and exits. The strings it
+                prints are exactly the strings <code>--field</code> and <code>--not-field</code> match —
+                so if a query returns 0, list first.
+            </p>
+
+            <h3>Available fields</h3>
+            <p>
+                <code>st</code>, <code>serotype</code>, <code>mlst_status</code>, <code>country</code>,
+                <code>continent</code>, <code>region</code>, <code>source</code>, <code>host</code>,
+                <code>super_group</code>, <code>year</code>, <code>platform</code>,
+                <code>assembly_level</code>, <code>refseq_category</code>
+            </p>
+
+            <h3>Try it</h3>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --list serotype</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --list continent</span></code></pre></div>
+        </section>
+
+        <!-- ============ TROUBLESHOOTING ============ -->
+        <section class="manual-section" id="diagnostics">
+            <h2>🐞 Troubleshooting</h2>
+
+            <h3>Query returns 0 — but the genomes should exist?</h3>
+            <p>
+                The most common cause is a value that does not match exactly. Check the exact strings
+                with <code>--list</code>, then run with <code>--debug</code> to see the row count after
+                each filter:
+            </p>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --serotype O11 --debug --count</span><span class="comment"># shows which filter narrows the count</span></code></pre></div>
+
+            <h3>Master table not found</h3>
+            <p>The CLI auto-detects its data directory. If it cannot, point it there explicitly:</p>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --count --data-dir /path/to/pseuda/data</span></code></pre></div>
+
+            <h3>BrokenPipeError when piping to head / less</h3>
+            <p>
+                Use <code>--quiet</code> (or <code>-q</code>) when piping. It suppresses the banner and
+                footer, so there is nothing to write after your data:
+            </p>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 -q | head -5</span></code></pre></div>
+
+            <h3>Command not found: pseuda</h3>
+            <p>The package is not installed in the active environment. Reinstall from the repo root:</p>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pip install -e pseuda-cli/</span><span class="comment"># run from inside the cloned pseuda repository — the dash in "-e" matters!</span></code></pre></div>
+
+            <h3>Still stuck?</h3>
+            <p>
+                Open an issue at
+                <a href="https://github.com/bbeckley-hub/pseuda/issues" target="_blank">github.com/bbeckley-hub/pseuda/issues</a>
+                — include your terminal command and the <code>--debug</code> output.
+            </p>
+        </section>
+
+        <!-- ============ CLI COMMANDS ============ -->
+        <section class="manual-section" id="cli-commands">
+            <h2>💻 Built-in CLI Commands</h2>
+            <p class="lead">
+                The CLI documents itself. You do not have to remember this manual.
+            </p>
+
+            <table class="flag-table">
+                <thead>
+                    <tr><th>Command</th><th>What it does</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>pseuda</code></td>
+                        <td>Bare invocation — shows the banner, help, and a quick-start hint</td>
+                    </tr>
+                    <tr>
+                        <td><code>pseuda --help</code></td>
+                        <td>Formal argparse help — full flag reference</td>
+                    </tr>
+                    <tr>
+                        <td><code>pseuda --examples</code></td>
+                        <td>Full gallery of example queries (same as this manual's gallery)</td>
+                    </tr>
+                    <tr>
+                        <td><code>pseuda --about</code></td>
+                        <td>Author, affiliation, citations, and links</td>
+                    </tr>
+                    <tr>
+                        <td><code>pseuda --list FIELD</code></td>
+                        <td>List unique values in a column (st, serotype, country, ...)</td>
+                    </tr>
+                    <tr>
+                        <td><code>pseuda --version</code></td>
+                        <td>CLI version and data version</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="callout info">
+                <strong>Pro tip:</strong> try <code>pseuda --examples</code> right now — it prints
+                the same gallery you see on this page.
+            </div>
+        </section>
+
+        <!-- ============ SUPPORT ============ -->
+        <section class="manual-section" style="background: linear-gradient(135deg, #0a1628 0%, #1e293b 100%); color: white; border-left: 6px solid #06b6d4;">
+            <h2 style="color: var(--mc-light); border-bottom-color: rgba(6,182,212,0.3);">⭐ Support the Project</h2>
+            <p style="color: #cbd5e1; font-size: 1.05em; line-height: 1.75;">
+                PSEUDA CLI is developed and maintained by
+                <strong style="color:#f8fafc;">Brown Beckley</strong>
+                (University of Ghana Medical School, Accra, Ghana) as an independent, unfunded project.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px;">
+                <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px 20px;">
+                    <div style="font-size: 1.8em; margin-bottom: 8px;">⭐</div>
+                    <div style="font-weight: 800; font-size: 1em; margin-bottom: 6px; color: var(--mc-light);">Star the repo</div>
+                    <div style="font-size: 0.88em; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px;">
+                        A GitHub star helps other researchers discover PSEUDA.
+                    </div>
+                    <a href="https://github.com/bbeckley-hub/pseuda" target="_blank"
+                       style="display:inline-block;padding:8px 16px;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.85em;">
+                        ⭐ Star on GitHub
+                    </a>
+                </div>
+                <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px 20px;">
+                    <div style="font-size: 1.8em; margin-bottom: 8px;">🐛</div>
+                    <div style="font-weight: 800; font-size: 1em; margin-bottom: 6px; color: var(--mc-light);">Report bugs</div>
+                    <div style="font-size: 0.88em; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px;">
+                        Found an error? Open an issue — every report improves the resource.
+                    </div>
+                    <a href="https://github.com/bbeckley-hub/pseuda/issues" target="_blank"
+                       style="display:inline-block;padding:8px 16px;background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.2);border-radius:8px;text-decoration:none;font-weight:700;font-size:0.85em;">
+                        🐛 Open an issue
+                    </a>
+                </div>
+                <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px 20px;">
+                    <div style="font-size: 1.8em; margin-bottom: 8px;">📚</div>
+                    <div style="font-weight: 800; font-size: 1em; margin-bottom: 6px; color: var(--mc-light);">Cite us</div>
+                    <div style="font-size: 0.88em; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px;">
+                        Citations are the strongest signal that open tools deserve funding.
+                    </div>
+                    <a href="about.html#citation"
+                       style="display:inline-block;padding:8px 16px;background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.2);border-radius:8px;text-decoration:none;font-weight:700;font-size:0.85em;">
+                        📚 See citation
+                    </a>
+                </div>
+            </div>
+        </section>
+
     </div>
-</main>
+</div>
 
 <footer class="argus-footer">
-    <div class="footer-line full-name"><strong>PSEUDA</strong> — Pseudomonas Unified Database for Analysis</div>
-    <div class="footer-line">Part of the <strong style="color:#d4af37;">ARGUS</strong> family · University of Ghana Medical School · MIT License</div>
-    <div class="footer-line">Data updated 2026-11-08 · <a href="https://github.com/bbeckley-hub/pseuda">GitHub</a> · <a href="about.html">About</a></div>
+  <div class="sf-wrap">
+    <div class="sf-grid">
+      <div class="sf-col">
+        <div class="sf-logo">PSEUDA</div>
+        <div class="sf-fullname">Pseudomonas aeruginosa Surveillance, Epidemiology &amp; Unified Data Atlas</div>
+        <p class="sf-mission">Publicly sequenced <em>Pseudomonas aeruginosa</em> genomes — MLST, AMR, virulence and plasmid typing layers, queryable from your browser or terminal.</p>
+        <p class="sf-affil">Brown Beckley · University of Ghana Medical School<br>Department of Medical Biochemistry, Accra, Ghana</p>
+        <a class="sf-star" href="https://github.com/bbeckley-hub/pseuda">⭐ Star the PSEUDA repo</a>
+        <div class="sf-argus">Part of the ARGUS family of bacterial surveillance databases</div>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Tools &amp; Pipelines</div>
+        <ul>
+          <li><a href="https://github.com/bbeckley-hub/pseudoscope">PseudoScope</a> — HPC typing pipeline</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-cli">ARGUS-CLI</a> — ESKAPEE-wide accessions</li>
+          <li><a href="https://github.com/bbeckley-hub/acinetoscope">AcinetoScope</a> — <em>A. baumannii</em> typing</li>
+          <li><a href="https://github.com/bbeckley-hub/staphscope-typing-tool">StaphScope</a> — <em>S. aureus</em> typing</li>
+          <li><a href="https://github.com/bbeckley-hub/EcoliTyper">EcoliTyper</a> — <em>E. coli</em> typing</li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Data Sources &amp; Schema</div>
+        <ul>
+          <li><a href="https://pubmlst.org/organisms/pseudomonas-aeruginosa">PubMLST</a> — Pasteur MLST scheme</li>
+          <li><a href="https://www.ncbi.nlm.nih.gov/genbank/">NCBI GenBank/RefSeq</a> — assemblies &amp; metadata</li>
+          <li>PseudoScope — ST calls &amp; confidence</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-data">argus-data</a> — data bundle</li>
+          <li><a href="https://github.com/bbeckley-hub/argus-code">argus-code</a> — pipeline &amp; site generators</li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <div class="sf-head">Cite &amp; Contact</div>
+        <ul>
+          <li><a href="mailto:brownbeckley94@gmail.com">brownbeckley94@gmail.com</a></li>
+          <li><a href="https://github.com/bbeckley-hub/pseuda/issues">Report an issue</a></li>
+          <li><a href="manual.html">CLI manual</a> · <a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sf-band"><strong>Acknowledgements</strong> — The authors wish to acknowledge the University of Ghana for providing the computing resource for this work. Typing was performed on the <a href="https://www.waccbip.org/research/scientific-technology-systems/high-performance-computing">WACCBIP High-Performance Computing facility (cluster Zuputo)</a>. Genome assemblies and metadata were retrieved from NCBI (GenBank/RefSeq).</div>
+    <div class="sf-band"><strong>Funding</strong> — PSEUDA is an independent, unfunded project, developed and maintained by a single author.</div>
+    <div class="sf-bottom">
+      <span class="sf-legal">© 2026 Brown Beckley · <a href="https://github.com/bbeckley-hub/pseuda/blob/main/LICENSE">MIT License</a></span>
+      <span class="sf-legal">Updated <span id="generated-at"></span></span>
+      <span class="sf-legal">Web figures may differ slightly from the shipped data bundle.</span>
+    </div>
+  </div>
 </footer>
+
+<button class="to-top" id="to-top" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+function copyCode(btn) {
+    const pre = btn.nextElementSibling;
+    const text = pre.innerText.replace(/^\$ /gm, '').replace(/^# .*$/gm, '').trim();
+    navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = '✓ Copied';
+        btn.classList.add('copied');
+        setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove('copied');
+        }, 1500);
+    });
+}
+const sections = document.querySelectorAll('.manual-section');
+const tocLinks = document.querySelectorAll('.toc a');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const id = entry.target.id;
+            tocLinks.forEach(a => {
+                a.style.background = a.getAttribute('href') === '#' + id ? 'rgba(6,182,212,0.15)' : '';
+                a.style.color = a.getAttribute('href') === '#' + id ? 'var(--navy)' : '';
+                a.style.fontWeight = a.getAttribute('href') === '#' + id ? '700' : '';
+            });
+        }
+    });
+}, { rootMargin: '-100px 0px -80% 0px' });
+sections.forEach(s => observer.observe(s));
+
+const toTopBtn = document.getElementById('to-top');
+const toggleToTop = () => toTopBtn.classList.toggle('visible', window.scrollY > 600);
+window.addEventListener('scroll', toggleToTop, { passive: true });
+toggleToTop();
+toTopBtn.addEventListener('click', () => window.scrollTo(0, 0));
+</script>
 
 </body>
 </html>
