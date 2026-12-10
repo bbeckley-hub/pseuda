@@ -8,7 +8,7 @@
 
 *One database. Every typing module. Every genome geolocated. Every interface, web and terminal.*
 
-[![Live Site](https://img.shields.io/badge/🌐_Live_Site-d4af37?style=for-the-badge)](https://argus-db.orgpseuda/)
+[![Live Site](https://img.shields.io/badge/🌐_Live_Site-d4af37?style=for-the-badge)](https://argus-db.org/pseuda/)
 [![Site Build](https://img.shields.io/badge/Site_Build-v0.2.1-2ea043?style=for-the-badge)](#)
 [![Genomes](https://img.shields.io/badge/Genomes-59,404-blue?style=for-the-badge)](#)
 [![Typed_Genomes](https://img.shields.io/badge/Typed_Genomes-44,873-orange?style=for-the-badge)](#)
@@ -21,21 +21,21 @@
 [![Part of ARGUS](https://img.shields.io/badge/Part%20of-ARGUS-0a1628?style=for-the-badge)](https://argus-db.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-[**🏠 Home**](https://argus-db.orgpseuda/) ·
-[**🧫 MLST**](https://argus-db.orgpseuda/pages/mlst.html) ·
-[**🧫 PAST**](https://argus-db.orgpseuda/pages/past.html) ·
-[**🧬 MASTER**](https://argus-db.orgpseuda/pages/master.html) ·
-[**💊 AMR**](https://argus-db.orgpseuda/pages/amr.html) ·
-[**🦠 Virulence**](https://argus-db.orgpseuda/pages/vir.html) ·
-[**🧬 Plasmids**](https://argus-db.orgpseuda/pages/plasmid.html) ·
-[**📈 Trends**](https://argus-db.orgpseuda/trends.html) ·
-[**⚖️ Compare**](https://argus-db.orgpseuda/compare.html) ·
-[**🌍 Geography**](https://argus-db.orgpseuda/geography.html) ·
-[**📊 Statistics**](https://argus-db.orgpseuda/statistics.html) ·
-[**🧭 Lineages**](https://argus-db.orgpseuda/lineages.html) ·
-[**📥 Downloads**](https://argus-db.orgpseuda/downloads.html) ·
-[**⌨️ CLI Manual**](https://argus-db.orgpseuda/manual.html) ·
-[**ℹ️ About**](https://argus-db.orgpseuda/about.html)
+[**🏠 Home**](https://argus-db.org/pseuda/) ·
+[**🧫 MLST**](https://argus-db.org/pseuda/pages/mlst.html) ·
+[**🧫 PAST**](https://argus-db.org/pseuda/pages/past.html) ·
+[**🧬 MASTER**](https://argus-db.org/pseuda/pages/master.html) ·
+[**💊 AMR**](https://argus-db.org/pseuda/pages/amr.html) ·
+[**🦠 Virulence**](https://argus-db.org/pseuda/pages/vir.html) ·
+[**🧬 Plasmids**](https://argus-db.org/pseuda/pages/plasmid.html) ·
+[**📈 Trends**](https://argus-db.org/pseuda/trends.html) ·
+[**⚖️ Compare**](https://argus-db.org/pseuda/compare.html) ·
+[**🌍 Geography**](https://argus-db.org/pseuda/geography.html) ·
+[**📊 Statistics**](https://argus-db.org/pseuda/statistics.html) ·
+[**🧭 Lineages**](https://argus-db.org/pseuda/lineages.html) ·
+[**📥 Downloads**](https://argus-db.org/pseuda/downloads.html) ·
+[**⌨️ CLI Manual**](https://argus-db.org/pseuda/manual.html) ·
+[**ℹ️ About**](https://argus-db.org/pseuda/about.html)
 
 </div>
 
@@ -62,7 +62,7 @@ The data are public, but the workflow is fragmented. PSEUDA exists to remove tha
 
 ---
 
-## 💡 The Solution: PSEUDA (https://argus-db.orgpseuda/)
+## 💡 The Solution: PSEUDA (https://argus-db.org/pseuda/)
 
 **PSEUDA** compiles metadata, quality control, MLST, PAST O-serotyping, AMR genes, virulence genes, and plasmid replicons for public *Pseudomonas aeruginosa* genomes into a **single, queryable interface**.
 
@@ -540,7 +540,7 @@ See [LICENSE](LICENSE) for details.
 
 *Turning fragmented *Pseudomonas aeruginosa* genomic data into coherent surveillance.*
 
-[**🏠 PSEUDA**](https://argus-db.orgpseuda/) ·
+[**🏠 PSEUDA**](https://argus-db.org/pseuda/) ·
 [**👁️ ARGUS**](https://argus-db.org/) ·
 [**🦖 SAURUS**](https://saurus-db.org/)
 
