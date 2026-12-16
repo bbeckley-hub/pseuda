@@ -8,8 +8,8 @@
 
 *One database. Every typing module. Every genome geolocated. Every interface, web and terminal.*
 
-[![Live Site](https://img.shields.io/badge/🌐_Live_Site-d4af37?style=for-the-badge)](https://argus-db.orgpseuda/)
-[![Site Build](https://img.shields.io/badge/Site_Build-v0.2.1-2ea043?style=for-the-badge)](#)
+[![Live Site](https://img.shields.io/badge/🌐_Live_Site-d4af37?style=for-the-badge)](https://argus-db.org/pseuda/)
+[![Site Build](https://img.shields.io/badge/Site_Build-v0.2.2-2ea043?style=for-the-badge)](#)
 [![Genomes](https://img.shields.io/badge/Genomes-59,404-blue?style=for-the-badge)](#)
 [![Typed_Genomes](https://img.shields.io/badge/Typed_Genomes-44,873-orange?style=for-the-badge)](#)
 [![MLST_Types](https://img.shields.io/badge/MLST_Types-2,857-purple?style=for-the-badge)](#)
@@ -21,21 +21,21 @@
 [![Part of ARGUS](https://img.shields.io/badge/Part%20of-ARGUS-0a1628?style=for-the-badge)](https://argus-db.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-[**🏠 Home**](https://argus-db.orgpseuda/) ·
-[**🧫 MLST**](https://argus-db.orgpseuda/pages/mlst.html) ·
-[**🧫 PAST**](https://argus-db.orgpseuda/pages/past.html) ·
-[**🧬 MASTER**](https://argus-db.orgpseuda/pages/master.html) ·
-[**💊 AMR**](https://argus-db.orgpseuda/pages/amr.html) ·
-[**🦠 Virulence**](https://argus-db.orgpseuda/pages/vir.html) ·
-[**🧬 Plasmids**](https://argus-db.orgpseuda/pages/plasmid.html) ·
-[**📈 Trends**](https://argus-db.orgpseuda/trends.html) ·
-[**⚖️ Compare**](https://argus-db.orgpseuda/compare.html) ·
-[**🌍 Geography**](https://argus-db.orgpseuda/geography.html) ·
-[**📊 Statistics**](https://argus-db.orgpseuda/statistics.html) ·
-[**🧭 Lineages**](https://argus-db.orgpseuda/lineages.html) ·
-[**📥 Downloads**](https://argus-db.orgpseuda/downloads.html) ·
-[**⌨️ CLI Manual**](https://argus-db.orgpseuda/manual.html) ·
-[**ℹ️ About**](https://argus-db.orgpseuda/about.html)
+[**🏠 Home**](https://argus-db.org/pseuda/) ·
+[**🧫 MLST**](https://argus-db.org/pseuda/pages/mlst.html) ·
+[**🧫 PAST**](https://argus-db.org/pseuda/pages/past.html) ·
+[**🧬 MASTER**](https://argus-db.org/pseuda/pages/master.html) ·
+[**💊 AMR**](https://argus-db.org/pseuda/pages/amr.html) ·
+[**🦠 Virulence**](https://argus-db.org/pseuda/pages/vir.html) ·
+[**🧬 Plasmids**](https://argus-db.org/pseuda/pages/plasmid.html) ·
+[**📈 Trends**](https://argus-db.org/pseuda/trends.html) ·
+[**⚖️ Compare**](https://argus-db.org/pseuda/compare.html) ·
+[**🌍 Geography**](https://argus-db.org/pseuda/geography.html) ·
+[**📊 Statistics**](https://argus-db.org/pseuda/statistics.html) ·
+[**🧭 Lineages**](https://argus-db.org/pseuda/lineages.html) ·
+[**📥 Downloads**](https://argus-db.org/pseuda/downloads.html) ·
+[**⌨️ CLI Manual**](https://argus-db.org/pseuda/manual.html) ·
+[**ℹ️ About**](https://argus-db.org/pseuda/about.html)
 
 </div>
 
@@ -62,7 +62,7 @@ The data are public, but the workflow is fragmented. PSEUDA exists to remove tha
 
 ---
 
-## 💡 The Solution: PSEUDA (https://argus-db.orgpseuda/)
+## 💡 The Solution: PSEUDA (https://argus-db.org/pseuda/)
 
 **PSEUDA** compiles metadata, quality control, MLST, PAST O-serotyping, AMR genes, virulence genes, and plasmid replicons for public *Pseudomonas aeruginosa* genomes into a **single, queryable interface**.
 
@@ -75,16 +75,63 @@ The current build provides a complete metadata foundation for **59,404 genomes**
 | **Typing** | MLST (Pasteur) · PAST O-serotype · ST × O-serotype matrix · high-risk-clone flagging |
 | **Genes** | AMR · Virulence · Plasmid replicons |
 | **Epidemiology** | Country · isolation source · host · collection year · temporal trends |
-| **Retrieval** | Search · filter · 5-mode group comparison · export accession lists |
+| **Retrieval** | Search · filter · 5-mode group comparison · export accession lists · one-click NCBI links |
 
 > **The core deliverable is accession retrieval.**
 
 ---
 
-## 🆕 What's New in This Build (site v0.2.1)
+## 🆕 What's New in This Build (site v0.2.2)
 
 <details open>
-<summary><b>🧫 Typing layer expanded to 44,873 genomes (75.5% of the index)</b></summary>
+<summary><b>🔗 Clickable NCBI links on all seven retrieval pages</b></summary>
+
+<br>
+
+Every identifier in the MLST, PAST, MASTER, AMR, Virulence, Plasmids, and Geography tables is now a direct link to the matching NCBI page, opening in a new tab:
+
+| Column | Destination |
+|---|---|
+| Assembly accession (GCA) | NCBI Datasets genome page |
+| RefSeq (GCF) | NCBI Datasets genome page |
+| BioSample | NCBI BioSample |
+| BioProject | NCBI BioProject |
+| WGS project | NCBI Nucleotide (nuccore) |
+
+Retrieval is now a two-step flow: filter the table, then click straight through to the genome record or feed the exported accession list to `datasets download genome accession`.
+
+</details>
+
+<details open>
+<summary><b>🌍 Geography v3.1: searchable filters, Show all / Reset, raw source column</b></summary>
+
+<br>
+
+- **Searchable filter dropdowns** — click any filter (continent, country, source, host, assembly level, platform) and type to narrow a scrollable option panel. Value caps are gone: every country, source, host, and platform is listed, sorted most-genomes-first.
+- **Show all / Reset** buttons in the ⚙ Columns panel — show every QC and provenance column at once, or restore the default view. Column choices remain remembered between visits.
+- **Source (raw)** — a new toggleable column showing the untouched NCBI isolation-source string alongside the normalized value.
+- **Full NCBI link set** — Geography is the richest page yet: accessions, GCF, GCA, BioSample, BioProject, and WGS projects are all clickable.
+
+</details>
+
+<details open>
+<summary><b>🔁 Incremental data mergers: batches are now deletable</b></summary>
+
+<br>
+
+`merge_genes.py` and `merge_plasmids.py` treat the existing merged TSVs as the source of truth for what is already typed:
+
+- Already-typed accessions are skipped during batch parsing (no re-work, no double-counting).
+- New accessions are merged into the old rows, and all outputs (including `plasmid_genome_summary.tsv`) are rewritten from the union.
+- Previous outputs are backed up as `*.pre-merge.bak` before every overwrite.
+- Re-running with no new batches reports exactly **0 new accessions**.
+
+This means raw batch results can be deleted or archived after merging. `--rebuild` restores the old from-scratch behavior when needed.
+
+</details>
+
+<details>
+<summary><b>🧫 Typing layer: 44,873 genomes (75.5% of the index)</b></summary>
 
 <br>
 
@@ -102,7 +149,7 @@ The most common type is **ST235** (2,870 genomes · 6.6%) and the most common O-
 
 </details>
 
-<details open>
+<details>
 <summary><b>🧬 Plasmid replicon module: 71 replicons across 2,915 genomes</b></summary>
 
 <br>
@@ -111,8 +158,8 @@ A third gene layer joins AMR and virulence: plasmid replicon calls, stored in th
 
 </details>
 
-<details open>
-<summary><b>🆕 Four new interactive pages</b></summary>
+<details>
+<summary><b>🆕 Four interactive analysis pages</b></summary>
 
 <br>
 
@@ -215,7 +262,7 @@ PSEUDA is being built incrementally toward a single milestone: **the complete ty
 | Milestone | Scope | Status |
 |---|---|---|
 | **v0.1** | 59,404 metadata-indexed genomes · first 999-genome typed batch · AMR and virulence integration · full static site | ✅ **done** |
-| **v0.2** | Typing expansion to **44,873 genomes (75.5%)** · plasmid replicon module · Trends / Compare / Lineages / Plasmids pages · chunked-data architecture · deterministic build gate | 🚧 **CURRENT** |
+| **v0.2** | Typing expansion to **44,873 genomes (75.5%)** · plasmid replicon module · Trends / Compare / Lineages / Plasmids pages · chunked-data architecture · clickable NCBI links on every page · searchable geography filters · incremental mergers | 🚧 **CURRENT** |
 | **v0.3** | **PSEUDA CLI v0.1.0** · **SRA run accession IDs** in the metadata layer | 🔜 **next** |
 | **v0.4** | Additional typing schemes · phage and mobile-element context · population-structure depth | 📋 planned |
 | **v1.0** | Comprehensive coverage of public *P. aeruginosa* genomes · frozen versioned release | 🎯 target |
@@ -235,7 +282,7 @@ PSEUDA is being built incrementally toward a single milestone: **the complete ty
 - **Master typing page** — MLST + PAST + metadata + high-risk flag in one table
 - **MLST × O-serotype matrix**
 - **Continent, country, source, and decade filters**
-- **Sortable and filterable tables**
+- **Clickable NCBI links on every identifier**
 - **Accession-list export**
 
 </td>
@@ -247,7 +294,7 @@ PSEUDA is being built incrementally toward a single milestone: **the complete ty
 - **Curated headline gene panels**
 - **Gene-frequency tables**
 - **Gene × ST / O-serotype / geography joins**
-- **Accession-list export**
+- **Clickable accession links to NCBI Datasets**
 - **Long-format, pivot-ready data**
 
 </td>
@@ -271,6 +318,7 @@ PSEUDA is being built incrementally toward a single milestone: **the complete ty
 - **118 countries**, **22 source categories**
 - **1900–2026 collection timeline**
 - **Interactive geographic map** with chunked genome loading
+- **Searchable filter dropdowns** with no value caps
 - **CheckM quality dashboard**
 - **RefSeq coverage dashboard**
 
@@ -293,6 +341,7 @@ PSEUDA is being built incrementally toward a single milestone: **the complete ty
 
 - **One-command full rebuild** — `python3 merged/build_all.py` (14 steps)
 - **Determinism gate** — `python3 merged/build_all.py --check` runs everything twice and md5-compares all 15 pages
+- **Incremental mergers** — type new genomes in batches, merge, then delete the batches
 - Modular pure-Python generators, no framework
 - Static HTML output, no database server required
 - Deployable to GitHub Pages or any static host
@@ -328,7 +377,7 @@ http://localhost:8000/
 1. Open the **Compare** page, mode **O-serotype**, and profile **O11** — or go straight to retrieval:
 2. Open the **PAST** page and filter `O-serotype = O11`.
 3. Add `Source = clinical`.
-4. Export the accession list.
+4. Click any accession to inspect its NCBI record, or export the accession list.
 5. Feed it to NCBI:
 
 ```bash
@@ -342,7 +391,7 @@ datasets download genome accession --inputfile accessions.txt
 1. Open the **MASTER** page.
 2. Filter `MLST = ST235`.
 3. Filter `O-serotype = O11`.
-4. Inspect geography, source, host, collection year, and QC status.
+4. Inspect geography, source, host, collection year, and QC status — every accession, BioSample, and BioProject links straight to NCBI.
 5. Export the accession list.
 
 The current build contains **2,688 ST235 · O11 genomes**.
@@ -446,6 +495,8 @@ pseuda/
     ├── generate_manual.py
     ├── generate_about.py
     ├── merge_metadata.py
+    ├── merge_genes.py             # incremental AMR + virulence merger
+    ├── merge_plasmids.py          # incremental plasmid merger
     └── *.tsv                      # merged, analysis-ready tables
 ```
 
@@ -480,6 +531,18 @@ python3 merged/generate_lineages.py
 python3 merged/generate_downloads.py
 python3 merged/generate_manual.py
 python3 merged/generate_about.py
+```
+
+### Adding new genomes (incremental workflow)
+
+```bash
+# 1. Type new genomes → results land in batches/batch_N/
+# 2. Merge (only NEW accessions are added; existing rows are untouched)
+python3 merged/merge_genes.py
+python3 merged/merge_plasmids.py
+# 3. Batch files can now be deleted or archived
+# 4. Rebuild the site
+python3 merged/build_all.py
 ```
 
 ---
@@ -540,7 +603,7 @@ See [LICENSE](LICENSE) for details.
 
 *Turning fragmented *Pseudomonas aeruginosa* genomic data into coherent surveillance.*
 
-[**🏠 PSEUDA**](https://argus-db.orgpseuda/) ·
+[**🏠 PSEUDA**](https://argus-db.org/pseuda/) ·
 [**👁️ ARGUS**](https://argus-db.org/) ·
 [**🦖 SAURUS**](https://saurus-db.org/)
 
