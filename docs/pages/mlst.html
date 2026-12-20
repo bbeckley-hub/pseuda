@@ -243,7 +243,8 @@ tbody tr.selected td{background:#cffafe !important;}
                     subset you plan to download.</li>
                 <li><strong>Every accession is a link.</strong> Accession cells open that genome's
                     record at NCBI (Datasets). Toggle BioSample, BioProject, WGS project,
-                    GCA and GCF on in <strong>⚙ Columns</strong> to link out from those too —
+                    GCA, GCF, SRA run, SRA experiment and SRA sample on in
+                    <strong>⚙ Columns</strong> to link out from those too —
                     everything opens in a new tab.</li>
                 <li><strong>Downloading genomes:</strong> export with <strong>🧬 Accessions</strong>,
                     then run
@@ -344,7 +345,7 @@ tbody tr.selected td{background:#cffafe !important;}
             <table id="data-table">
                 <thead id="table-head"></thead>
                 <tbody id="table-body">
-                    <tr><td colspan="31" class="loading-cell">Loading genomes…</td></tr>
+                    <tr><td colspan="34" class="loading-cell">Loading genomes…</td></tr>
                 </tbody>
             </table>
         </div>
@@ -433,9 +434,9 @@ const MANIFEST_URL = 'data/mlst_manifest.json';
 function chunkUrl(i) {
     return 'data/mlst_genomes.' + String(i).padStart(3, '0') + '.json';
 }
-const COLUMNS = [["accession", "Accession", "string"], ["ST_display", "ST", "string"], ["MLST_Status", "Status", "string"], ["Confidence", "Confidence", "string"], ["Allele_Profile", "Allele Profile", "string"], ["continent", "Continent", "string"], ["country", "Country", "string"], ["source", "Source", "string"], ["year", "Collection Year", "string"], ["strain", "Strain", "string"], ["host", "Host", "string"], ["assembly_level", "Assembly", "string"], ["gcf_status", "RefSeq", "string"], ["checkm_completeness", "CheckM comp. (%)", "number"], ["checkm_contamination", "CheckM contam. (%)", "number"], ["checkm_marker_set", "CheckM lineage", "string"], ["gc_percent", "GC %", "number"], ["total_length", "Total (bp)", "number"], ["n_contigs", "Contigs", "number"], ["n_scaffolds", "Scaffolds", "number"], ["n50_contig", "N50 contig", "number"], ["n50_scaffold", "N50 scaffold", "number"], ["seq_tech", "Seq. tech", "string"], ["submitter", "Submitter", "string"], ["seq_rel_date", "Release date", "string"], ["wgs_project", "WGS project", "string"], ["biosample", "BioSample", "string"], ["bioproject", "BioProject", "string"], ["gca_accession", "GCA accession", "string"], ["gcf_accession", "GCF accession", "string"]];
-const HIDDEN_DEFAULT = new Set(["bioproject", "biosample", "checkm_completeness", "checkm_contamination", "checkm_marker_set", "gc_percent", "gca_accession", "gcf_accession", "gcf_status", "n50_contig", "n50_scaffold", "n_contigs", "n_scaffolds", "seq_rel_date", "seq_tech", "submitter", "total_length", "wgs_project"]);
-const COL_KEY = 'pseuda_mlst_cols_v2';
+const COLUMNS = [["accession", "Accession", "string"], ["ST_display", "ST", "string"], ["MLST_Status", "Status", "string"], ["Confidence", "Confidence", "string"], ["Allele_Profile", "Allele Profile", "string"], ["continent", "Continent", "string"], ["country", "Country", "string"], ["source", "Source", "string"], ["year", "Collection Year", "string"], ["strain", "Strain", "string"], ["host", "Host", "string"], ["assembly_level", "Assembly", "string"], ["gcf_status", "RefSeq", "string"], ["checkm_completeness", "CheckM comp. (%)", "number"], ["checkm_contamination", "CheckM contam. (%)", "number"], ["checkm_marker_set", "CheckM lineage", "string"], ["gc_percent", "GC %", "number"], ["total_length", "Total (bp)", "number"], ["n_contigs", "Contigs", "number"], ["n_scaffolds", "Scaffolds", "number"], ["n50_contig", "N50 contig", "number"], ["n50_scaffold", "N50 scaffold", "number"], ["seq_tech", "Seq. tech", "string"], ["submitter", "Submitter", "string"], ["seq_rel_date", "Release date", "string"], ["wgs_project", "WGS project", "string"], ["biosample", "BioSample", "string"], ["bioproject", "BioProject", "string"], ["gca_accession", "GCA accession", "string"], ["gcf_accession", "GCF accession", "string"], ["sra_run", "SRA run", "string"], ["sra_experiment", "SRA experiment", "string"], ["sra_sample", "SRA sample", "string"]];
+const HIDDEN_DEFAULT = new Set(["bioproject", "biosample", "checkm_completeness", "checkm_contamination", "checkm_marker_set", "gc_percent", "gca_accession", "gcf_accession", "gcf_status", "n50_contig", "n50_scaffold", "n_contigs", "n_scaffolds", "seq_rel_date", "seq_tech", "sra_experiment", "sra_run", "sra_sample", "submitter", "total_length", "wgs_project"]);
+const COL_KEY = 'pseuda_mlst_cols_v3';
 
 const COL_TYPE = {};
 COLUMNS.forEach(c => { COL_TYPE[c[0]] = c[2] || 'string'; });
@@ -444,13 +445,24 @@ const NCBI_URLS = {
     accession:  'https://www.ncbi.nlm.nih.gov/datasets/genome/',
     biosample:  'https://www.ncbi.nlm.nih.gov/biosample/',
     bioproject: 'https://www.ncbi.nlm.nih.gov/bioproject/',
-    wgs:        'https://www.ncbi.nlm.nih.gov/nuccore/'
+    wgs:        'https://www.ncbi.nlm.nih.gov/nuccore/',
+    sra_run:        'https://www.ncbi.nlm.nih.gov/sra/',
+    sra_experiment: 'https://www.ncbi.nlm.nih.gov/sra/',
+    sra_sample:     'https://www.ncbi.nlm.nih.gov/sra/'
 };
 function ncbiLink(v, base) {
-    if (!v || v === 'NA' || v.toLowerCase() === 'na' || v === '—')
+    const raw = String(v ?? '').trim();
+    if (!raw || raw === '—' || /^(na|n\/a|none|unknown|missing)$/i.test(raw))
         return '<span class="cc-na">—</span>';
-    return '<a class="ext-link" target="_blank" rel="noopener" href="'
-        + base + encodeURIComponent(v) + '">' + esc(v) + '</a>';
+    const values = raw.split(/[,;\s]+/)
+        .map(x => x.trim())
+        .filter(x => x && !/^(na|n\/a|none|unknown|missing)$/i.test(x));
+    if (!values.length)
+        return '<span class="cc-na">—</span>';
+    return values.map(x =>
+        '<a class="ext-link" target="_blank" rel="noopener" href="'
+        + base + encodeURIComponent(x) + '">' + esc(x) + '</a>'
+    ).join(', ');
 }
 
 let STATS = {};
@@ -757,6 +769,8 @@ function formatCell(key, val) {
     if (key === 'wgs_project') return ncbiLink(v, NCBI_URLS.wgs);
     if (key === 'gca_accession' || key === 'gcf_accession')
         return ncbiLink(v, NCBI_URLS.accession);
+    if (['sra_run', 'sra_experiment', 'sra_sample'].includes(key))
+        return ncbiLink(v, NCBI_URLS[key]);
     if (key === 'ST_display') {
         if (v === 'Not Assigned' || na) return '<span class="cc-na">Not Assigned</span>';
         return '<span class="st-pill">' + esc(v) + '</span>';

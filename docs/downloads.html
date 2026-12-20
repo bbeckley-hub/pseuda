@@ -253,9 +253,9 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
         <div class="stat-row">
             <div class="stat-card"><div class="value">59,404</div><div class="label">Total Genomes</div></div>
             <div class="stat-card"><div class="value">59,409</div><div class="label">MLST-Typed</div></div>
-            <div class="stat-card"><div class="value">29,788</div><div class="label">AMR-Annotated</div></div>
-            <div class="stat-card"><div class="value">29,795</div><div class="label">VF-Annotated</div></div>
-            <div class="stat-card"><div class="value">2,915</div><div class="label">Replicon-Typed</div></div>
+            <div class="stat-card"><div class="value">44,321</div><div class="label">AMR-Annotated</div></div>
+            <div class="stat-card"><div class="value">44,330</div><div class="label">VF-Annotated</div></div>
+            <div class="stat-card"><div class="value">4,507</div><div class="label">Replicon-Typed</div></div>
             <div class="stat-card highlight"><div class="value">10</div><div class="label">Data Files</div></div>
         </div>
     </div>
@@ -268,8 +268,8 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
         All <strong>59,404</strong> genomes are present in <strong>metadata.tsv</strong>
         (country, source, host, year, CheckM, BUSCO, GC%, N50, accessions). Pasteur MLST and
         PAST serotyping are typed on <strong>59,409</strong> genomes; AMR annotations cover
-        <strong>29,788</strong> genomes, virulence factors <strong>29,795</strong> and plasmid
-        replicons <strong>2,915</strong>, and will fill in as PseudoScope processing completes.
+        <strong>44,321</strong> genomes, virulence factors <strong>44,330</strong> and plasmid
+        replicons <strong>4,507</strong>, and will fill in as PseudoScope processing completes.
         Each regeneration of these files updates sizes and row counts automatically —
         no metadata schema changes needed.
     </div>
@@ -278,12 +278,12 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
         <div class="bulk-info">
             <h3>📦 Download everything in one click</h3>
             <p>
-                10 files · 1,483,153 total rows ·
-                <strong>8.0 MB</strong> as a single archive
+                10 files · 2,099,571 total rows ·
+                <strong>10.5 MB</strong> as a single archive
             </p>
         </div>
         <div class="bulk-actions">
-            <a class="bulk-btn primary" href="data/pseudoscope_data_all.zip" download>📦 Download all (8.0 MB)</a>
+            <a class="bulk-btn primary" href="data/pseudoscope_data_all.zip" download>📦 Download all (10.5 MB)</a>
             <a class="bulk-btn secondary" href="#files">⬇ Pick individual files</a>
         </div>
     </div>
@@ -294,11 +294,11 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 60px; }
 <h2 class="section-title">Typing</h2>
 <table class="dl-table"><thead><tr><th>File</th><th>Description</th><th style="text-align:right;">Rows</th><th style="text-align:right;">Size (.gz)</th><th>Download</th></tr></thead><tbody><tr><td class="dl-fname">mlst_all.tsv</td><td class="dl-desc">Pasteur MLST — ST, MLST status, confidence, full allele profile per genome</td><td class="dl-rows">59,409</td><td class="dl-size">449.5 KB</td><td><a class="dl-btn" href="data/mlst_all.tsv.gz" download>⬇ Download</a></td></tr><tr><td class="dl-fname">past_all.tsv</td><td class="dl-desc">O-antigen serotype — Type, coverage, hits, status per genome</td><td class="dl-rows">59,409</td><td class="dl-size">235.9 KB</td><td><a class="dl-btn" href="data/past_all.tsv.gz" download>⬇ Download</a></td></tr></tbody></table>
 <h2 class="section-title">AMR</h2>
-<table class="dl-table"><thead><tr><th>File</th><th>Description</th><th style="text-align:right;">Rows</th><th style="text-align:right;">Size (.gz)</th><th>Download</th></tr></thead><tbody><tr><td class="dl-fname">amr_all.tsv</td><td class="dl-desc">One row per (genome x gene family) — variant-collapsed, cross-database deduplicated, with sources and raw variant names</td><td class="dl-rows">181,666</td><td class="dl-size">859.3 KB</td><td><a class="dl-btn" href="data/amr_all.tsv.gz" download>⬇ Download</a></td></tr><tr><td class="dl-fname">amr_gene_freq.tsv</td><td class="dl-desc">One row per gene family — num_genomes, prevalence %, occurrences</td><td class="dl-rows">93</td><td class="dl-size">874 B</td><td><a class="dl-btn" href="data/amr_gene_freq.tsv.gz" download>⬇ Download</a></td></tr></tbody></table>
+<table class="dl-table"><thead><tr><th>File</th><th>Description</th><th style="text-align:right;">Rows</th><th style="text-align:right;">Size (.gz)</th><th>Download</th></tr></thead><tbody><tr><td class="dl-fname">amr_all.tsv</td><td class="dl-desc">One row per (genome x gene family) — variant-collapsed, cross-database deduplicated, with sources and raw variant names</td><td class="dl-rows">273,358</td><td class="dl-size">1.3 MB</td><td><a class="dl-btn" href="data/amr_all.tsv.gz" download>⬇ Download</a></td></tr><tr><td class="dl-fname">amr_gene_freq.tsv</td><td class="dl-desc">One row per gene family — num_genomes, prevalence %, occurrences</td><td class="dl-rows">93</td><td class="dl-size">911 B</td><td><a class="dl-btn" href="data/amr_gene_freq.tsv.gz" download>⬇ Download</a></td></tr></tbody></table>
 <h2 class="section-title">Virulence</h2>
-<table class="dl-table"><thead><tr><th>File</th><th>Description</th><th style="text-align:right;">Rows</th><th style="text-align:right;">Size (.gz)</th><th>Download</th></tr></thead><tbody><tr><td class="dl-fname">vir_all.tsv</td><td class="dl-desc">One row per (genome x gene family) — T3SS, T6SS, toxins, siderophores, biofilm, QS</td><td class="dl-rows">1,060,407</td><td class="dl-size">4.4 MB</td><td><a class="dl-btn" href="data/vir_all.tsv.gz" download>⬇ Download</a></td></tr><tr><td class="dl-fname">vir_gene_freq.tsv</td><td class="dl-desc">One row per gene family — num_genomes, prevalence %, occurrences</td><td class="dl-rows">52</td><td class="dl-size">576 B</td><td><a class="dl-btn" href="data/vir_gene_freq.tsv.gz" download>⬇ Download</a></td></tr></tbody></table>
+<table class="dl-table"><thead><tr><th>File</th><th>Description</th><th style="text-align:right;">Rows</th><th style="text-align:right;">Size (.gz)</th><th>Download</th></tr></thead><tbody><tr><td class="dl-fname">vir_all.tsv</td><td class="dl-desc">One row per (genome x gene family) — T3SS, T6SS, toxins, siderophores, biofilm, QS</td><td class="dl-rows">1,583,472</td><td class="dl-size">6.6 MB</td><td><a class="dl-btn" href="data/vir_all.tsv.gz" download>⬇ Download</a></td></tr><tr><td class="dl-fname">vir_gene_freq.tsv</td><td class="dl-desc">One row per gene family — num_genomes, prevalence %, occurrences</td><td class="dl-rows">52</td><td class="dl-size">593 B</td><td><a class="dl-btn" href="data/vir_gene_freq.tsv.gz" download>⬇ Download</a></td></tr></tbody></table>
 <h2 class="section-title">Plasmids</h2>
-<table class="dl-table"><thead><tr><th>File</th><th>Description</th><th style="text-align:right;">Rows</th><th style="text-align:right;">Size (.gz)</th><th>Download</th></tr></thead><tbody><tr><td class="dl-fname">plasmid_all.tsv</td><td class="dl-desc">One row per (genome x replicon family) — PlasmidFinder hits per genome</td><td class="dl-rows">3,238</td><td class="dl-size">33.9 KB</td><td><a class="dl-btn" href="data/plasmid_all.tsv.gz" download>⬇ Download</a></td></tr><tr><td class="dl-fname">plasmid_gene_freq.tsv</td><td class="dl-desc">One row per replicon family — num_genomes, prevalence %, occurrences</td><td class="dl-rows">71</td><td class="dl-size">570 B</td><td><a class="dl-btn" href="data/plasmid_gene_freq.tsv.gz" download>⬇ Download</a></td></tr></tbody></table>
+<table class="dl-table"><thead><tr><th>File</th><th>Description</th><th style="text-align:right;">Rows</th><th style="text-align:right;">Size (.gz)</th><th>Download</th></tr></thead><tbody><tr><td class="dl-fname">plasmid_all.tsv</td><td class="dl-desc">One row per (genome x replicon family) — PlasmidFinder hits per genome</td><td class="dl-rows">4,892</td><td class="dl-size">50.7 KB</td><td><a class="dl-btn" href="data/plasmid_all.tsv.gz" download>⬇ Download</a></td></tr><tr><td class="dl-fname">plasmid_gene_freq.tsv</td><td class="dl-desc">One row per replicon family — num_genomes, prevalence %, occurrences</td><td class="dl-rows">78</td><td class="dl-size">602 B</td><td><a class="dl-btn" href="data/plasmid_gene_freq.tsv.gz" download>⬇ Download</a></td></tr></tbody></table>
 
     </div>
 
