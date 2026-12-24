@@ -344,7 +344,7 @@ html{scroll-behavior:smooth;}
     <div class="manual-hero-inner">
         <h1>PSEUDA CLI Manual</h1>
         <p class="hero-sub">Query <em>P. aeruginosa</em> genomes from your terminal — typing, serotype, resistance, geography and quality in one command.</p>
-        <span class="hero-tag">v0.1.0  ·  data bundle v0.1.0  ·  ARGUS initiative  ·  MIT License</span>
+        <span class="hero-tag">v0.2.0  ·  data bundle v1.2.0  ·  ARGUS initiative  ·  MIT License</span>
         <div class="hero-cta">
             <a class="primary" href="#quickstart">🚀 Get Started</a>
             <a class="secondary" href="#examples">📚 Browse examples</a>
@@ -376,7 +376,7 @@ html{scroll-behavior:smooth;}
             </div>
 
             <div class="callout info">
-                <strong>Data versions:</strong> the CLI ships its own bundled dataset (v0.1.0).
+                <strong>Data versions:</strong> the CLI ships its own bundled dataset (v1.2.0).
                 Every count shown on this page comes from that bundle. The web resource may show
                 slightly different numbers because its merged dataset is newer — the counts here
                 always describe what your installed CLI will return.
@@ -384,30 +384,71 @@ html{scroll-behavior:smooth;}
         </section>
 
         <!-- ============ INSTALL ============ -->
+        <!-- ============ INSTALL ============ -->
+<!-- PSEUDA installation methods: PyPI, uv, pipx, Bioconda, Docker, source -->
         <section class="manual-section" id="install">
             <h2>📦 Installation</h2>
             <p>
-                PSEUDA CLI is a lightweight Python package. It requires <strong>Python 3.8+</strong>
-                and <code>pandas</code>. No other dependencies. No root access. The data bundle ships
-                with the CLI, so queries run locally with no API keys and no network access after install.
+                PSEUDA CLI is a lightweight Python package. It requires <strong>Python 3.9+</strong>
+                and <code>pandas</code>. No other dependencies. No root access.
+                The full <strong>59,409-genome dataset is bundled inside every distribution</strong>,
+                so queries run locally with no downloads, no API keys, and no network access after install.
             </p>
 
-            <h3>Install from source</h3>
-            <p>Clone the repository and install the CLI in editable mode:</p>
-            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">git clone https://github.com/bbeckley-hub/pseuda.git</span>
-<span class="prompt">$ </span><span class="cmd">cd pseuda</span>
-<span class="prompt">$ </span><span class="cmd">pip install -e pseuda-cli/</span></code></pre></div>
+            <p>
+                Choose whichever method fits your workflow. PyPI, uv, pipx, and Docker are available now.
+                The Bioconda command becomes available when the recipe merge lands.
+            </p>
 
-            <div class="callout info">
-                <strong>Coming later:</strong> <code>pip install pseuda-cli</code> (PyPI),
-                a Bioconda recipe, and a Docker image are planned for the first public release.
-                Until then, install from source.
+            <h3>pip (standard)</h3>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pip install pseuda-cli</span></code></pre></div>
+
+            <h3>uv (fastest)</h3>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">uv tool install pseuda-cli</span></code></pre></div>
+
+            <h3>pipx (isolated environment)</h3>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pipx install pseuda-cli</span></code></pre></div>
+
+            <h3>conda (Bioconda)</h3>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">conda install -c bioconda pseuda-cli</span>
+<span class="comment"># available after the Bioconda recipe is merged</span></code></pre></div>
+
+            <h3>Docker</h3>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">docker pull bbeckleyhub/pseuda-cli:latest</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">docker run --rm bbeckleyhub/pseuda-cli:latest --version</span></code></pre></div>
+
+            <h3>Install from source</h3>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">git clone https://github.com/bbeckley-hub/pseuda-cli.git</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">cd pseuda-cli</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pip install -e .</span></code></pre></div>
+
+            <h3>Offline install (HPC / no internet)</h3>
+            <p>
+                Download the data bundle once on any networked machine, then install
+                from the local zip on the HPC. The install is refused unless the
+                companion <code>.sha256</code> checksum file exists and matches:
+            </p>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda init --from-file pseuda-data.zip</span>
+<span class="comment"># requires pseuda-data.zip.sha256 alongside</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda init --from-file pseuda-data.zip --allow-unverified</span>
+<span class="comment"># only when the sidecar is genuinely unavailable</span></code></pre></div>
+            <div class="callout warn">
+                <strong>Checksum policy:</strong> a <em>mismatch</em> is always fatal.
+                Only a <em>missing</em> sidecar can be bypassed, and only with
+                <code>--allow-unverified</code>.
             </div>
 
             <h3>Verify the install</h3>
             <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --version</span></code></pre></div>
             <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --count</span></code></pre></div>
-            <p>You should see <code>884</code> — the number of ST235 genomes in the bundled data.</p>
+            <p>You should see <code>3,674</code> — the number of ST235 genomes in data bundle v1.2.0.</p>
+
+            <div class="callout info">
+                <strong>Data files:</strong> data bundle v1.2.0 contains 59,409 genomes and
+                46 master-table columns, including SRA run, experiment, and sample identifiers.
+                The data ships bundled inside the pip and Docker distributions. Run
+                <code>pseuda init</code> only when you want to refresh the bundle manually.
+            </div>
 
             <h3>Point it at your data</h3>
             <p>
@@ -427,7 +468,7 @@ html{scroll-behavior:smooth;}
             <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --about</span></code></pre></div>
             <p>Now try your first real query — count ST235 genomes:</p>
             <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --count</span></code></pre></div>
-            <p>You should see <code>884</code>. That is the number of ST235 genomes in the PSEUDA
+            <p>You should see <code>3,674</code>. That is the number of ST235 genomes in the PSEUDA
             data bundle on your machine right now.</p>
         </section>
 
@@ -449,7 +490,7 @@ html{scroll-behavior:smooth;}
                 cover the headline <em>P. aeruginosa</em> profiles — carbapenemase production,
                 the dominant MDR clone, the key serotype, and reference-grade genomes.
             </p>
-            <div class="sig-grid"><div class="sig-card" style="--sc: #06b6d4;"><div class="sc-name">CRPA</div><div class="sc-cmd"><code>pseuda --crab</code></div><div class="sc-sig">Carbapenemase-producing P. aeruginosa: any acquired IMP, VIM, NDM, KPC, GES or OXA-48-like carbapenemase. Intrinsic blaOXA-50 is excluded.</div></div><div class="sig-card" style="--sc: #0891b2;"><div class="sc-name">ST235</div><div class="sc-cmd"><code>pseuda --st 235</code></div><div class="sc-sig">The dominant MDR clone worldwide. Returns 884 genomes in the CLI data bundle v0.1.0.</div></div><div class="sig-card" style="--sc: #0e7490;"><div class="sc-name">Serotype O11</div><div class="sc-cmd"><code>pseuda --serotype O11</code></div><div class="sc-sig">PAst O11 -- strongly associated with invasive infection. Returns 2,795 genomes in the v0.1.0 bundle.</div></div><div class="sig-card" style="--sc: #155e75;"><div class="sc-name">Complete genomes</div><div class="sc-cmd"><code>pseuda --complete-only</code></div><div class="sc-sig">Only closed, complete genomes (assembly_level == 'Complete Genome') -- best for reference-grade work.</div></div></div>
+            <div class="sig-grid"><div class="sig-card" style="--sc: #06b6d4;"><div class="sc-name">CRPA</div><div class="sc-cmd"><code>pseuda --crab</code></div><div class="sc-sig">Carbapenemase-producing P. aeruginosa: any acquired IMP, VIM, NDM, KPC, GES or OXA-48-like carbapenemase. Intrinsic blaOXA-50 is excluded.</div></div><div class="sig-card" style="--sc: #0891b2;"><div class="sc-name">ST235</div><div class="sc-cmd"><code>pseuda --st 235</code></div><div class="sc-sig">The dominant MDR clone worldwide. Returns 3,674 genomes in the CLI data bundle v1.2.0.</div></div><div class="sig-card" style="--sc: #0e7490;"><div class="sc-name">Serotype O11</div><div class="sc-cmd"><code>pseuda --serotype O11</code></div><div class="sc-sig">PAst O11 -- strongly associated with invasive infection. Returns 13,148 genomes in the v1.2.0 bundle.</div></div><div class="sig-card" style="--sc: #155e75;"><div class="sc-name">Complete genomes</div><div class="sc-cmd"><code>pseuda --complete-only</code></div><div class="sc-sig">Only closed, complete genomes (assembly_level == 'Complete Genome') -- best for reference-grade work.</div></div></div>
 
             <h3>Refine a signature query</h3>
             <p>
@@ -470,7 +511,7 @@ html{scroll-behavior:smooth;}
                 Copy-paste any of these commands. Each is a real query against the bundled data.
                 The full list is also available in the terminal with <code>pseuda --examples</code>.
             </p>
-            <h3 id="ex-counting">📊 Counting Genomes</h3><p>Get a number fast -- perfect for checking how much data exists before you commit to downloading.</p><div class="example-list"><div class="example-item"><div class="ex-title">ST235 globally</div><div class="ex-desc">The world's dominant MDR P. aeruginosa clone.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --count</span></code></pre></div><div class="ex-note">💡 Returns 884 genomes (CLI data bundle v0.1.0).</div></div><div class="example-item"><div class="ex-title">Serotype O11</div><div class="ex-desc">The PAst O serotype most associated with invasive infection.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --serotype O11 --count</span></code></pre></div><div class="ex-note">💡 Returns 2,795 genomes (CLI data bundle v0.1.0).</div></div><div class="example-item"><div class="ex-title">Carbapenemase-producing genomes</div><div class="ex-desc">Any acquired IMP, VIM, NDM, KPC, GES or OXA-48-like carbapenemase. Intrinsic blaOXA-50 is excluded.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --crab --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Virulence gene exoS</div><div class="ex-desc">Count genomes carrying a specific VFDB gene.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --vir exoS --count</span></code></pre></div></div></div><h3 id="ex-export">📤 Exporting Accessions</h3><p>Every query exports a clean accession list. Request metadata tables and other formats in the same command with --format.</p><div class="example-list"><div class="example-item"><div class="ex-title">Plain-text accession list</div><div class="ex-desc">The format most downstream pipelines consume.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 -o st235.txt</span></code></pre></div></div><div class="example-item"><div class="ex-title">Metadata table AND accession list together</div><div class="ex-desc">One command, two files: verify the rows, then feed the list downstream.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --crab --format tsv,accession -o crab_results</span></code></pre></div></div><div class="example-item"><div class="ex-title">Three formats at once</div><div class="ex-desc">CSV + JSON + accession list from a single run.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --amr blaVIM --format csv,json,accession -o vim</span></code></pre></div></div></div><h3 id="ex-typing">🧬 Typing Filters</h3><p>Species typing in PSEUDA is Pasteur ST + PAst O serotype. Combining --st and --serotype is an AND query.</p><div class="example-list"><div class="example-item"><div class="ex-title">Combined typing (ST + serotype)</div><div class="ex-desc">Genomes that are both ST235 and O11.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --serotype O11 --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Boolean: ST235 or ST253, excluding NDM carriers</div><div class="ex-desc">Commas mean OR inside one flag; --not-* drops genomes matching any listed value.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235,ST253 --not-amr blaNDM --count</span></code></pre></div></div></div><h3 id="ex-geo">🌍 Geography and Source</h3><p>Combine continent, country, region, source, host, super-group and year -- the core of surveillance queries.</p><div class="example-list"><div class="example-item"><div class="ex-title">All genomes from Europe</div><div class="ex-desc">The largest regional slice of the database.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --continent Europe --count</span></code></pre></div><div class="ex-note">💡 Returns 12,532 genomes (CLI data bundle v0.1.0).</div></div><div class="example-item"><div class="ex-title">Bloodstream isolates from Brazil</div><div class="ex-desc">Country + isolation source in one query.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --country Brazil --source blood --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">A specific region</div><div class="ex-desc">Region values can be sub-country locations; quote values with spaces.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --region &quot;Hyogo prefecture&quot; --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">ICU super-group</div><div class="ex-desc">Super-group labels such as ICU or Environmental.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --super-group ICU --count</span></code></pre></div></div></div><h3 id="ex-resistance">💊 Resistance and Gene Content</h3><p>Filter by gene content across the AMR, virulence and plasmid modules. Match ALL (default) or ANY with --any.</p><div class="example-list"><div class="example-item"><div class="ex-title">VIM producers</div><div class="ex-desc">Genomes carrying the blaVIM metallo-beta-lactamase.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --amr blaVIM --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Match ANY of several genes</div><div class="ex-desc">blaVIM OR blaIMP -- the union set.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --amr blaVIM,blaIMP --any --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Plasmid replicon filter</div><div class="ex-desc">Find genomes carrying a specific plasmid replicon.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --plasmid IncP1 --count</span></code></pre></div></div></div><h3 id="ex-quality">⚙️ Quality Filters</h3><p>Restrict to genomes that pass assembly and CheckM quality thresholds.</p><div class="example-list"><div class="example-item"><div class="ex-title">Only complete genomes</div><div class="ex-desc">assembly_level == 'Complete Genome' -- reference-grade only.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --complete-only --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Minimum CheckM completeness</div><div class="ex-desc">Genomes without a CheckM estimate are excluded.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --min-completeness 95 --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Complete and clean</div><div class="ex-desc">Quality filters combine freely with every other flag.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --complete-only --max-contamination 2 --count</span></code></pre></div></div></div><h3 id="ex-exploring">🔍 Exploring the Data</h3><p>Not sure which values exist? --list prints the unique values of any supported field. The fastest cure for a query that returns 0.</p><div class="example-list"><div class="example-item"><div class="ex-title">List all Pasteur STs</div><div class="ex-desc">Every sequence type present in the bundle.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --list st</span></code></pre></div><div class="ex-note">💡 Use these exact strings in --st and --not-st.</div></div><div class="example-item"><div class="ex-title">List countries</div><div class="ex-desc">The exact country strings --list prints are the ones --country matches.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --list country</span></code></pre></div></div></div>
+            <h3 id="ex-counting">📊 Counting Genomes</h3><p>Get a number fast -- perfect for checking how much data exists before you commit to downloading.</p><div class="example-list"><div class="example-item"><div class="ex-title">ST235 globally</div><div class="ex-desc">The world's dominant MDR P. aeruginosa clone.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --count</span></code></pre></div><div class="ex-note">💡 Returns 3,674 genomes (CLI data bundle v1.2.0).</div></div><div class="example-item"><div class="ex-title">Serotype O11</div><div class="ex-desc">The PAst O serotype most associated with invasive infection.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --serotype O11 --count</span></code></pre></div><div class="ex-note">💡 Returns 13,148 genomes (CLI data bundle v1.2.0).</div></div><div class="example-item"><div class="ex-title">Carbapenemase-producing genomes</div><div class="ex-desc">Any acquired IMP, VIM, NDM, KPC, GES or OXA-48-like carbapenemase. Intrinsic blaOXA-50 is excluded.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --crab --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Virulence gene exoS</div><div class="ex-desc">Count genomes carrying a specific VFDB gene.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --vir exoS --count</span></code></pre></div></div></div><h3 id="ex-export">📤 Exporting Accessions</h3><p>Every query exports a clean accession list. Request metadata tables and other formats in the same command with --format.</p><div class="example-list"><div class="example-item"><div class="ex-title">Plain-text accession list</div><div class="ex-desc">The format most downstream pipelines consume.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 -o st235.txt</span></code></pre></div></div><div class="example-item"><div class="ex-title">Metadata table AND accession list together</div><div class="ex-desc">One command, two files: verify the rows, then feed the list downstream.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --crab --format tsv,accession -o crab_results</span></code></pre></div></div><div class="example-item"><div class="ex-title">Three formats at once</div><div class="ex-desc">CSV + JSON + accession list from a single run.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --amr blaVIM --format csv,json,accession -o vim</span></code></pre></div></div></div><h3 id="ex-typing">🧬 Typing Filters</h3><p>Species typing in PSEUDA is Pasteur ST + PAst O serotype. Combining --st and --serotype is an AND query.</p><div class="example-list"><div class="example-item"><div class="ex-title">Combined typing (ST + serotype)</div><div class="ex-desc">Genomes that are both ST235 and O11.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235 --serotype O11 --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Boolean: ST235 or ST253, excluding NDM carriers</div><div class="ex-desc">Commas mean OR inside one flag; --not-* drops genomes matching any listed value.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --st 235,ST253 --not-amr blaNDM --count</span></code></pre></div></div></div><h3 id="ex-geo">🌍 Geography and Source</h3><p>Combine continent, country, region, source, host, super-group and year -- the core of surveillance queries.</p><div class="example-list"><div class="example-item"><div class="ex-title">All genomes from Europe</div><div class="ex-desc">The largest regional slice of the database.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --continent Europe --count</span></code></pre></div><div class="ex-note">💡 Returns 12,532 genomes (CLI data bundle v1.2.0).</div></div><div class="example-item"><div class="ex-title">Bloodstream isolates from Brazil</div><div class="ex-desc">Country + isolation source in one query.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --country Brazil --source blood --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">A specific region</div><div class="ex-desc">Region values can be sub-country locations; quote values with spaces.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --region &quot;Hyogo prefecture&quot; --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">ICU super-group</div><div class="ex-desc">Super-group labels such as ICU or Environmental.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --super-group ICU --count</span></code></pre></div></div></div><h3 id="ex-resistance">💊 Resistance and Gene Content</h3><p>Filter by gene content across the AMR, virulence and plasmid modules. Match ALL (default) or ANY with --any.</p><div class="example-list"><div class="example-item"><div class="ex-title">VIM producers</div><div class="ex-desc">Genomes carrying the blaVIM metallo-beta-lactamase.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --amr blaVIM --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Match ANY of several genes</div><div class="ex-desc">blaVIM OR blaIMP -- the union set.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --amr blaVIM,blaIMP --any --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Plasmid replicon filter</div><div class="ex-desc">Find genomes carrying a specific plasmid replicon.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --plasmid IncP1 --count</span></code></pre></div></div></div><h3 id="ex-quality">⚙️ Quality Filters</h3><p>Restrict to genomes that pass assembly and CheckM quality thresholds.</p><div class="example-list"><div class="example-item"><div class="ex-title">Only complete genomes</div><div class="ex-desc">assembly_level == 'Complete Genome' -- reference-grade only.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --complete-only --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Minimum CheckM completeness</div><div class="ex-desc">Genomes without a CheckM estimate are excluded.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --min-completeness 95 --count</span></code></pre></div></div><div class="example-item"><div class="ex-title">Complete and clean</div><div class="ex-desc">Quality filters combine freely with every other flag.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --complete-only --max-contamination 2 --count</span></code></pre></div></div></div><h3 id="ex-exploring">🔍 Exploring the Data</h3><p>Not sure which values exist? --list prints the unique values of any supported field. The fastest cure for a query that returns 0.</p><div class="example-list"><div class="example-item"><div class="ex-title">List all Pasteur STs</div><div class="ex-desc">Every sequence type present in the bundle.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --list st</span></code></pre></div><div class="ex-note">💡 Use these exact strings in --st and --not-st.</div></div><div class="example-item"><div class="ex-title">List countries</div><div class="ex-desc">The exact country strings --list prints are the ones --country matches.</div><div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pseuda --list country</span></code></pre></div></div></div>
         </section>
 
         <!-- ============ MULTI-FORMAT ============ -->
@@ -635,12 +676,12 @@ rule st235_accessions:
 
             <h3>Command not found: pseuda</h3>
             <p>The package is not installed in the active environment. Reinstall from the repo root:</p>
-            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pip install -e pseuda-cli/</span><span class="comment"># run from inside the cloned pseuda repository — the dash in "-e" matters!</span></code></pre></div>
+            <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button><pre><code><span class="prompt">$ </span><span class="cmd">pip install -e .</span><span class="comment"># run from inside the cloned pseuda-cli repository — the dash in "-e" matters!</span></code></pre></div>
 
             <h3>Still stuck?</h3>
             <p>
                 Open an issue at
-                <a href="https://github.com/bbeckley-hub/pseuda/issues" target="_blank">github.com/bbeckley-hub/pseuda/issues</a>
+                <a href="https://github.com/bbeckley-hub/pseuda-cli/issues" target="_blank">github.com/bbeckley-hub/pseuda/issues</a>
                 — include your terminal command and the <code>--debug</code> output.
             </p>
         </section>
@@ -705,7 +746,7 @@ rule st235_accessions:
                     <div style="font-size: 0.88em; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px;">
                         A GitHub star helps other researchers discover PSEUDA.
                     </div>
-                    <a href="https://github.com/bbeckley-hub/pseuda" target="_blank"
+                    <a href="https://github.com/bbeckley-hub/pseuda-cli" target="_blank"
                        style="display:inline-block;padding:8px 16px;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none;font-weight:800;font-size:0.85em;">
                         ⭐ Star on GitHub
                     </a>
@@ -716,7 +757,7 @@ rule st235_accessions:
                     <div style="font-size: 0.88em; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px;">
                         Found an error? Open an issue — every report improves the resource.
                     </div>
-                    <a href="https://github.com/bbeckley-hub/pseuda/issues" target="_blank"
+                    <a href="https://github.com/bbeckley-hub/pseuda-cli/issues" target="_blank"
                        style="display:inline-block;padding:8px 16px;background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.2);border-radius:8px;text-decoration:none;font-weight:700;font-size:0.85em;">
                         🐛 Open an issue
                     </a>
@@ -773,7 +814,7 @@ rule st235_accessions:
         <div class="sf-head">Cite &amp; Contact</div>
         <ul>
           <li><a href="mailto:brownbeckley94@gmail.com">brownbeckley94@gmail.com</a></li>
-          <li><a href="https://github.com/bbeckley-hub/pseuda/issues">Report an issue</a></li>
+          <li><a href="https://github.com/bbeckley-hub/pseuda-cli/issues">Report an issue</a></li>
           <li><a href="manual.html">CLI manual</a> · <a href="about.html">About</a></li>
         </ul>
       </div>
@@ -781,7 +822,7 @@ rule st235_accessions:
     <div class="sf-band"><strong>Acknowledgements</strong> — The authors wish to acknowledge the University of Ghana for providing the computing resource for this work. Typing was performed on the <a href="https://www.waccbip.org/research/scientific-technology-systems/high-performance-computing">WACCBIP High-Performance Computing facility (cluster Zuputo)</a>. Genome assemblies and metadata were retrieved from NCBI (GenBank/RefSeq).</div>
     <div class="sf-band"><strong>Funding</strong> — PSEUDA is an independent, unfunded project, developed and maintained by a single author.</div>
     <div class="sf-bottom">
-      <span class="sf-legal">© 2026 Brown Beckley · <a href="https://github.com/bbeckley-hub/pseuda/blob/main/LICENSE">MIT License</a></span>
+      <span class="sf-legal">© 2026 Brown Beckley · <a href="https://github.com/bbeckley-hub/pseuda-cli/blob/main/LICENSE">MIT License</a></span>
       <span class="sf-legal">Updated <span id="generated-at"></span></span>
       <span class="sf-legal">Web figures may differ slightly from the shipped data bundle.</span>
     </div>

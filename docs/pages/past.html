@@ -238,7 +238,7 @@ tbody tr.selected td{background:#cffafe !important;}
                     O-Serotype and Assembly, set a collection-year range, and open
                     <strong>⚙ Columns</strong> (Show all / Reset) to reveal QC fields like
                     CheckM, GC%, N50, BioSample and BioProject.</li>
-                <li>Every export (TSV, CSV, JSON, 🧬 Accessions, 🧪 BioSamples, 📦 BioProjects)
+                <li>Every export (TSV, CSV, JSON, 🧬 Accessions, 🧪 BioSamples, 📥 SRA Runs, 📦 BioProjects)
                     follows your current filters and selection, so you can pull exactly the
                     subset you plan to download.</li>
                 <li><strong>Every accession is a link.</strong> Accession cells open that genome's
@@ -250,6 +250,16 @@ tbody tr.selected td{background:#cffafe !important;}
                     then run
                     <code>datasets download genome accession --inputfile accessions.txt</code>
                     from the NCBI Datasets command-line tools.</li>
+                <li><strong>Downloading raw reads — no tools to install:</strong>
+                    (1) export <strong>📥 SRA Runs</strong> (or click any SRA run cell in the table);
+                    (2) open <a href="https://sra-explorer.info/" target="_blank" rel="noopener">SRA Explorer</a>
+                    and paste the run accession(s) (SRR/ERR/DRR…) into the search box, then
+                    <em>Add to collection</em>;
+                    (3) click <em>Bash script for downloading FastQ</em> and copy it;
+                    (4) paste into your terminal — <code>curl</code>/<code>wget</code> saves each
+                    <code>.fastq.gz</code> directly. Prefer retries and logging? Use
+                    <code>fastq-dl</code> instead, one run per line:
+                    <code>while read acc; do fastq-dl --accession "$acc" --provider SRA --outdir fastqs; done &lt; pseuda_past_sra_runs.txt</code></li>
             </ul>
         </div>
     </details>
@@ -324,6 +334,7 @@ tbody tr.selected td{background:#cffafe !important;}
             <button class="export-btn" data-fmt="json">⬇ JSON</button>
             <button class="export-btn secondary" data-fmt="accessions">🧬 Accessions</button>
             <button class="export-btn secondary" data-fmt="biosample">🧪 BioSamples</button>
+            <button class="export-btn secondary" data-fmt="sra">📥 SRA Runs</button>
             <button class="export-btn secondary" data-fmt="bioproject">📦 BioProjects</button>
             <button class="filter-clear" id="filter-clear">✕ Clear</button>
         </div>
@@ -895,6 +906,11 @@ document.querySelectorAll('.export-btn').forEach(btn => {
             const vals = [...new Set(rows.map(r => (r.biosample || '').trim())
                 .filter(s => s && s !== '—'))].sort();
             download(base + '_biosamples.txt', vals.join('\n') + '\n', 'text/plain');
+        } else if (fmt === 'sra') {
+            const runs = [...new Set(rows.flatMap(r => String(r.sra_run || '').split(/[,;\s]+/)
+                .map(s => s.trim())
+                .filter(s => s && s !== '—' && !/^(na|n\/a|none|unknown|missing)$/i.test(s))))].sort();
+            download(base + '_sra_runs.txt', runs.join('\n') + '\n', 'text/plain');
         } else if (fmt === 'bioproject') {
             const vals = [...new Set(rows.map(r => (r.bioproject || '').trim())
                 .filter(s => s && s !== '—'))].sort();

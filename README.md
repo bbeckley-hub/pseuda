@@ -9,14 +9,17 @@
 *One database. Every typing module. Every genome geolocated. Every interface, web and terminal.*
 
 [![Live Site](https://img.shields.io/badge/🌐_Live_Site-d4af37?style=for-the-badge)](https://argus-db.org/pseuda/)
-[![Site Build](https://img.shields.io/badge/Site_Build-v0.2.2-2ea043?style=for-the-badge)](#)
-[![Genomes](https://img.shields.io/badge/Genomes-59,404-blue?style=for-the-badge)](#)
-[![Typed_Genomes](https://img.shields.io/badge/Typed_Genomes-44,873-orange?style=for-the-badge)](#)
-[![MLST_Types](https://img.shields.io/badge/MLST_Types-2,857-purple?style=for-the-badge)](#)
+[![Site Build](https://img.shields.io/badge/Site_Build-v0.3.1-2ea043?style=for-the-badge)](#)
+[![CLI](https://img.shields.io/badge/CLI-v0.2.0-0ea5e9?style=for-the-badge)](https://pypi.org/project/pseuda-cli/)
+[![Genomes](https://img.shields.io/badge/Genomes-59,409-blue?style=for-the-badge)](#)
+[![Metadata](https://img.shields.io/badge/Metadata-59,404-blue?style=for-the-badge)](#)
+[![Typed_Genomes](https://img.shields.io/badge/Typed_Genomes-59,409-orange?style=for-the-badge)](#)
+[![MLST_Types](https://img.shields.io/badge/MLST_Types-3,183-purple?style=for-the-badge)](#)
 [![O_Serotypes](https://img.shields.io/badge/O_Serotypes-13-purple?style=for-the-badge)](#)
-[![AMR_Families](https://img.shields.io/badge/AMR_Families-70-red?style=for-the-badge)](#)
-[![Virulence_Families](https://img.shields.io/badge/Virulence_Families-44-red?style=for-the-badge)](#)
-[![Plasmid_Replicons](https://img.shields.io/badge/Replicons-71-red?style=for-the-badge)](#)
+[![SRA_Genomes](https://img.shields.io/badge/SRA-17,143-0891b2?style=for-the-badge)](#)
+[![AMR_Genes](https://img.shields.io/badge/AMR_Genes-93-red?style=for-the-badge)](#)
+[![Virulence_Genes](https://img.shields.io/badge/Virulence_Genes-52-red?style=for-the-badge)](#)
+[![Plasmid_Replicons](https://img.shields.io/badge/Replicons-78-red?style=for-the-badge)](#)
 [![Countries](https://img.shields.io/badge/Countries-118-0ea5e9?style=for-the-badge)](#)
 [![Part of ARGUS](https://img.shields.io/badge/Part%20of-ARGUS-0a1628?style=for-the-badge)](https://argus-db.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
@@ -43,201 +46,161 @@
 
 ## 🚨 The Problem: *P. aeruginosa* Genomic Data Is Public, but Retrieval Is Still Manual
 
-We now have **59,404 public *Pseudomonas aeruginosa* genomes** indexed with metadata. The assemblies exist. The epidemiological metadata exists. The quality-control signals exist. And yet the most routine question in *P. aeruginosa* genomic epidemiology still requires a script.
+Public *Pseudomonas aeruginosa* assemblies, metadata, typing results, and gene annotations are spread across multiple sources. A routine surveillance query can require downloading several tables, reconciling accessions, fixing column names, and handling missing metadata before an accession list can be produced.
 
-Ask for *"all O11 isolates from clinical sources in the United States between 2015 and 2023 carrying a carbapenemase"* and watch what happens:
+PSEUDA removes that friction by providing one queryable resource for:
 
-- You download metadata from one source.
-- You download MLST results from another.
-- You download serotyping results from a third.
-- You download AMR, virulence, and plasmid-replicon calls from others.
-- You write custom Python to reconcile accessions.
-- You fix column names, version suffixes, missing metadata, and duplicate records.
-- You iterate until the join does not silently drop genomes.
-- **Then** you get your accession list.
+- genome metadata and assembly QC;
+- Pasteur MLST and PAST O-serotyping;
+- AMR genes, virulence factors, and plasmid replicons;
+- geography, source, host, collection year, and sequencing platform;
+- SRA run, experiment, and sample identifiers;
+- accession, BioSample, BioProject, and SRA exports through the web interface or CLI.
 
-That is not a data problem. That is an **interface problem**.
-
-The data are public, but the workflow is fragmented. PSEUDA exists to remove that friction.
+> **The core deliverable is accession retrieval — with the metadata needed to interpret it.**
 
 ---
 
-## 💡 The Solution: PSEUDA (https://argus-db.org/pseuda/)
+## 💡 The Solution: PSEUDA
 
-**PSEUDA** compiles metadata, quality control, MLST, PAST O-serotyping, AMR genes, virulence genes, and plasmid replicons for public *Pseudomonas aeruginosa* genomes into a **single, queryable interface**.
+**PSEUDA** is available as both:
 
-The current build provides a complete metadata foundation for **59,404 genomes** with a **44,873-genome typing layer** (MLST + PAST) and gene layers for AMR, virulence, and plasmid replicons.
+| Interface | Resource | Best for |
+|---|---|---|
+| **Web atlas** | [argus-db.org/pseuda](https://argus-db.org/pseuda/) | Interactive exploration, filtering, comparison, and one-click NCBI links |
+| **PSEUDA-CLI** | [`pseuda-cli`](https://github.com/bbeckley-hub/pseuda-cli) | Scripted queries, offline work, reproducible pipelines, and bulk exports |
 
-| Category | Modules |
-|---|---|
-| **Metadata** | Assembly accession · organism · source · host · country · collection year · BioProject · BioSample |
-| **Quality control** | CheckM status · assembly level · RefSeq status |
-| **Typing** | MLST (Pasteur) · PAST O-serotype · ST × O-serotype matrix · high-risk-clone flagging |
-| **Genes** | AMR · Virulence · Plasmid replicons |
-| **Epidemiology** | Country · isolation source · host · collection year · temporal trends |
-| **Retrieval** | Search · filter · 5-mode group comparison · export accession lists · one-click NCBI links |
+The current site build provides:
 
-> **The core deliverable is accession retrieval.**
+- **59,404 metadata-indexed genomes**;
+- **59,409 accessions in the MLST/PAST/master union**;
+- **57,089 genomes with an assigned MLST ST**;
+- **55,778 genomes with an assigned PAST O-serotype**;
+- AMR, virulence, and plasmid-replicon layers;
+- **17,143 genomes with SRA run identifiers**.
+
+The typing/master union contains five more accessions than the metadata table because some typed accessions have no metadata row. They are retained as typing-only rows rather than silently discarded.
 
 ---
 
-## 🆕 What's New in This Build (site v0.2.2)
+## 🆕 What's New in Site v0.3.1
 
-<details open>
-<summary><b>🔗 Clickable NCBI links on all seven retrieval pages</b></summary>
+### ⌨️ PSEUDA-CLI v0.2.0 is available
 
-<br>
+The terminal interface is now available through **PyPI and Docker**, with uv and pipx install methods as well. The Bioconda command is shown for use once the recipe merge lands.
 
-Every identifier in the MLST, PAST, MASTER, AMR, Virulence, Plasmids, and Geography tables is now a direct link to the matching NCBI page, opening in a new tab:
+```bash
+# PyPI
+pip install pseuda-cli
 
-| Column | Destination |
-|---|---|
-| Assembly accession (GCA) | NCBI Datasets genome page |
-| RefSeq (GCF) | NCBI Datasets genome page |
-| BioSample | NCBI BioSample |
-| BioProject | NCBI BioProject |
-| WGS project | NCBI Nucleotide (nuccore) |
+# uv
+uv tool install pseuda-cli
 
-Retrieval is now a two-step flow: filter the table, then click straight through to the genome record or feed the exported accession list to `datasets download genome accession`.
+# pipx
+pipx install pseuda-cli
 
-</details>
+# Docker
+docker pull bbeckleyhub/pseuda-cli:latest
+docker run --rm bbeckleyhub/pseuda-cli:latest --version
 
-<details open>
-<summary><b>🌍 Geography v3.1: searchable filters, Show all / Reset, raw source column</b></summary>
+# Bioconda — available after the recipe merge
+conda install -c bioconda pseuda-cli
+```
 
-<br>
+CLI v0.2.0 adds:
 
-- **Searchable filter dropdowns** — click any filter (continent, country, source, host, assembly level, platform) and type to narrow a scrollable option panel. Value caps are gone: every country, source, host, and platform is listed, sorted most-genomes-first.
-- **Show all / Reset** buttons in the ⚙ Columns panel — show every QC and provenance column at once, or restore the default view. Column choices remain remembered between visits.
-- **Source (raw)** — a new toggleable column showing the untouched NCBI isolation-source string alongside the normalized value.
-- **Full NCBI link set** — Geography is the richest page yet: accessions, GCF, GCA, BioSample, BioProject, and WGS projects are all clickable.
+- `--has-sra` filtering;
+- `--format sra` exports using `_sra_runs.txt`;
+- sorted, deduplicated SRA, BioSample, and BioProject lists;
+- multi-format output such as `tsv,accession,sra,biosample,bioproject`;
+- JSON config support for list-valued filters and formats.
 
-</details>
+The CLI data release is **v1.2.0**. Its master table contains **59,409 rows × 46 columns**, including `sra_run`, `sra_experiment`, and `sra_sample`.
 
-<details open>
-<summary><b>🔁 Incremental data mergers: batches are now deletable</b></summary>
+### 🧬 Typing coverage has expanded
 
-<br>
-
-`merge_genes.py` and `merge_plasmids.py` treat the existing merged TSVs as the source of truth for what is already typed:
-
-- Already-typed accessions are skipped during batch parsing (no re-work, no double-counting).
-- New accessions are merged into the old rows, and all outputs (including `plasmid_genome_summary.tsv`) are rewritten from the union.
-- Previous outputs are backed up as `*.pre-merge.bak` before every overwrite.
-- Re-running with no new batches reports exactly **0 new accessions**.
-
-This means raw batch results can be deleted or archived after merging. `--rebuild` restores the old from-scratch behavior when needed.
-
-</details>
-
-<details>
-<summary><b>🧫 Typing layer: 44,873 genomes (75.5% of the index)</b></summary>
-
-<br>
-
-| Metric | Value |
+| Metric | Current value |
 |---|---:|
-| Genomes with MLST | **44,873** |
-| MLST assigned | **43,175 (96.2%)** |
-| Unique MLST sequence types | **2,857** |
-| Genomes with PAST O-serotype | **44,873** |
-| PAST assigned | **42,175 (94.0%)** |
+| MLST/PAST master union | **59,409** |
+| MLST assigned | **57,089 (96.1%)** |
+| PAST assigned | **55,778 (93.9%)** |
+| Both ST and O assigned | **53,748 (90.5%)** |
+| Unique assigned MLST STs | **3,183** |
 | Unique PAST O-serotypes | **13** |
-| Genomes with both ST and O assigned | **40,709 (90.7%)** |
+| Top ST | **ST235 — 3,674 genomes** |
+| Top O-serotype | **O6 — 13,346 genomes** |
+| Top ST × O combination | **ST235 · O11 — 3,453 genomes** |
 
-The most common type is **ST235** (2,870 genomes · 6.6%) and the most common O-serotype is **O6** (10,346). The most frequent combined type is **ST235 · O11** (2,688 genomes). O6 + O11 together account for **47.2%** of assigned genomes.
+The raw MLST table has 3,184 distinct labels when `UNKNOWN` is included; the assigned-ST count is 3,183.
 
-</details>
+### 📥 SRA raw-read identifiers are integrated
 
-<details>
-<summary><b>🧬 Plasmid replicon module: 71 replicons across 2,915 genomes</b></summary>
+The current master data includes SRA run, experiment, and sample fields. **17,143 genomes (28.9%)** have SRA run identifiers available for raw-read retrieval.
 
-<br>
+```bash
+pseuda --has-sra --count
+# 17,143
 
-A third gene layer joins AMR and virulence: plasmid replicon calls, stored in the same long-format, pivot-ready tables with their own explorer page.
+pseuda --st 235 --format sra -o st235
+# writes st235_sra_runs.txt
+```
 
-</details>
+### 💊 Gene and plasmid layers are updated
 
-<details>
-<summary><b>🆕 Four interactive analysis pages</b></summary>
+| Layer | Genomes covered | Frequency-table entries | Long-table rows |
+|---|---:|---:|---:|
+| AMR | **44,321** | **93** | **273,358** |
+| Virulence | **44,330** | **52** | **1,583,472** |
+| Plasmid replicons | **4,507** | **78** | **4,892** |
 
-<br>
+### 🌐 Web features retained and extended
 
-- **📈 Trends** — temporal timelines for the top STs, O-serotypes, and AMR families, built on Chart.js
-- **⚖️ Compare** — side-by-side group profiles in **5 modes: ST · O-serotype · country · source · year**, with shared-axis bars
-- **🧭 Lineages** — the **top-50 ST clones** with per-clone O-types, AMR, VF, and replicon breadth, and year ranges
-- **🧬 Plasmids** — replicon explorer with the same search, filter, and export machinery as AMR and virulence
-
-</details>
-
-<details>
-<summary><b>📦 Chunked-data architecture for 40K+-row tables</b></summary>
-
-<br>
-
-The MLST, PAST, MASTER, gene, and geography pages no longer inline their genomes. Each writes the HTML shell plus numbered JSON chunks (`*_genomes.NNN.json`) with a manifest, fetched progressively by the page. A 44,873-genome master table loads as fast as a 999-genome one used to.
-
-</details>
-
-<details>
-<summary><b>🌍 World Antimicrobial Awareness Week 2026</b></summary>
-
-<br>
-
-The landing page carries a dedicated **WAAW 2026** section: **13,439 genomes with carbapenemases** and **7,164 genomes in high-risk clones** among the typed layer.
-
-</details>
-
-<details>
-<summary><b>⌨️ PSEUDA CLI v0.1.0 — coming soon</b></summary>
-
-<br>
-
-A terminal interface for the same accession-first queries is in final preparation. The **CLI Manual** page is already live with signature queries and the full flag reference. **Next up after the CLI: SRA run accession IDs** joined into the metadata layer.
-
-</details>
+- Clickable NCBI links on retrieval pages;
+- searchable Geography filters and raw-source display;
+- chunked JSON loading for large tables;
+- Trends, Compare, Lineages, Statistics, and Plasmids pages;
+- incremental gene and plasmid mergers;
+- accession, TSV, CSV, JSON, BioSample, BioProject, and SRA exports.
 
 ---
 
 ## 🌍 The Scale: Why This Matters
 
-| Metric | Value |
+| Metric | Current value |
 |---|---:|
-| **Metadata-indexed genomes** | **59,404** |
-| **Genomes with MLST** | **44,873** |
-| **Genomes with PAST O-serotype** | **44,873** |
-| **MLST assigned** | **43,175 (96.2%)** |
-| **PAST assigned** | **42,175 (94.0%)** |
-| **Unique MLST sequence types** | **2,857** |
-| **Unique PAST O-serotypes** | **13** |
-| **Countries represented** | **118** |
-| **Source categories** | **22** |
-| **Collection-year range** | **1900–2026** |
-| **CheckM-pass genomes** | **22,631 (38.1%)** |
-| **Genomes with RefSeq equivalents** | **17,754 (29.9%)** |
-| **Top MLST** | **ST235 (2,870 · 6.6%)** |
-| **Top O-serotype** | **O6 (10,346)** |
-| **Top MLST/O-serotype combination** | **ST235 · O11 (2,688)** |
-| **O6 + O11 share of assigned** | **19,920 (47.2%)** |
-| **Carbapenemase genomes** | **13,439** |
-| **High-risk-clone genomes** | **7,164** |
-| **AMR gene families indexed** | **70 (93 freq-table entries · 29,788 genomes)** |
-| **Virulence gene families indexed** | **44 (52 freq-table entries · 29,795 genomes)** |
-| **Plasmid replicons indexed** | **71 (2,915 genomes)** |
+| Metadata-indexed genomes | **59,404** |
+| MLST/PAST/master union | **59,409** |
+| MLST assigned | **57,089 (96.1%)** |
+| PAST assigned | **55,778 (93.9%)** |
+| Both ST and O assigned | **53,748 (90.5%)** |
+| Unique assigned MLST STs | **3,183** |
+| Unique PAST O-serotypes | **13** |
+| Countries represented | **118** |
+| Source categories | **22** |
+| Collection-year range | **1900–2026** |
+| CheckM-pass genomes | **22,631 (38.1%)** |
+| Genomes with RefSeq equivalents | **17,754 (29.9%)** |
+| Genomes with SRA run IDs | **17,143 (28.9%)** |
+| Top MLST | **ST235 — 3,674 (6.2%)** |
+| Top O-serotype | **O6 — 13,346** |
+| Second O-serotype | **O11 — 13,148** |
+| O6 + O11 assigned genomes | **26,494 (47.5% of assigned O)** |
+| Top ST × O combination | **ST235 · O11 — 3,453** |
+| Carbapenemase genomes | **20,498** |
+| High-risk-clone genomes | **9,368** |
+| AMR-annotated genomes | **44,321** |
+| Virulence-annotated genomes | **44,330** |
+| Plasmid-replicon genomes | **4,507** |
 
-> **Two known one-offs, queued for reconciliation:** the landing-page index computes **2,858** unique STs (the typed-table pages compute 2,857), and the index counts **118 countries** while the geography page computes 117 (one country has no map centroid and is skipped from the map, not from the tables).
+PSEUDA is not yet a fully annotated resource for every public genome. It is a **complete metadata backbone with an expanded typing layer and gene results for the annotated subsets**.
 
-PSEUDA is not yet a fully typed resource. It is a **complete metadata backbone** with a **75.5% typed layer** and gene results for the annotated subset.
-
-That distinction matters: absence of an MLST, O-serotype, AMR, virulence, or replicon result does **not** mean biological absence. It means the genome has not yet been processed.
+Absence of an MLST, O-serotype, AMR, virulence, plasmid, or SRA result does **not** necessarily mean biological absence. It may mean the genome has not yet been processed or the source record lacks that field.
 
 ---
 
 ## 👁️ Part of the ARGUS Family
 
-PSEUDA is the **Pseudomonas aeruginosa** member of **ARGUS** (*Antimicrobial Resistance Genomic Unified Surveillance*), a family of independent, open genomic surveillance resources dedicated to WHO priority ESKAPE pathogens.
-
-Named for **Argus Panoptes**, the hundred-eyed giant of Greek myth who never slept, ARGUS is built on a simple premise: antimicrobial-resistance surveillance must be **unified** to be useful.
+PSEUDA is the *Pseudomonas aeruginosa* member of **ARGUS**, a family of independent, open genomic surveillance resources dedicated to WHO priority ESKAPE pathogens.
 
 **🏛️ ARGUS umbrella:** [**argus-db.org**](https://argus-db.org/)
 
@@ -247,114 +210,58 @@ Named for **Argus Panoptes**, the hundred-eyed giant of Greek myth who never sle
 | 🌑 **ECLIPSE** | *Escherichia coli* | 🚧 in progress |
 | 🌊 **ABYSS** | *Acinetobacter baumannii* | 🚧 in progress |
 | 🏆 **KLEOS** | *Klebsiella pneumoniae* | 📋 planned |
-| 💧 **PSEUDA** | *Pseudomonas aeruginosa* | 🚧 **typing expansion** |
+| 💧 **PSEUDA** | *Pseudomonas aeruginosa* | ✅ web + CLI |
 | 👑 **EMPIRE** | *Enterococcus faecium* | 📋 planned |
 | 🌀 **ENTROPY** | *Enterobacter* spp. | 📋 planned |
 
-Every sibling shares the same architecture: a static site, accession-first design, and a shared generator template.
+Every sibling shares the same architecture: static web output, accession-first retrieval, and reproducible generators.
 
 ---
 
-## 🎯 Project Goal: Annotate All Public *P. aeruginosa* Genomes
+## 🎯 Project Goal
 
-PSEUDA is being built incrementally toward a single milestone: **the complete typing and annotation of every public *Pseudomonas aeruginosa* genome** in the NCBI Assembly database.
+PSEUDA is being built incrementally toward complete typing and annotation of public *P. aeruginosa* genomes:
 
 | Milestone | Scope | Status |
 |---|---|---|
-| **v0.1** | 59,404 metadata-indexed genomes · first 999-genome typed batch · AMR and virulence integration · full static site | ✅ **done** |
-| **v0.2** | Typing expansion to **44,873 genomes (75.5%)** · plasmid replicon module · Trends / Compare / Lineages / Plasmids pages · chunked-data architecture · clickable NCBI links on every page · searchable geography filters · incremental mergers | 🚧 **CURRENT** |
-| **v0.3** | **PSEUDA CLI v0.1.0** · **SRA run accession IDs** in the metadata layer | 🔜 **next** |
-| **v0.4** | Additional typing schemes · phage and mobile-element context · population-structure depth | 📋 planned |
-| **v1.0** | Comprehensive coverage of public *P. aeruginosa* genomes · frozen versioned release | 🎯 target |
+| **v0.1** | Initial metadata index, first typed batch, AMR/virulence integration, static site | ✅ done |
+| **v0.2** | Typing expansion, plasmid module, interactive analysis pages, chunked data, NCBI links | ✅ done |
+| **v0.3** | Site v0.3.1, CLI v0.2.0, expanded MLST/PAST coverage, SRA identifiers and exports | 🚧 current |
+| **v0.4** | Additional typing schemes, phage and mobile-element context, deeper population structure | 📋 planned |
+| **v1.0** | Comprehensive public-genome coverage and frozen versioned release | 🎯 target |
 
 ---
 
 ## ✨ Features
 
-<table>
-<tr>
-<td width="50%" valign="top">
+### 🌐 Web atlas
 
-### 🧫 Typing pages
+- MLST, PAST, MASTER, AMR, Virulence, and Plasmids explorers;
+- live search, filters, gene chips, and Match ANY / Match ALL;
+- ST × O-serotype matrix and high-risk-clone flags;
+- Trends, Compare, Lineages, Geography, and Statistics pages;
+- chunked JSON loading for large result tables;
+- clickable NCBI accession, BioSample, BioProject, and WGS links;
+- accession, TSV, CSV, JSON, BioSample, BioProject, and SRA exports;
+- downloadable gzipped TSV bundle and complete archive.
 
-- **MLST explorer** — live search, pills, filters
-- **PAST O-serotype explorer**
-- **Master typing page** — MLST + PAST + metadata + high-risk flag in one table
-- **MLST × O-serotype matrix**
-- **Continent, country, source, and decade filters**
-- **Clickable NCBI links on every identifier**
-- **Accession-list export**
+### ⌨️ PSEUDA-CLI
 
-</td>
-<td width="50%" valign="top">
-
-### 💊 Gene retrieval pages
-
-- **AMR, virulence, and plasmid replicon explorers**
-- **Curated headline gene panels**
-- **Gene-frequency tables**
-- **Gene × ST / O-serotype / geography joins**
-- **Clickable accession links to NCBI Datasets**
-- **Long-format, pivot-ready data**
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 📈 Trends & comparison
-
-- **Temporal trends** for top STs, O-serotypes, and AMR families (Chart.js)
-- **Compare page** — 5 modes: ST · O-serotype · country · source · year
-- **Side-by-side profiles** with carbapenemase rates, exoU/exoS balance, top ST/O/family/gene/replicon/source/country
-- **Shared-axis bar comparisons** across both groups
-- **Lineages page** — top-50 ST clones with full layer breadth
-
-</td>
-<td valign="top">
-
-### 🌍 Geography & metadata
-
-- **118 countries**, **22 source categories**
-- **1900–2026 collection timeline**
-- **Interactive geographic map** with chunked genome loading
-- **Searchable filter dropdowns** with no value caps
-- **CheckM quality dashboard**
-- **RefSeq coverage dashboard**
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 📥 Bulk downloads
-
-- Every merged table as `.tsv.gz`
-- **10 data files · 8.1 MB total · 1,454,081 rows**
-- Complete bundled archive `pseudoscope_data_all.zip` (7.8 MB)
-- Row counts and file sizes displayed on the downloads page
-
-</td>
-<td valign="top">
-
-### 🛠️ Reproducible build
-
-- **One-command full rebuild** — `python3 merged/build_all.py` (14 steps)
-- **Determinism gate** — `python3 merged/build_all.py --check` runs everything twice and md5-compares all 15 pages
-- **Incremental mergers** — type new genomes in batches, merge, then delete the batches
-- Modular pure-Python generators, no framework
-- Static HTML output, no database server required
-- Deployable to GitHub Pages or any static host
-
-</td>
-</tr>
-</table>
+- Pasteur ST and PAST O-serotype queries;
+- country, continent, region, source, host, year, super-group, and platform filters;
+- AMR, virulence, plasmid, and acquired-carbapenemase filters;
+- Boolean comma-OR and `--not-*` exclusions;
+- assembly and CheckM quality filters;
+- `--has-sra` raw-read filtering;
+- accession, TSV, CSV, JSON, SRA, BioSample, and BioProject exports;
+- multi-format output and JSON config files;
+- offline data installation with SHA256 verification.
 
 ---
 
 ## 🚀 Quick Start
 
-### 🌐 Run the site locally
+### 🌐 Run the web site locally
 
 ```bash
 git clone https://github.com/bbeckley-hub/pseuda.git
@@ -368,64 +275,127 @@ Open:
 http://localhost:8000/
 ```
 
-> ⚠️ **HTTP required.** The chunked pages use `fetch()` to load JSON. Browsers block this from `file://` URLs. Served over HTTP, it just works. (Charts need `docs/assets/chart.min.js` — copy it from the SAURUS repo.)
+> **HTTP is required.** Chunked pages use `fetch()` to load JSON, which browsers block from `file://` URLs.
 
----
-
-### Example workflow: retrieve O11 genomes from clinical sources carrying carbapenemases
-
-1. Open the **Compare** page, mode **O-serotype**, and profile **O11** — or go straight to retrieval:
-2. Open the **PAST** page and filter `O-serotype = O11`.
-3. Add `Source = clinical`.
-4. Click any accession to inspect its NCBI record, or export the accession list.
-5. Feed it to NCBI:
+### ⌨️ Install PSEUDA-CLI
 
 ```bash
-datasets download genome accession --inputfile accessions.txt
+# PyPI
+pip install pseuda-cli
+
+# uv
+uv tool install pseuda-cli
+
+# pipx
+pipx install pseuda-cli
+
+# Docker
+docker pull bbeckleyhub/pseuda-cli:latest
+
+# Bioconda — after the recipe merge
+conda install -c bioconda pseuda-cli
 ```
 
----
+Verify the installation:
 
-### Example workflow: identify ST235 · O11 genomes
+```bash
+pseuda --version
+pseuda --st 235 --count
+# 3,674
+
+pseuda --has-sra --count
+# 17,143
+```
+
+Export a complete result set:
+
+```bash
+pseuda --st 235 --format tsv,accession,sra,biosample,bioproject -o st235_results
+```
+
+This writes:
+
+```text
+st235_results.tsv
+st235_results.txt
+st235_results_sra_runs.txt
+st235_results_biosamples.txt
+st235_results_bioprojects.txt
+```
+
+### Example web workflows
+
+**O11 clinical isolates carrying carbapenemases:**
+
+1. Open the **PAST** page.
+2. Filter `O-serotype = O11`.
+3. Add the desired source and metadata filters.
+4. Apply the AMR/carbapenemase layer.
+5. Export accessions or click through to NCBI.
+
+**ST235 · O11 genomes:**
 
 1. Open the **MASTER** page.
 2. Filter `MLST = ST235`.
 3. Filter `O-serotype = O11`.
-4. Inspect geography, source, host, collection year, and QC status — every accession, BioSample, and BioProject links straight to NCBI.
+4. Inspect geography, source, host, year, QC, and SRA fields.
 5. Export the accession list.
 
-The current build contains **2,688 ST235 · O11 genomes**.
+The current build contains **3,453 ST235 · O11 genomes**.
+
+Feed an exported list to NCBI:
+
+```bash
+datasets download genome accession --inputfile accessions.txt --filename genomes.zip
+```
 
 ---
 
 ## 🧪 Build Pipeline
 
-PSEUDA is generated by one reproducible, dependency-ordered pipeline:
+The site is generated by a reproducible, dependency-ordered Python pipeline:
 
 ```bash
 cd merged
-python3 build_all.py            # full 14-step build
-python3 build_all.py --check    # build twice + md5-compare all 15 pages
+python3 build_all.py            # full build
+python3 build_all.py --check    # build twice + compare generated pages
 ```
 
-The 14 steps, in order:
+The runner coordinates the comparison feed, landing page, typing pages, gene pages, Trends, Compare, Geography, Statistics, Lineages, Downloads, CLI Manual, and About page.
 
-1. `build_compare_data.py` — comparison feed (`docs/data/compare_data.json`)
-2. `generate_index.py` — landing page
-3. `generate_mlst.py` — `pages/mlst.html`
-4. `generate_past.py` — `pages/past.html`
-5. `generate_master.py` — `pages/master.html`
-6. `generate_gene_page.py` — `pages/amr.html`, `pages/vir.html`, `pages/plasmid.html`
-7. `generate_trends.py` — `trends.html`
-8. `generate_compare.py` — `compare.html`
-9. `generate_geography.py` — `geography.html`
-10. `generate_statistics.py` — `statistics.html`
-11. `generate_lineages.py` — `lineages.html`
-12. `generate_downloads.py` — `downloads.html` + compressed data bundle
-13. `generate_manual.py` — `manual.html`
-14. `generate_about.py` — `about.html`
+`--check` is the release gate: all steps must complete and generated pages must be identical across repeated builds.
 
-`--check` is the release gate: **0 failed steps + all 15 pages SAME** = `ALL GOOD -- site is built and deterministic`. The full build completes in **under 2 minutes**.
+### Manual regeneration
+
+```bash
+python3 merged/build_compare_data.py
+python3 merged/generate_index.py
+python3 merged/generate_mlst.py
+python3 merged/generate_past.py
+python3 merged/generate_master.py
+python3 merged/generate_gene_page.py
+python3 merged/generate_trends.py
+python3 merged/generate_compare.py
+python3 merged/generate_geography.py
+python3 merged/generate_statistics.py
+python3 merged/generate_lineages.py
+python3 merged/generate_downloads.py
+python3 merged/generate_manual.py
+python3 merged/generate_about.py
+```
+
+### Incremental data workflow
+
+```bash
+# 1. Type new genomes → results land in batches/batch_N/
+# 2. Merge only new accessions
+python3 merged/merge_genes.py
+python3 merged/merge_plasmids.py
+
+# 3. Archive or delete processed batch files
+# 4. Rebuild the site
+python3 merged/build_all.py
+```
 
 ---
 
@@ -435,51 +405,22 @@ The 14 steps, in order:
 pseuda/
 ├── README.md
 ├── LICENSE
-├── images/                        # banner and other repo assets
-├── docs/                          # generated GitHub Pages site
+├── images/                        # banner and repository assets
+├── docs/                          # generated static site
 │   ├── index.html                 # landing page
-│   ├── trends.html                # temporal trends (Chart.js)
-│   ├── compare.html               # 5-mode group comparison
+│   ├── trends.html                # temporal trends
+│   ├── compare.html               # group comparison
 │   ├── geography.html             # geography, source, host, year, QC
 │   ├── statistics.html            # cross-tabulated statistics
-│   ├── lineages.html              # top-50 ST clone explorer
-│   ├── downloads.html             # bulk download index
-│   ├── manual.html                # CLI manual (v0.1.0 coming soon)
-│   ├── about.html                 # project background and resources
-│   ├── assets/
-│   │   └── chart.min.js           # Chart.js (from the SAURUS repo)
-│   ├── data/
-│   │   ├── metadata.tsv.gz
-│   │   ├── accessions.txt.gz
-│   │   ├── mlst_all.tsv.gz
-│   │   ├── past_all.tsv.gz
-│   │   ├── amr_all.tsv.gz
-│   │   ├── amr_gene_freq.tsv.gz
-│   │   ├── vir_all.tsv.gz
-│   │   ├── vir_gene_freq.tsv.gz
-│   │   ├── plasmid_all.tsv.gz
-│   │   ├── plasmid_gene_freq.tsv.gz
-│   │   ├── pseudoscope_data_all.zip
-│   │   ├── compare_data.json
-│   │   ├── geography.json
-│   │   ├── geography_genomes.001-005.json
-│   │   └── geography_manifest.json
-│   └── pages/                     # chunked-data pages
-│       ├── mlst.html
-│       ├── past.html
-│       ├── master.html
-│       ├── amr.html
-│       ├── vir.html
-│       ├── plasmid.html
-│       └── data/
-│           ├── mlst.json / mlst_genomes.001-004.json / mlst_manifest.json
-│           ├── past.json / past_genomes.001-004.json / past_manifest.json
-│           ├── master.json / master_genomes.001-004.json / master_manifest.json
-│           ├── amr_samples.001-003.json / amr_samples_manifest.json
-│           ├── vir_samples.001-003.json / vir_samples_manifest.json
-│           └── plasmid_samples.001.json / plasmid_samples_manifest.json
-└── merged/                        # merge pipeline, generators, and runner
-    ├── build_all.py               # ← one-command runner + --check determinism gate
+│   ├── lineages.html              # top-ST clone explorer
+│   ├── downloads.html             # downloadable data bundle
+│   ├── manual.html                # PSEUDA-CLI manual
+│   ├── about.html                 # project background
+│   ├── assets/                    # shared site assets
+│   ├── data/                      # downloadable tables and JSON chunks
+│   └── pages/                     # retrieval pages and chunked JSON
+└── merged/                        # merge pipeline and site generators
+    ├── build_all.py               # full build + --check gate
     ├── build_compare_data.py
     ├── generate_index.py
     ├── generate_mlst.py
@@ -495,82 +436,58 @@ pseuda/
     ├── generate_manual.py
     ├── generate_about.py
     ├── merge_metadata.py
-    ├── merge_genes.py             # incremental AMR + virulence merger
-    ├── merge_plasmids.py          # incremental plasmid merger
-    └── *.tsv                      # merged, analysis-ready tables
+    ├── merge_genes.py
+    ├── merge_plasmids.py
+    └── *.tsv                      # merged analysis-ready tables
 ```
 
-> `merged/` contains the local pipeline and is not part of the public static site.
-
----
-
-## 🛠️ Regenerating Pages
-
-The recommended method is the runner:
-
-```bash
-cd merged
-python3 build_all.py             # full rebuild, dependency order
-python3 build_all.py --check     # determinism gate (release check)
-```
-
-### Manual regeneration
-
-```bash
-python3 merged/generate_index.py
-python3 merged/generate_mlst.py
-python3 merged/generate_past.py
-python3 merged/generate_master.py
-python3 merged/generate_gene_page.py          # builds amr + vir + plasmid
-python3 merged/generate_trends.py
-python3 merged/build_compare_data.py          # before generate_compare.py
-python3 merged/generate_compare.py
-python3 merged/generate_geography.py
-python3 merged/generate_statistics.py
-python3 merged/generate_lineages.py
-python3 merged/generate_downloads.py
-python3 merged/generate_manual.py
-python3 merged/generate_about.py
-```
-
-### Adding new genomes (incremental workflow)
-
-```bash
-# 1. Type new genomes → results land in batches/batch_N/
-# 2. Merge (only NEW accessions are added; existing rows are untouched)
-python3 merged/merge_genes.py
-python3 merged/merge_plasmids.py
-# 3. Batch files can now be deleted or archived
-# 4. Rebuild the site
-python3 merged/build_all.py
-```
+`merged/` contains the local pipeline and is not part of the public static site.
 
 ---
 
 ## 🧬 Data Status
 
-PSEUDA separates coverage into four explicit layers:
+PSEUDA separates coverage into explicit layers:
 
 | Layer | Meaning |
 |---|---|
-| **Metadata-indexed** | Genome has a metadata record in the master index |
-| **MLST-typed** | Genome has an MLST result |
-| **PAST-typed** | Genome has a PAST O-serotype result |
-| **Gene-annotated** | Genome has AMR, virulence, and/or replicon results |
+| **Metadata-indexed** | Genome has a metadata record |
+| **MLST/PAST typed** | Genome has an MLST and/or PAST result |
+| **Gene-annotated** | Genome has AMR, virulence, and/or plasmid results |
+| **SRA-linked** | Genome has SRA run, experiment, or sample identifiers |
 
-A genome can be metadata-indexed but not yet typed. A genome can be typed but not yet gene-annotated. This distinction prevents absent results from being misread as negative biological findings.
+### Current downloadable tables
+
+| File | Rows | Coverage |
+|---|---:|---:|
+| `metadata.tsv.gz` | **59,404** | Full metadata index |
+| `mlst_all.tsv.gz` | **59,409** | Pasteur MLST |
+| `past_all.tsv.gz` | **59,409** | PAST O-serotype |
+| `amr_all.tsv.gz` | **273,358** | 44,321 genomes |
+| `amr_gene_freq.tsv.gz` | **93** | AMR frequency table |
+| `vir_all.tsv.gz` | **1,583,472** | 44,330 genomes |
+| `vir_gene_freq.tsv.gz` | **52** | Virulence frequency table |
+| `plasmid_all.tsv.gz` | **4,892** | 4,507 genomes |
+| `plasmid_gene_freq.tsv.gz` | **78** | Plasmid frequency table |
+
+The web download bundle contains **10 data files, 2,099,571 total rows, and a 10.5 MB archive**.
+
+The separate **PSEUDA-CLI data release v1.2.0** contains **13 files** and a **46-column master table** with SRA fields.
 
 ---
 
 ## 📚 Citation
 
-If you use PSEUDA, please cite the resource, the underlying metadata source, and the typing tools.
+If you use PSEUDA, please cite the resource, the underlying metadata sources, and the typing tools.
 
-> **Beckley B.** PSEUDA: Pseudomonas aeruginosa Surveillance, Epidemiology & Unified Data Atlas — an interactive web resource for metadata, typing, and gene-based genome retrieval in *Pseudomonas aeruginosa*. 2026.
+> **Beckley B.** PSEUDA: *Pseudomonas aeruginosa* Surveillance, Epidemiology & Unified Data Atlas — an interactive web resource and command-line interface for metadata, typing, gene-based genome retrieval, and SRA-linked surveillance in *Pseudomonas aeruginosa*. 2026.
 
-> **NCBI Assembly, BioSample, and RefSeq databases** provide genome, metadata, and assembly provenance.
+Additional resources:
 
-> **MLST (Pasteur scheme) and PAST** provide sequence typing and O-serotype results for the typed genome layer.
+- [PSEUDA web atlas](https://argus-db.org/pseuda/)
+- [PSEUDA-CLI repository](https://github.com/bbeckley-hub/pseuda-cli)
+- [PSEUDA data release v1.2.0](https://github.com/bbeckley-hub/argus-data/releases/tag/pseuda-data-v1.2.0)
+- CLI data bundle SHA256: `08bc611f551302f3880b365f29323fe8eda2deaf6e16e42fc6d0d6b38c70b281`
 
 ---
 
@@ -578,20 +495,20 @@ If you use PSEUDA, please cite the resource, the underlying metadata source, and
 
 We welcome:
 
-- 🐛 **Bug reports**
-- 💡 **Feature suggestions**
-- 🧬 **Data corrections**
-- 📊 **New metadata sources**
-- 🌍 **Geographic crosswalks and country-name normalization**
-- 🧪 **New typing or gene-annotation modules**
+- 🐛 bug reports;
+- 💡 feature suggestions;
+- 🧬 data corrections;
+- 📊 new metadata sources;
+- 🌍 geographic crosswalks and country-name normalization;
+- 🧪 new typing or gene-annotation modules.
 
-Please keep pages **self-contained**, preserve the shared visual style, and ensure that every generated page can be rebuilt from the pipeline with `python3 merged/build_all.py --check` passing.
+Please keep generated pages self-contained, preserve the shared visual style, and ensure that `python3 merged/build_all.py --check` passes before submitting a release.
 
 ---
 
 ## 📄 License
 
-**MIT License**: free to use, modify, and redistribute. Attribution appreciated.
+**MIT License** — free to use, modify, and redistribute. Attribution appreciated.
 
 See [LICENSE](LICENSE) for details.
 
@@ -601,11 +518,12 @@ See [LICENSE](LICENSE) for details.
 
 **Built with 🧬 as part of ARGUS**
 
-*Turning fragmented *Pseudomonas aeruginosa* genomic data into coherent surveillance.*
+*Turning fragmented Pseudomonas aeruginosa genomic data into coherent surveillance.*
 
 [**🏠 PSEUDA**](https://argus-db.org/pseuda/) ·
 [**👁️ ARGUS**](https://argus-db.org/) ·
-[**🦖 SAURUS**](https://saurus-db.org/)
+[**🦖 SAURUS**](https://saurus-db.org/) ·
+[**⌨️ PSEUDA-CLI**](https://github.com/bbeckley-hub/pseuda-cli)
 
 **[⭐ Star this repo](https://github.com/bbeckley-hub/pseuda)** if you find it useful.
 
